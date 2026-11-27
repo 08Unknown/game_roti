@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Misi Algoritma PB&amp;J • Portfolio EdTech</title>
+  <title>Misi Algoritma PB&amp;J</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Nunito:wght@700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
       --font-pixel: 'Press Start 2P', monospace;
       --font-ui: 'Nunito', sans-serif;
-      --font-code: 'Fira Code', monospace;
     }
 
     * {
@@ -23,25 +22,27 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       font-family: var(--font-ui);
-      background-color: #1a2419;
+      background-color: #2d6a27;
     }
 
-    .font-pixel { font-family: var(--font-pixel); }
-    .font-code { font-family: var(--font-code); }
+    .font-pixel {
+      font-family: var(--font-pixel);
+    }
 
     canvas {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
 
+    /* Kad & Butang Gaya RPG ZEP */
     .rpg-panel {
       background: #fffdf7;
       border: 4px solid #382315;
-      box-shadow: 0 8px 0 #382315, 0 18px 36px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 8px 0 #382315, 0 18px 32px rgba(0, 0, 0, 0.45);
       border-radius: 24px;
     }
 
@@ -86,36 +87,21 @@
     }
   </style>
 </head>
-<body class="w-screen h-screen overflow-hidden text-stone-900">
+<body class="w-full h-full overflow-hidden text-stone-900">
 
-  <!-- KANVAS DUNIA UTAMA (100vw x 100vh) -->
+  <!-- =====================================================================
+       KANVAS DUNIA UTAMA (100% Skrin Penuh - Latar Belakang & Page 3)
+  ====================================================================== -->
   <canvas id="worldCanvas" class="fixed inset-0 w-full h-full block z-0"></canvas>
 
   <!-- Lapisan Gelap Halus untuk Page 1 & Page 2 -->
   <div id="backdropOverlay" class="fixed inset-0 bg-black/45 backdrop-blur-[2px] z-10 transition-opacity duration-300"></div>
 
-  <!-- Kawalan Bunyi Kiut & Info Portfolio Global (Kanan Atas pada Page 1 & 2) -->
-  <div id="globalTopControls" class="fixed top-4 right-4 z-30 flex items-center gap-2">
-    <button id="btnToggleSfxGlobal" type="button" class="rpg-btn px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-stone-950 font-black text-xs flex items-center gap-1.5">
-      <span id="sfxIconGlobal">🔊</span>
-      <span id="sfxLabelGlobal">Bunyi Kiut: ON</span>
-    </button>
-    <button id="btnOpenAboutPortfolio" type="button" class="rpg-btn px-3.5 py-2 rounded-xl bg-sky-300 hover:bg-sky-200 text-stone-950 font-black text-xs flex items-center gap-1.5">
-      <span>✨</span>
-      <span>Info Projek</span>
-    </button>
-  </div>
-
   <!-- =====================================================================
-       PAGE 1: LOG MASUK MURID (100vh Tanpa Scroll)
+       PAGE 1: LOG MASUK MURID (100% Skrin Tanpa Scroll)
   ====================================================================== -->
-  <main id="page1Login" class="fixed inset-0 z-20 flex items-center justify-center p-6">
-    <div class="rpg-panel w-full max-w-md p-7 animate-pop text-center relative">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border-2 border-emerald-600 text-emerald-900 font-black text-[10px] mb-3">
-        <span>🚀</span>
-        <span>EDISI PAMERAN PEMIKIRAN KOMPUTASIONAL</span>
-      </div>
-
+  <main id="page1Login" class="fixed inset-0 z-20 flex items-center justify-center p-4 sm:p-6">
+    <div class="rpg-panel w-full max-w-md p-7 animate-pop text-center">
       <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-amber-300 border-4 border-stone-900 flex items-center justify-center text-4xl shadow-md">
         🥪
       </div>
@@ -124,10 +110,10 @@
         MISI ALGORITMA PB&amp;J
       </h1>
       <p class="text-xs font-extrabold text-amber-800 mb-4">
-        Cabaran Arahan Tepat • Roti Mentega Kacang &amp; Jem
+        Roti Mentega Kacang &amp; Jem
       </p>
 
-      <form id="loginForm" class="space-y-3.5 text-left" novalidate>
+      <form id="loginForm" class="space-y-4 text-left" novalidate>
         <div>
           <label for="inputNamaPenuh" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1">
             Nama Penuh Murid
@@ -172,37 +158,30 @@
           class="rpg-btn w-full py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-stone-950 font-black text-xs flex items-center justify-center gap-2"
         >
           <span>🏆</span>
-          <span>PAPAN MARKAH LANGSUNG</span>
+          <span>PAPAN MARKAH</span>
         </button>
       </form>
     </div>
   </main>
 
   <!-- =====================================================================
-       PAGE 2: CIPTA WATAK & NAMA PANGGILAN (Susun Atur PC 16:9 Tanpa Scroll)
+       PAGE 2: CIPTA WATAK & NAMA PANGGILAN (DIKEKALKAN 100% SEPERTI ASAL)
   ====================================================================== -->
   <section id="page2Customize" class="hidden fixed inset-0 z-20 flex items-center justify-center p-6">
     <div class="rpg-panel w-full max-w-5xl h-[84vh] max-h-[640px] p-6 flex flex-col justify-between animate-pop">
+      <!-- Header Ringkas -->
       <div class="flex items-center justify-between border-b-2 border-stone-200 pb-3">
-        <div class="flex items-center gap-2.5">
-          <h2 class="font-pixel text-sm sm:text-base text-stone-900">CIPTA WATAK</h2>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-200 border border-amber-500 text-[10px] font-black text-amber-950">
-            Studio Avatar ZEP
-          </span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btnRandomWatak" type="button" class="rpg-btn px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-xs font-black">
-            🎲 Rawak
-          </button>
-          <button id="btnKembaliLogin" type="button" class="rpg-btn px-3 py-1.5 rounded-xl bg-stone-200 text-xs font-black">
-            ← Kembali
-          </button>
-        </div>
+        <h2 class="font-pixel text-sm sm:text-base text-stone-900">CIPTA WATAK</h2>
+        <button id="btnKembaliLogin" type="button" class="rpg-btn px-3 py-1.5 rounded-xl bg-stone-200 text-xs font-black">
+          ← Kembali
+        </button>
       </div>
 
+      <!-- Kandungan Utama Kiri & Kanan -->
       <div class="grid grid-cols-12 gap-6 flex-1 min-h-0 py-3 items-center">
-        <!-- BAHAGIAN KIRI: Paparan Watak + Kotak Nama Panggilan & Ikon Pensil -->
+        <!-- BAHAGIAN KIRI (5 Lajur): Paparan Watak + Kotak Nama Panggilan & Ikon Pensil -->
         <div class="col-span-5 h-full flex flex-col items-center justify-center bg-emerald-100/70 border-3 border-stone-800 rounded-2xl p-4 relative">
+          <!-- Kotak Input Nama Panggilan dengan Ikon Pensil Comel di Sebelah -->
           <div class="w-full max-w-[270px] mb-1.5 z-10">
             <div class="flex items-center bg-stone-900 border-3 border-amber-400 rounded-full px-3 py-1.5 shadow-md focus-within:ring-4 focus-within:ring-amber-300">
               <input
@@ -220,10 +199,26 @@
                 class="ml-1.5 w-8 h-8 rounded-full bg-amber-400 hover:bg-amber-300 border-2 border-stone-950 flex items-center justify-center shrink-0 cursor-pointer shadow-xs animate-pencil"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 text-stone-950">
-                  <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" />
-                  <path fill="currentColor" d="M19.3 2.7a1.3 1.3 0 0 1 1.84 0l.16.16a1.3 1.3 0 0 1 0 1.84l-1.35 1.35-2-2 1.35-1.35z" />
-                  <path fill="currentColor" d="M17.2 4.8l2 2-7.8 7.8-2-2 7.8-7.8z" />
-                  <path fill="currentColor" d="M8.8 13.2l2 2-2.7.7.7-2.7z" />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M19.3 2.7a1.3 1.3 0 0 1 1.84 0l.16.16a1.3 1.3 0 0 1 0 1.84l-1.35 1.35-2-2 1.35-1.35z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M17.2 4.8l2 2-7.8 7.8-2-2 7.8-7.8z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M8.8 13.2l2 2-2.7.7.7-2.7z"
+                  />
                 </svg>
               </button>
             </div>
@@ -234,6 +229,7 @@
             </div>
           </div>
 
+          <!-- Kanvas Paparan Watak -->
           <div class="w-full max-w-[230px] aspect-square rounded-2xl bg-gradient-to-b from-sky-200 to-emerald-300 border-3 border-stone-800 overflow-hidden flex items-center justify-center relative">
             <div
               id="previewNicknamePill"
@@ -245,8 +241,9 @@
           </div>
         </div>
 
-        <!-- BAHAGIAN KANAN: Pilihan Ubah Suai Watak -->
+        <!-- BAHAGIAN KANAN (7 Lajur): Pilihan Ubah Suai Watak -->
         <div class="col-span-7 h-full flex flex-col justify-between gap-2.5">
+          <!-- Tab Kategori -->
           <div class="grid grid-cols-4 gap-2" id="customCategoryTabs">
             <button type="button" data-cat="skin" class="cat-tab rpg-btn py-2.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs">
               🎨 Warna Kulit
@@ -262,6 +259,7 @@
             </button>
           </div>
 
+          <!-- Grid Ruang Pilihan Aset Visual -->
           <div class="flex-1 bg-stone-100 border-3 border-stone-300 rounded-2xl p-4 flex flex-col justify-center">
             <div class="flex items-center justify-between mb-3">
               <span id="activeCategoryTitle" class="text-xs font-black uppercase tracking-wider text-stone-700">
@@ -269,11 +267,14 @@
               </span>
             </div>
 
-            <div id="assetSlotGrid" class="grid grid-cols-4 gap-3"></div>
+            <div id="assetSlotGrid" class="grid grid-cols-4 gap-3">
+              <!-- Dijana melalui JS -->
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- Butang Bawah: Terus ke Dunia Utama -->
       <div class="flex items-center justify-between border-t-2 border-stone-200 pt-3">
         <div class="text-xs font-extrabold text-stone-600">
           👤 <span id="tagNamaSekolah" class="text-stone-900"></span>
@@ -291,9 +292,10 @@
   </section>
 
   <!-- =====================================================================
-       PAGE 3: PAPARAN DUNIA UTAMA (Kampung ZEP Interaktif)
+       PAGE 3: PAPARAN DUNIA UTAMA (100% Skrin Penuh + Watak Interaktif)
   ====================================================================== -->
   <div id="page3WorldHud" class="hidden fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4">
+    <!-- Bar Atas Ringkas -->
     <div class="flex items-center justify-between">
       <div class="pointer-events-auto flex items-center gap-3 bg-white/95 border-3 border-stone-900 rounded-2xl px-4 py-2 shadow-md">
         <span class="text-2xl">🥪</span>
@@ -307,15 +309,7 @@
         </div>
       </div>
 
-      <div class="pointer-events-auto flex items-center gap-2">
-        <button
-          id="btnToggleSfxHud"
-          type="button"
-          class="rpg-btn px-3 py-2 rounded-xl bg-sky-300 text-stone-950 text-xs font-black"
-          title="Tukar Bunyi Kiut"
-        >
-          🔊
-        </button>
+      <div class="pointer-events-auto flex items-center gap-2.5">
         <button
           id="btnLeaderboardHud"
           type="button"
@@ -334,9 +328,10 @@
       </div>
     </div>
 
+    <!-- Petunjuk Kawalan Bawah -->
     <div class="flex items-end justify-between">
-      <div class="pointer-events-auto bg-stone-900/85 text-white border-2 border-stone-700 rounded-2xl px-4 py-2.5 text-xs font-extrabold flex items-center gap-3">
-        <span>🕹️ Gerak: <b class="text-amber-300">Kekunci Anak Panah / WASD / Klik untuk Jalan</b></span>
+      <div class="pointer-events-auto bg-stone-900/90 text-white border-2 border-stone-700 rounded-2xl px-4 py-2.5 text-xs font-extrabold flex items-center gap-3">
+        <span>🕹️ Gerak: <b class="text-amber-300">Anak Panah / WASD / Klik Tanah</b></span>
         <span>•</span>
         <span>💬 Dekati watak/objek &amp; tekan <b class="text-amber-300">[E]</b> atau klik terus</span>
       </div>
@@ -344,14 +339,15 @@
       <button
         id="btnInteractRobot"
         type="button"
-        class="pointer-events-auto rpg-btn px-5 py-3 rounded-2xl bg-emerald-500 text-white font-pixel text-xs flex items-center gap-2 shadow-lg mr-20 sm:mr-24"
+        class="pointer-events-auto rpg-btn px-5 py-3 rounded-2xl bg-emerald-500 text-white font-pixel text-xs flex items-center gap-2 shadow-lg"
       >
         <span>🤖</span>
         <span>MULA PB&amp;J</span>
       </button>
     </div>
 
-    <div id="worldToastModal" class="hidden pointer-events-auto fixed bottom-20 left-1/2 -translate-x-1/2 z-30 w-full max-w-lg px-4 animate-pop">
+    <!-- Buih Interaksi Watak & Objek Kampung -->
+    <div id="worldToastModal" class="hidden pointer-events-auto fixed bottom-20 left-1/2 -translate-x-1/2 z-30 w-full max-w-xl px-4 animate-pop">
       <div class="rpg-panel p-4 flex items-center gap-3.5 bg-[#fffdf7]">
         <div id="worldToastIcon" class="w-14 h-14 rounded-2xl bg-amber-200 border-3 border-stone-900 flex items-center justify-center text-3xl shrink-0">
           💡
@@ -360,7 +356,7 @@
           <div id="worldToastTitle" class="font-pixel text-[11px] text-amber-900 mb-1">PETUNJUK KAMPUNG</div>
           <p id="worldToastText" class="font-extrabold text-xs sm:text-sm text-stone-800 leading-snug"></p>
         </div>
-        <button id="btnCloseWorldToast" type="button" class="rpg-btn px-3 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs shrink-0">
+        <button id="btnCloseWorldToast" type="button" class="rpg-btn px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 font-black text-xs shrink-0">
           OK ✓
         </button>
       </div>
@@ -368,2207 +364,2083 @@
   </div>
 
   <!-- =====================================================================
-       PAGE 4: PERMAINAN PB&J VISUAL HD + KOD ALGORITMA LANGSUNG
+       PAGE 4: PERMAINAN PB&J VISUAL (100% RATIO SKRIN PENUH)
   ====================================================================== -->
-  <section id="page4PbjGame" class="hidden fixed inset-0 z-30 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="rpg-panel w-full max-w-6xl h-[90vh] max-h-[700px] flex flex-col overflow-hidden animate-pop">
-      <!-- Bar Atas Permainan -->
-      <div class="bg-amber-400 border-b-4 border-stone-900 px-5 py-2.5 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <span class="text-2xl">🤖</span>
-          <h2 class="font-pixel text-xs sm:text-sm text-stone-950">CEF ROBOT PB&amp;J</h2>
-          <div class="flex items-center gap-1.5 ml-2" id="stepDotsContainer">
-            <span class="step-dot w-7 h-7 rounded-lg bg-stone-900 text-amber-300 font-black text-xs flex items-center justify-center">1</span>
-            <span class="step-dot w-7 h-7 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center">2</span>
-            <span class="step-dot w-7 h-7 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center">3</span>
-            <span class="step-dot w-7 h-7 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center">4</span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="btnToggleSfxPbj" type="button" class="rpg-btn px-2.5 py-1.5 rounded-xl bg-sky-300 text-stone-950 text-xs font-black">
-            🔊
-          </button>
-          <button id="btnLeaderboardPbj" type="button" class="rpg-btn px-3 py-1.5 rounded-xl bg-white text-stone-950 text-xs font-black">
-            🏆 Papan Markah
-          </button>
-          <button id="btnKeluarPbj" type="button" class="rpg-btn px-3.5 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-black">
-            ✕ Keluar
-          </button>
+  <section id="page4PbjGame" class="hidden fixed inset-0 z-30 bg-[#fffdf7] flex flex-col w-full h-full overflow-hidden">
+    <!-- Bar Atas Permainan -->
+    <div class="bg-amber-400 border-b-4 border-stone-900 px-6 py-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🤖</span>
+        <h2 class="font-pixel text-xs sm:text-sm text-stone-950">CEF ROBOT PB&amp;J</h2>
+        <!-- Penunjuk Langkah Visual (1 - 4) -->
+        <div class="flex items-center gap-1.5 ml-2" id="stepDotsContainer">
+          <span class="step-dot w-8 h-8 rounded-lg bg-stone-900 text-amber-300 font-black text-xs flex items-center justify-center">1</span>
+          <span class="step-dot w-8 h-8 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center">2</span>
+          <span class="step-dot w-8 h-8 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center">3</span>
+          <span class="step-dot w-8 h-8 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center">4</span>
         </div>
       </div>
 
-      <!-- Pentas Visual Utama -->
-      <div class="grid grid-cols-12 flex-1 min-h-0">
-        <!-- KIRI (7 Lajur): Pentas Animasi HD + Kod Algoritma Langsung + Dialog -->
-        <div class="col-span-7 bg-amber-100/70 border-r-4 border-stone-900 p-4 flex flex-col justify-between gap-2.5">
-          <!-- Kanvas Animasi HD -->
-          <div class="relative flex-1 min-h-0 rounded-2xl border-4 border-stone-900 overflow-hidden bg-sky-100">
-            <canvas id="robotStageCanvas" class="w-full h-full block"></canvas>
+      <div class="flex items-center gap-2.5">
+        <button id="btnLeaderboardPbj" type="button" class="rpg-btn px-3.5 py-2 rounded-xl bg-white text-stone-950 text-xs font-black">
+          🏆 Papan Markah
+        </button>
+        <button id="btnKeluarPbj" type="button" class="rpg-btn px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-black">
+          ✕ Keluar
+        </button>
+      </div>
+    </div>
 
-            <div id="visualResultBadge" class="hidden absolute top-3 right-3 px-4 py-1.5 rounded-full border-3 border-stone-900 font-pixel text-xs shadow-md">
-              TEPAT!
-            </div>
-          </div>
+    <!-- Pentas Visual Utama (100% Lebar & Tinggi Skrin) -->
+    <div class="grid grid-cols-12 flex-1 min-h-0 w-full h-full">
+      <!-- KIRI (7 Lajur): Pentas Animasi Robot + Meja Dapur + Dialog -->
+      <div class="col-span-7 bg-amber-100/70 border-r-4 border-stone-900 p-5 flex flex-col justify-between gap-4 min-h-0">
+        <!-- Kanvas Animasi Cef Robot Membuat PB&J -->
+        <div class="relative flex-1 min-h-0 rounded-2xl border-4 border-stone-900 overflow-hidden bg-sky-100 shadow-inner">
+          <canvas id="robotStageCanvas" width="760" height="440" class="w-full h-full block"></canvas>
 
-          <!-- Paparan Kod Algoritma / Pseudokod Langsung (Nilai Tambah Portfolio CS!) -->
-          <div class="bg-zinc-900 border-3 border-stone-950 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-code text-[10px] font-bold shrink-0">
-                ALGORITMA
-              </span>
-              <code id="livePseudocodeText" class="font-code text-amber-300 truncate text-[11px]">
-                MULA_PROGRAM() → Menunggu arahan Langkah 1...
-              </code>
-            </div>
-            <span id="liveAlgoStatus" class="font-code text-[10px] text-zinc-400 shrink-0">[SEDIA]</span>
-          </div>
-
-          <!-- Buih Dialog Cef Robot -->
-          <div class="bg-white border-3 border-stone-900 rounded-2xl px-4 py-2.5 flex items-center gap-3">
-            <div id="robotFaceEmoji" class="w-11 h-11 rounded-xl bg-amber-200 border-2 border-stone-900 flex items-center justify-center text-2xl shrink-0">
-              🤖
-            </div>
-            <p id="robotSpeechBubble" class="font-black text-xs sm:text-sm text-stone-900 leading-snug">
-              "Saya Cef Robot. Beri arahan langkah 1 untuk ambil roti!"
-            </p>
+          <!-- Lencana Status Visual -->
+          <div id="visualResultBadge" class="hidden absolute top-4 right-4 px-4 py-2 rounded-full border-3 border-stone-900 font-pixel text-xs shadow-md">
+            TEPAT!
           </div>
         </div>
 
-        <!-- KANAN (5 Lajur): Pilihan Kad Arahan Visual -->
-        <div class="col-span-5 p-4 bg-[#fffdf7] flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span id="stepPromptHeader" class="font-pixel text-xs text-amber-900">
-                LANGKAH 1: ROTI
-              </span>
-              <span class="text-xs font-black text-stone-500">Pilih 1 Arahan</span>
-            </div>
+        <!-- Buih Dialog Cef Robot -->
+        <div class="bg-white border-3 border-stone-900 rounded-2xl px-5 py-3.5 flex items-center gap-4 shrink-0 shadow-xs">
+          <div id="robotFaceEmoji" class="w-13 h-13 rounded-xl bg-amber-200 border-2 border-stone-900 flex items-center justify-center text-3xl shrink-0">
+            🤖
+          </div>
+          <p id="robotSpeechBubble" class="font-black text-sm sm:text-base text-stone-900 leading-snug">
+            "Saya Cef Robot. Beri arahan langkah 1 untuk ambil roti!"
+          </p>
+        </div>
+      </div>
 
-            <div id="instructionCardsBox" class="space-y-3"></div>
+      <!-- KANAN (5 Lajur): Pilihan Kad Arahan Visual -->
+      <div class="col-span-5 p-6 bg-[#fffdf7] flex flex-col justify-between min-h-0">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between mb-1">
+            <span id="stepPromptHeader" class="font-pixel text-xs sm:text-sm text-amber-900">
+              LANGKAH 1: ROTI
+            </span>
+            <span class="text-xs font-black text-stone-500 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
+              Pilih 1 Arahan
+            </span>
           </div>
 
-          <div class="pt-3 border-t-2 border-stone-200 flex items-center justify-end gap-3">
-            <button
-              id="btnCubaSemulaLangkah"
-              type="button"
-              class="hidden rpg-btn w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-pixel text-xs"
-            >
-              🔄 CUBA LAGI
-            </button>
-
-            <button
-              id="btnLangkahSeterusnya"
-              type="button"
-              class="hidden rpg-btn w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-pixel text-xs"
-            >
-              SETERUSNYA ▶
-            </button>
+          <!-- 3 Kad Pilihan Arahan Visual -->
+          <div id="instructionCardsBox" class="space-y-3.5">
+            <!-- Dijana secara dinamik -->
           </div>
+        </div>
+
+        <!-- Butang Kawalan Bawah -->
+        <div class="pt-4 border-t-2 border-stone-200 flex items-center justify-end gap-3">
+          <button
+            id="btnCubaSemulaLangkah"
+            type="button"
+            class="hidden rpg-btn w-full py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-pixel text-xs"
+          >
+            🔄 CUBA LAGI
+          </button>
+
+          <button
+            id="btnLangkahSeterusnya"
+            type="button"
+            class="hidden rpg-btn w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-pixel text-xs"
+          >
+            SETERUSNYA ▶
+          </button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       PAPARAN TAMAT + SIJIL DIGITAL BOLEH MUAT TURUN (.PNG)
+       PAPARAN PAPAN MARKAH (100% RATIO SKRIN PENUH)
   ====================================================================== -->
-  <div id="victoryModal" class="hidden fixed inset-0 z-40 bg-black/75 flex items-center justify-center p-4">
-    <div class="rpg-panel w-full max-w-lg p-6 text-center animate-pop">
-      <div class="text-4xl mb-1">🥪🏆</div>
-      <h2 class="font-pixel text-sm sm:text-base text-emerald-700 mb-1">SANDWIC BERJAYA!</h2>
-      <p class="text-xs sm:text-sm font-extrabold text-stone-700 mb-3">
-        Tahniah <span id="winPlayerName" class="text-stone-950 underline"></span>! Cef Robot berjaya ikut algoritma tepat awak.
-      </p>
-
-      <div class="bg-amber-100 border-3 border-stone-900 rounded-2xl p-3 mb-4 grid grid-cols-3 gap-2 text-center">
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-[#fffdf7] flex flex-col w-full h-full overflow-hidden">
+    <!-- Kepala Papan Markah -->
+    <div class="bg-amber-400 border-b-4 border-stone-900 px-6 py-3.5 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🏆</span>
         <div>
-          <div class="text-[10px] font-black text-stone-500">MARKAH</div>
-          <div id="winScoreText" class="text-lg font-black text-emerald-700">100%</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-black text-stone-500">KEDUDUKAN</div>
-          <div id="winRankText" class="text-lg font-black text-amber-700">#1</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-black text-stone-500">MASA</div>
-          <div id="winTimeText" class="text-sm font-black text-stone-900 mt-1">00 saat</div>
+          <h2 class="font-pixel text-xs sm:text-sm text-stone-950">PAPAN MARKAH MURID</h2>
+          <p id="lbSourceLabel" class="text-xs font-black text-amber-950">Rekod Ketepatan Algoritma Roti Mentega Kacang &amp; Jem</p>
         </div>
       </div>
-
-      <!-- Kanvas Sijil Tersembunyi untuk Muat Turun PNG Berkualiti Tinggi -->
-      <canvas id="certificateExportCanvas" width="900" height="600" class="hidden"></canvas>
-
-      <div class="space-y-2.5">
-        <button id="btnDownloadSijil" type="button" class="rpg-btn w-full py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-stone-950 font-pixel text-[11px] flex items-center justify-center gap-2">
-          <span>📜</span>
-          <span>MUAT TURUN SIJIL DIGITAL (.PNG)</span>
+      <div class="flex items-center gap-2.5">
+        <button id="btnMainSemulaLb" type="button" class="hidden rpg-btn px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-black">
+          🔄 Main Semula
         </button>
-
-        <div class="grid grid-cols-2 gap-3">
-          <button id="btnLihatLeaderboardTamat" type="button" class="rpg-btn py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-pixel text-[10px]">
-            🏆 PAPAN MARKAH
-          </button>
-          <button id="btnMainSemula" type="button" class="rpg-btn py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-pixel text-[10px]">
-            🔄 MAIN SEMULA
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       PAPARAN PAPAN MARKAH LANGSUNG (100% DATA SEBENAR FIREBASE)
-  ====================================================================== -->
-  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="rpg-panel w-full max-w-4xl h-[86vh] max-h-[650px] flex flex-col overflow-hidden animate-pop">
-      <div class="bg-amber-400 border-b-4 border-stone-900 px-6 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <span class="text-2xl">🏆</span>
-          <div>
-            <h2 class="font-pixel text-xs sm:text-sm text-stone-950">PAPAN MARKAH MURID</h2>
-            <p id="lbSourceLabel" class="text-[11px] font-black text-amber-950">
-              Menyambung ke Pangkalan Data Langsung (game-roti)...
-            </p>
-          </div>
-        </div>
-        <button id="btnTutupLeaderboard" type="button" class="rpg-btn px-4 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-black">
+        <button id="btnTutupLeaderboard" type="button" class="rpg-btn px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-black">
           ✕ Tutup
         </button>
       </div>
+    </div>
 
-      <div id="userRankBanner" class="bg-emerald-100 border-b-3 border-stone-900 px-6 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div id="bannerUserRank" class="w-11 h-11 rounded-2xl bg-stone-900 text-amber-300 font-pixel text-xs flex items-center justify-center border-2 border-amber-400">
-            #--
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="bannerUserNick" class="font-black text-sm text-stone-950">Tetamu</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">ANDA</span>
-            </div>
-            <div id="bannerUserSchool" class="text-xs font-extrabold text-emerald-800">Belum log masuk</div>
-          </div>
+    <!-- Kad Sorotan Kedudukan & Markah Pengguna Semasa ("ANDA") -->
+    <div id="userRankBanner" class="bg-emerald-100 border-b-3 border-stone-900 px-6 py-3.5 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <div id="bannerUserRank" class="w-12 h-12 rounded-2xl bg-stone-900 text-amber-300 font-pixel text-xs flex items-center justify-center border-2 border-amber-400">
+          #--
         </div>
-
-        <div class="flex items-center gap-5 text-right">
-          <div>
-            <div class="text-[10px] font-black uppercase text-stone-500">MASA</div>
-            <div id="bannerUserTime" class="font-black text-sm text-stone-800">--</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="bannerUserNick" class="font-black text-base text-stone-950">Tetamu</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">ANDA</span>
           </div>
-          <div class="bg-white border-2 border-stone-900 rounded-xl px-4 py-1.5">
-            <div class="text-[10px] font-black uppercase text-stone-500">MARKAH ANDA</div>
-            <div id="bannerUserScore" class="font-pixel text-sm text-emerald-700">0%</div>
-          </div>
+          <div id="bannerUserSchool" class="text-xs font-extrabold text-emerald-800">Belum log masuk</div>
         </div>
       </div>
 
-      <div id="leaderboardListContainer" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-2 bg-[#fffdf7]"></div>
+      <div class="flex items-center gap-5 text-right">
+        <div>
+          <div class="text-[10px] font-black uppercase text-stone-500">MASA</div>
+          <div id="bannerUserTime" class="font-black text-sm text-stone-800">--</div>
+        </div>
+        <div class="bg-white border-2 border-stone-900 rounded-xl px-4 py-1.5">
+          <div class="text-[10px] font-black uppercase text-stone-500">MARKAH ANDA</div>
+          <div id="bannerUserScore" class="font-pixel text-sm text-emerald-700">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Senarai Kedudukan Terbaik -->
+    <div id="leaderboardListContainer" class="flex-1 min-h-0 overflow-y-auto p-6 max-w-5xl w-full mx-auto space-y-2.5 bg-[#fffdf7]">
+      <!-- Dijana secara dinamik oleh renderLeaderboard() -->
     </div>
   </div>
 
   <!-- =====================================================================
-       MODAL INFO PROJEK PORTFOLIO (Untuk Pameran / Pembentangan)
+       SKRIP ENJIN PERMAINAN
   ====================================================================== -->
-  <div id="aboutPortfolioModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="rpg-panel w-full max-w-2xl p-6 animate-pop">
-      <div class="flex items-center justify-between border-b-2 border-stone-200 pb-3 mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl">🎓</span>
-          <div>
-            <h2 class="font-pixel text-xs sm:text-sm text-stone-900">TENTANG PROJEK EDTECH INI</h2>
-            <p class="text-xs font-extrabold text-emerald-700">Gamifikasi Pemikiran Komputasional &amp; Algoritma</p>
-          </div>
-        </div>
-        <button id="btnCloseAboutPortfolio" type="button" class="rpg-btn px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-black">
-          ✕ Tutup
-        </button>
-      </div>
+  <script>
+    (function () {
+      "use strict";
 
-      <div class="space-y-3 text-xs sm:text-sm text-stone-800 leading-relaxed">
-        <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-3.5">
-          <strong class="text-amber-950">🎯 Objektif Pedagogi (Inspirasi Cabaran PB&amp;J Josh Darnit):</strong>
-          <p class="mt-1">
-            Direka khas untuk murid sekolah rendah memahami konsep asas <strong>Sains Komputer &amp; Pengaturcaraan</strong>—bahawa komputer melaksanakan arahan secara literal tanpa andaian sendiri. Arahan yang kabur menghasilkan <em>ralat logik (bug)</em>, manakala arahan terperinci menghasilkan algoritma yang berjaya.
-          </p>
-        </div>
+      /* ===================================================================
+         [BAHAGIAN A] TETAPAN GAMBAR REKAAN SENDIRI & FIREBASE
+      ==================================================================== */
+      const CUSTOM_IMAGE_PATHS = {
+        mapUtama: "assets/map_utama.png",
+        robotChef: "assets/robot_chef.png"
+      };
 
-        <div class="grid grid-cols-2 gap-3">
-          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3">
-            <strong class="text-sky-950 block mb-1">🛠️ Seni Bina Teknologi:</strong>
-            <ul class="list-disc pl-4 space-y-0.5 text-xs font-bold text-sky-900">
-              <li>Enjin Grafik HTML5 Canvas HD</li>
-              <li>Sintesis Bunyi Web Audio API</li>
-              <li>Firebase Firestore (Data Langsung)</li>
-              <li>GitHub Pages Hosting</li>
-            </ul>
-          </div>
-          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
-            <strong class="text-emerald-950 block mb-1">🌟 Ciri Interaktif Utama:</strong>
-            <ul class="list-disc pl-4 space-y-0.5 text-xs font-bold text-emerald-900">
-              <li>Studio Avatar Gaya ZEP Quiz</li>
-              <li>Dunia RPG Kampung Interaktif</li>
-              <li>Simulasi Visual Ralat &amp; Pseudokod</li>
-              <li>Sijil Digital &amp; Papan Markah</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       SKRIP ENJIN PERMAINAN, BUNYI SFX KIUT & FIREBASE FIRESTORE (game-roti)
-  ====================================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, setDoc, doc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    /* ===================================================================
-       [BAHAGIAN 1] ENJIN BUNYI SFX KIUT (WEB AUDIO API - TANPA FAIL LUAR)
-    ==================================================================== */
-    class CuteSoundEngine {
-      constructor() {
-        this.enabled = true;
-        this.ctx = null;
-      }
-
-      unlock() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
+      // Struktur Pilihan Ubah Suai Watak (Page 2 - DIKEKALKAN SEPENUHNYA)
+      const CUSTOMIZE_SLOTS = {
+        skin: {
+          title: "1. PILIH WARNA KULIT",
+          items: [
+            { id: "skin_cerah", label: "Cerah", color: "#fde2cc", shade: "#e6b894" },
+            { id: "skin_sawo_cerah", label: "Sawo Cerah", color: "#f5c8a8", shade: "#d4986e" },
+            { id: "skin_sawo_matang", label: "Sawo Matang", color: "#dca47c", shade: "#b5774c" },
+            { id: "skin_hitam_manis", label: "Hitam Manis", color: "#9d6844", shade: "#734628" }
+          ]
+        },
+        hair: {
+          title: "2. PILIH RAMBUT & TUDUNG",
+          items: [
+            { id: "short_brown", label: "Rambut Pendek" },
+            { id: "blonde_braids", label: "Tocang Perang" },
+            { id: "curly_red", label: "Kerinting Merah" },
+            { id: "tudung", label: "Tudung Comel" }
+          ]
+        },
+        outfit: {
+          title: "3. PILIH PAKAIAN",
+          items: [
+            { id: "boy_school", label: "Sekolah Lelaki" },
+            { id: "girl_school", label: "Sekolah Perempuan" },
+            { id: "dino", label: "Kostum Dino" }
+          ]
+        },
+        accessory: {
+          title: "4. PILIH AKSESORI",
+          items: [
+            { id: "none", label: "Tiada" },
+            { id: "sunglasses", label: "Cermin Mata Hitam" },
+            { id: "duck_cap", label: "Topi Comel" },
+            { id: "reading_glasses", label: "Cermin Mata" }
+          ]
         }
-        if (this.ctx && this.ctx.state === "suspended") {
-          this.ctx.resume().catch(() => {});
-        }
-      }
+      };
 
-      tone(freq, type = "sine", duration = 0.09, volume = 0.14, delay = 0, slideTo = null) {
-        if (!this.enabled) return;
+      const loadedImages = {};
+      function tryLoadImage(src) {
+        if (!src || loadedImages[src]) return loadedImages[src] || null;
+        const img = new Image();
+        img.src = src;
+        loadedImages[src] = img;
+        return img;
+      }
+      tryLoadImage(CUSTOM_IMAGE_PATHS.mapUtama);
+      tryLoadImage(CUSTOM_IMAGE_PATHS.robotChef);
+
+      /* ===================================================================
+         [BAHAGIAN A2] FIREBASE FIRESTORE & PAPAN MARKAH
+      ==================================================================== */
+      const STORAGE_LEADERBOARD_KEY = "pbj_leaderboard_records_v1";
+
+      const SAMPLE_LEADERBOARD = [
+        { id: "sample_1", nickname: "AinaCerdik", namaPenuh: "Aina Sofea", namaSekolah: "SK Tanjong Malim", skor: 100, masaSaat: 18, isSample: true },
+        { id: "sample_2", nickname: "HakimPintar", namaPenuh: "Muhammad Hakim", namaSekolah: "SK Methodist", skor: 100, masaSaat: 24, isSample: true },
+        { id: "sample_3", nickname: "MeiLing", namaPenuh: "Lim Mei Ling", namaSekolah: "SJKC Katholik", skor: 85, masaSaat: 29, isSample: true },
+        { id: "sample_4", nickname: "ArifHebat", namaPenuh: "Arif Danial", namaSekolah: "SK Proton City", skor: 85, masaSaat: 35, isSample: true },
+        { id: "sample_5", nickname: "Kavita", namaPenuh: "Kavita Nair", namaSekolah: "SK Khir Johari", skor: 70, masaSaat: 42, isSample: true }
+      ];
+
+      function getLocalLeaderboard() {
         try {
-          this.unlock();
-          if (!this.ctx) return;
-          const now = this.ctx.currentTime + delay;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          if (slideTo) {
-            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          const raw = localStorage.getItem(STORAGE_LEADERBOARD_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
           }
+        } catch (e) {}
+        return [...SAMPLE_LEADERBOARD];
+      }
 
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(volume, now + 0.01);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + duration + 0.02);
+      async function saveStudentToFirebase(payload) {
+        try {
+          localStorage.setItem("pbj_last_student", JSON.stringify(payload));
         } catch (e) {}
       }
 
-      // Bunyi "pop!" kiut setiap kali menekan butang atau kad
-      pop() {
-        this.tone(580, "sine", 0.075, 0.16, 0, 880);
-      }
-
-      // Bunyi pilih pakaian / rambut / warna
-      equip() {
-        this.tone(523.25, "triangle", 0.07, 0.14, 0, 659.25);
-        this.tone(783.99, "sine", 0.09, 0.12, 0.055, 1046.5);
-      }
-
-      // Bunyi langkah kaki lembut di rumput
-      step() {
-        this.tone(190 + Math.random() * 45, "triangle", 0.04, 0.045, 0, 130);
-      }
-
-      // Bunyi kucing meow comel
-      meow() {
-        this.tone(620, "sine", 0.16, 0.15, 0, 920);
-        this.tone(920, "sine", 0.22, 0.14, 0.14, 540);
-      }
-
-      // Bunyi peti harta / kejutan
-      sparkle() {
-        [659.25, 783.99, 987.77, 1318.5].forEach((f, i) => {
-          this.tone(f, "sine", 0.11, 0.12, i * 0.055);
-        });
-      }
-
-      // Bunyi arahan tepat ("Ting-tong!")
-      correct() {
-        this.tone(587.33, "triangle", 0.11, 0.16, 0);
-        this.tone(783.99, "triangle", 0.12, 0.16, 0.08);
-        this.tone(1046.5, "sine", 0.24, 0.18, 0.16);
-      }
-
-      // Bunyi robot tersalah arahan ("Boing-boop!")
-      wrong() {
-        this.tone(320, "sawtooth", 0.14, 0.13, 0, 210);
-        this.tone(220, "sawtooth", 0.24, 0.14, 0.13, 135);
-      }
-
-      // Muzik fanfare kemenangan sandwic siap
-      victory() {
-        const melody = [523.25, 659.25, 783.99, 1046.5, 880, 1046.5];
-        melody.forEach((n, idx) => {
-          this.tone(n, "triangle", idx === melody.length - 1 ? 0.36 : 0.11, 0.16, idx * 0.1);
-        });
-      }
-    }
-
-    const sfx = new CuteSoundEngine();
-
-    // Pasang bunyi pop kiut automatik pada setiap butang dalam laman web
-    document.addEventListener("pointerdown", (e) => {
-      sfx.unlock();
-      const btn = e.target.closest("button");
-      if (btn && !btn.disabled && !btn.dataset.silent) {
-        sfx.pop();
-      }
-    }, true);
-
-    function syncSfxButtons() {
-      document.getElementById("sfxIconGlobal").textContent = sfx.enabled ? "🔊" : "🔇";
-      document.getElementById("sfxLabelGlobal").textContent = sfx.enabled ? "Bunyi Kiut: ON" : "Bunyi Kiut: OFF";
-      document.getElementById("btnToggleSfxHud").textContent = sfx.enabled ? "🔊" : "🔇";
-      document.getElementById("btnToggleSfxPbj").textContent = sfx.enabled ? "🔊" : "🔇";
-    }
-
-    ["btnToggleSfxGlobal", "btnToggleSfxHud", "btnToggleSfxPbj"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", () => {
-        sfx.enabled = !sfx.enabled;
-        syncSfxButtons();
-        if (sfx.enabled) sfx.sparkle();
-      });
-    });
-
-    /* ===================================================================
-       [BAHAGIAN 2] SAMBUNGAN SEBENAR FIREBASE FIRESTORE (game-roti)
-       & PEMBERSIHAN AUTOMATIK DATA PALSU
-    ==================================================================== */
-    const firebaseConfig = {
-      apiKey: "AIzaSyDOj530XcBNEakt3PnMdUUor_5j3AWuE9k",
-      authDomain: "game-roti.firebaseapp.com",
-      projectId: "game-roti",
-      storageBucket: "game-roti.firebasestorage.app",
-      messagingSenderId: "37105799351",
-      appId: "1:37105799351:web:2b0783910e4418d59cfd32",
-      measurementId: "G-J84BF9QTMY"
-    };
-
-    let db = null;
-    let firebaseReady = false;
-    try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-      firebaseReady = true;
-    } catch (err) {
-      console.warn("Ralat inisialisasi Firebase:", err);
-    }
-
-    // Padam sebarang data sampel rekaan lama daripada localStorage (AinaCerdik, HakimPintar, dll.)
-    const SAMPLE_IDS = new Set(["sample_1", "sample_2", "sample_3", "sample_4", "sample_5"]);
-    const SAMPLE_NAMES = new Set(["AinaCerdik", "HakimPintar", "MeiLing", "ArifHebat", "Kavita"]);
-    const REAL_CACHE_KEY = "pbj_real_students_cache_v2";
-
-    (function purgeOldSampleCache() {
-      try {
-        localStorage.removeItem("pbj_leaderboard_records_v1");
-        const raw = localStorage.getItem(REAL_CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            const cleaned = parsed.filter(
-              (r) => r && !r.isSample && !SAMPLE_IDS.has(r.id) && !SAMPLE_NAMES.has(r.nickname)
-            );
-            localStorage.setItem(REAL_CACHE_KEY, JSON.stringify(cleaned));
+      async function saveScoreToFirebase(studentData) {
+        const list = getLocalLeaderboard();
+        const existingIdx = list.findIndex((item) => item.id === studentData.id);
+        if (existingIdx >= 0) {
+          const old = list[existingIdx];
+          if (
+            studentData.skor > old.skor ||
+            (studentData.skor === old.skor && studentData.masaSaat < old.masaSaat)
+          ) {
+            list[existingIdx] = studentData;
+          } else {
+            list[existingIdx].nickname = studentData.nickname;
           }
-        }
-      } catch (e) {}
-    })();
-
-    function getRealCachedRecords() {
-      try {
-        const raw = localStorage.getItem(REAL_CACHE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            return parsed.filter((r) => r && !r.isSample && !SAMPLE_IDS.has(r.id) && !SAMPLE_NAMES.has(r.nickname));
-          }
-        }
-      } catch (e) {}
-      return [];
-    }
-
-    function saveRealCachedRecord(record) {
-      const list = getRealCachedRecords();
-      const idx = list.findIndex((item) => item.id === record.id);
-      if (idx >= 0) {
-        if (
-          record.skor > list[idx].skor ||
-          (record.skor === list[idx].skor && record.masaSaat < list[idx].masaSaat)
-        ) {
-          list[idx] = record;
         } else {
-          list[idx].nickname = record.nickname;
+          list.push(studentData);
         }
-      } else {
-        list.push(record);
-      }
-      list.sort((a, b) => (b.skor !== a.skor ? b.skor - a.skor : a.masaSaat - b.masaSaat));
-      try {
-        localStorage.setItem(REAL_CACHE_KEY, JSON.stringify(list));
-      } catch (e) {}
-      return list;
-    }
 
-    async function saveStudentToFirebase(payload) {
-      if (!firebaseReady || !db) return;
-      try {
-        await addDoc(collection(db, "students"), {
-          ...payload,
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        console.warn("Gagal simpan log masuk ke Firestore (semak Firestore Rules):", err);
-      }
-    }
+        list.sort((a, b) => (b.skor !== a.skor ? b.skor - a.skor : a.masaSaat - b.masaSaat));
 
-    async function saveScoreToFirebase(studentData) {
-      saveRealCachedRecord(studentData);
-
-      if (firebaseReady && db) {
         try {
-          await setDoc(
-            doc(db, "leaderboard", studentData.id),
+          localStorage.setItem(STORAGE_LEADERBOARD_KEY, JSON.stringify(list));
+        } catch (e) {}
+
+        return list;
+      }
+
+      async function loadLeaderboardFromFirebase() {
+        const list = getLocalLeaderboard();
+        list.sort((a, b) => (b.skor !== a.skor ? b.skor - a.skor : a.masaSaat - b.masaSaat));
+        return list;
+      }
+
+      /* ===================================================================
+         [BAHAGIAN B] KEADAAN PERMAINAN & DUNIA LUAS (2400 x 1600)
+      ==================================================================== */
+      const WORLD_WIDTH = 2400;
+      const WORLD_HEIGHT = 1600;
+      const VILLAGE_CX = 1200;
+      const VILLAGE_CY = 760;
+
+      const state = {
+        currentPage: 1,
+        student: {
+          id: "",
+          namaPenuh: "",
+          namaSekolah: "",
+          nickname: "",
+          bestScore: 0,
+          bestTime: null
+        },
+        character: {
+          activeCategory: "skin",
+          skin: CUSTOMIZE_SLOTS.skin.items[0],
+          hair: CUSTOMIZE_SLOTS.hair.items[0],
+          outfit: CUSTOMIZE_SLOTS.outfit.items[0],
+          accessory: CUSTOMIZE_SLOTS.accessory.items[0]
+        },
+        camera: {
+          x: VILLAGE_CX - window.innerWidth / 2,
+          y: VILLAGE_CY - window.innerHeight / 2
+        },
+        player: {
+          x: VILLAGE_CX,
+          y: VILLAGE_CY + 125,
+          targetX: null,
+          targetY: null,
+          speed: 270,
+          dir: "down",
+          walkCycle: 0,
+          jumpTimer: 0,
+          floatingEmote: "",
+          emoteTimer: 0
+        },
+        robotNpc: {
+          x: VILLAGE_CX,
+          y: VILLAGE_CY,
+          radius: 135
+        },
+        worldProps: {
+          nearestId: null,
+          chestOpened: false,
+          treeShakeTimer: 0,
+          appleDropped: false,
+          catHeartsTimer: 0,
+          evanTalkCount: 0,
+          johnnaTalkCount: 0,
+          toastTimer: null
+        },
+        pbjGame: {
+          stepIndex: 0,
+          visualState: "start",
+          mistakes: 0,
+          startTimeMs: 0,
+          isAnimating: false
+        },
+        keys: {},
+        time: 0
+      };
+
+      /* ===================================================================
+         [BAHAGIAN C] DATA LANGKAH PERMAINAN PB&J (ISTILAH PEMEGANG PISAU)
+      ==================================================================== */
+      const PBJ_STEPS = [
+        {
+          header: "LANGKAH 1: AMBIL ROTI",
+          prompt: '"Saya Cef Robot! Beri arahan untuk ambil 2 keping roti dari dalam plastik."',
+          initialVisual: "start",
+          options: [
             {
-              id: studentData.id,
-              nickname: studentData.nickname,
-              namaPenuh: studentData.namaPenuh,
-              namaSekolah: studentData.namaSekolah,
-              skor: studentData.skor,
-              masaSaat: studentData.masaSaat,
-              updatedAt: serverTimestamp()
+              icon: "✊",
+              text: "Ambil 2 keping roti.",
+              isCorrect: false,
+              visualResult: "smash_bag",
+              robotReply: '"Arahan diterima! Tangan menembusi plastik... BUK! Roti penyek sebab plastik belum dibuka!"'
             },
-            { merge: true }
-          );
-        } catch (err) {
-          console.warn("Gagal simpan skor ke Firestore:", err);
-        }
-      }
-
-      return await loadLeaderboardFromFirebase();
-    }
-
-    async function loadLeaderboardFromFirebase() {
-      const labelEl = document.getElementById("lbSourceLabel");
-      if (firebaseReady && db) {
-        try {
-          const snap = await getDocs(collection(db, "leaderboard"));
-          const remoteList = [];
-          snap.forEach((docSnap) => {
-            const d = docSnap.data();
-            if (d && d.namaPenuh && !d.isSample && !SAMPLE_NAMES.has(d.nickname)) {
-              remoteList.push({
-                id: d.id || docSnap.id,
-                nickname: d.nickname || d.namaPenuh,
-                namaPenuh: d.namaPenuh,
-                namaSekolah: d.namaSekolah || "-",
-                skor: Number(d.skor) || 0,
-                masaSaat: Number(d.masaSaat) || 99
-              });
+            {
+              icon: "🍞",
+              text: "Letak roti atas pinggan.",
+              isCorrect: false,
+              visualResult: "whole_loaf_plate",
+              robotReply: '"Baik! Sebuku roti bersama plastiknya telah diletakkan di atas pinggan."'
+            },
+            {
+              icon: "👐",
+              text: "Buka ikatan plastik roti, buka beg, dan keluarkan 2 keping roti ke atas pinggan.",
+              isCorrect: true,
+              visualResult: "two_slices_ready",
+              robotReply: '"Ikatan dibuka! 2 keping roti bersih berjaya diletakkan di atas pinggan!"'
             }
-          });
-          remoteList.sort((a, b) => (b.skor !== a.skor ? b.skor - a.skor : a.masaSaat - b.masaSaat));
-          if (labelEl) {
-            labelEl.textContent = `🟢 Disambung ke Firebase Langsung (game-roti) • ${remoteList.length} Rekod Murid`;
-          }
-          return remoteList;
-        } catch (err) {
-          console.warn("Ralat baca Firestore, guna cache sesi semasa:", err);
-        }
-      }
-
-      const localOnly = getRealCachedRecords();
-      if (labelEl) {
-        labelEl.textContent = `🟡 Rekod Murid Sesi Semasa • ${localOnly.length} Murid`;
-      }
-      return localOnly;
-    }
-
-    /* ===================================================================
-       [BAHAGIAN 3] PILIHAN UBAH SUAI WATAK & KEADAAN PERMAINAN
-    ==================================================================== */
-    const CUSTOMIZE_SLOTS = {
-      skin: {
-        title: "1. PILIH WARNA KULIT",
-        items: [
-          { id: "skin_cerah", label: "Cerah", color: "#fde2cc", shade: "#e6b894" },
-          { id: "skin_sawo_cerah", label: "Sawo Cerah", color: "#f5c8a8", shade: "#d4986e" },
-          { id: "skin_sawo_matang", label: "Sawo Matang", color: "#dca47c", shade: "#b5774c" },
-          { id: "skin_hitam_manis", label: "Hitam Manis", color: "#9d6844", shade: "#734628" }
-        ]
-      },
-      hair: {
-        title: "2. PILIH RAMBUT & TUDUNG",
-        items: [
-          { id: "short_brown", label: "Rambut Pendek" },
-          { id: "blonde_braids", label: "Tocang Perang" },
-          { id: "curly_red", label: "Kerinting Merah" },
-          { id: "tudung", label: "Tudung Pink" }
-        ]
-      },
-      outfit: {
-        title: "3. PILIH PAKAIAN",
-        items: [
-          { id: "boy_school", label: "Sekolah Lelaki" },
-          { id: "girl_school", label: "Sekolah Perempuan" },
-          { id: "dino", label: "Kostum Dino" }
-        ]
-      },
-      accessory: {
-        title: "4. PILIH AKSESORI",
-        items: [
-          { id: "none", label: "Tiada" },
-          { id: "sunglasses", label: "Cermin Mata Hitam" },
-          { id: "duck_cap", label: "Topi Warna-Warni" },
-          { id: "reading_glasses", label: "Cermin Mata" }
-        ]
-      }
-    };
-
-    const state = {
-      currentPage: 1,
-      student: {
-        id: "",
-        namaPenuh: "",
-        namaSekolah: "",
-        nickname: "",
-        bestScore: 0,
-        bestTime: null
-      },
-      character: {
-        activeCategory: "skin",
-        skin: CUSTOMIZE_SLOTS.skin.items[0],
-        hair: CUSTOMIZE_SLOTS.hair.items[0],
-        outfit: CUSTOMIZE_SLOTS.outfit.items[0],
-        accessory: CUSTOMIZE_SLOTS.accessory.items[0]
-      },
-      player: {
-        x: 640,
-        y: 500,
-        targetX: null,
-        targetY: null,
-        speed: 255,
-        walkCycle: 0,
-        jumpTimer: 0,
-        floatingEmote: "",
-        emoteTimer: 0,
-        hasSpawnedNearRobot: false
-      },
-      robotNpc: { x: 640, y: 330, radius: 135 },
-      worldProps: {
-        nearestId: null,
-        chestOpened: false,
-        treeShakeTimer: 0,
-        appleDropped: false,
-        toastTimer: null
-      },
-      pbjGame: {
-        stepIndex: 0,
-        visualState: "start",
-        mistakes: 0,
-        startTimeMs: 0,
-        isAnimating: false,
-        confetti: []
-      },
-      keys: {},
-      time: 0
-    };
-
-    const PBJ_STEPS = [
-      {
-        header: "LANGKAH 1: AMBIL ROTI",
-        prompt: '"Saya Cef Robot! Beri arahan untuk ambil 2 keping roti dari dalam plastik."',
-        initialVisual: "start",
-        initialCode: "MULA_PROGRAM() → Menunggu arahan buka plastik roti...",
-        options: [
-          {
-            icon: "✊",
-            text: "Ambil 2 keping roti.",
-            isCorrect: false,
-            visualResult: "smash_bag",
-            codeLine: "AMBIL(roti, 2) // ❌ RALAT: Plastik belum dibuka!",
-            robotReply: '"Arahan diterima! Tangan menembusi plastik... BUK! Roti penyek sebab plastik belum dibuka!"'
-          },
-          {
-            icon: "🍞",
-            text: "Letak roti atas pinggan.",
-            isCorrect: false,
-            visualResult: "whole_loaf_plate",
-            codeLine: "LETAK(sebuku_roti, pinggan) // ❌ RALAT: Masih berbungkus!",
-            robotReply: '"Baik! Sebuku roti bersama plastiknya telah diletakkan di atas pinggan."'
-          },
-          {
-            icon: "👐",
-            text: "Buka ikatan plastik roti, buka beg, dan keluarkan 2 keping roti ke atas pinggan.",
-            isCorrect: true,
-            visualResult: "two_slices_ready",
-            codeLine: "BUKA_PLASTIK() → LETAK(roti_1, roti_2, pinggan) // ✅ TEPAT",
-            robotReply: '"Ikatan dibuka! 2 keping roti bersih berjaya diletakkan di atas pinggan!"'
-          }
-        ]
-      },
-      {
-        header: "LANGKAH 2: MENTEGA KACANG",
-        prompt: '"Roti sudah sedia! Sekarang beri arahan untuk sapu mentega kacang."',
-        initialVisual: "two_slices_ready",
-        initialCode: "ROTI_SEDIA(2) → Menunggu arahan sapu mentega kacang...",
-        options: [
-          {
-            icon: "🖐️",
-            text: "Buka penutup botol dan sapu mentega kacang pada roti.",
-            isCorrect: false,
-            visualResult: "bare_hands_pb",
-            codeLine: "SAPU(mentega_kacang, alat=TIADA) // ❌ Guna jari tangan!",
-            robotReply: '"Tiada alat disebut! Saya cedok guna JARI TANGAN dan sapu pada roti! Comotnya!"'
-          },
-          {
-            icon: "🔪",
-            text: "Buka penutup botol dan cucuk pisau ke dalam mentega kacang.",
-            isCorrect: false,
-            visualResult: "handle_in_pb",
-            codeLine: "CUCUK(pisau, arah=HULU) // ❌ Hulu masuk ke dalam botol!",
-            robotReply: '"Hujung pisau tidak dinyatakan! Saya cucuk HULU pisau ke dalam botol mentega kacang!"'
-          },
-          {
-            icon: "🥄",
-            text: "Pusing penutup botol hingga terbuka, pegang hulu pisau, cedok mentega kacang guna mata pisau, dan sapu pada roti pertama.",
-            isCorrect: true,
-            visualResult: "pb_spread_done",
-            codeLine: "BUKA_BOTOL(pb) → SAPU(mata_pisau, roti_1) // ✅ TEPAT",
-            robotReply: '"Penutup dibuka! Mata pisau menyapu mentega kacang dengan kemas pada roti pertama!"'
-          }
-        ]
-      },
-      {
-        header: "LANGKAH 3: JEM BUAH",
-        prompt: '"Bagus! Sekarang beri arahan untuk letak jem buah pada roti kedua."',
-        initialVisual: "pb_spread_done",
-        initialCode: "SAPU_PB_SELESAI() → Menunggu arahan sapu jem buah...",
-        options: [
-          {
-            icon: "🫙",
-            text: "Letak jem atas roti kedua.",
-            isCorrect: false,
-            visualResult: "closed_jelly_on_bread",
-            codeLine: "LETAK(botol_jem, roti_2) // ❌ Seluruh botol atas roti!",
-            robotReply: '"Baik! Seluruh botol jem bertutup diletakkan di atas roti kedua!"'
-          },
-          {
-            icon: "✋",
-            text: "Buka penutup jem dan sapu pada roti kedua.",
-            isCorrect: false,
-            visualResult: "bare_hands_jelly",
-            codeLine: "SAPU(jem, alat=TIADA) // ❌ Korek jem guna tangan!",
-            robotReply: '"Alat sapuan tidak dinyatakan! Saya korek jem guna tangan kosong!"'
-          },
-          {
-            icon: "🍇",
-            text: "Buka penutup botol jem, cedok jem menggunakan mata pisau mentega, dan sapu rata pada permukaan atas roti kedua.",
-            isCorrect: true,
-            visualResult: "pb_and_jelly_done",
-            codeLine: "BUKA_BOTOL(jem) → SAPU(mata_pisau, roti_2) // ✅ TEPAT",
-            robotReply: '"Jem anggur berjaya disapu rata pada roti kedua menggunakan mata pisau!"'
-          }
-        ]
-      },
-      {
-        header: "LANGKAH 4: CANTUMKAN ROTI",
-        prompt: '"Langkah terakhir! Bagaimana cara cantumkan kedua-dua keping roti ini?"',
-        initialVisual: "pb_and_jelly_done",
-        initialCode: "SAPU_JEM_SELESAI() → Menunggu arahan cantum sandwic...",
-        options: [
-          {
-            icon: "🔄",
-            text: "Gosok kedua-dua keping roti bersama.",
-            isCorrect: false,
-            visualResult: "rub_backs_fail",
-            codeLine: "GOSOK(roti_1, roti_2) // ❌ Bahagian kering bergesel!",
-            robotReply: '"Menggosok bahagian belakang roti yang kering! Mentega kacang melekat pada tangan saya!"'
-          },
-          {
-            icon: "🥞",
-            text: "Letak roti kedua di atas roti pertama.",
-            isCorrect: false,
-            visualResult: "upside_down_jelly",
-            codeLine: "TINDAN(roti_2, roti_1, pusing=TIDAK) // ❌ Jem di atas!",
-            robotReply: '"Roti kedua diletakkan tanpa diterbalikkan—bahagian jem menghadap ke atas!"'
-          },
-          {
-            icon: "🥪",
-            text: "Angkat roti kedua, terbalikkan supaya bahagian jem menghadap ke bawah, dan rapatkan tepat di atas bahagian mentega kacang roti pertama.",
-            isCorrect: true,
-            visualResult: "sandwich_complete",
-            codeLine: "TERBALIKKAN(roti_2) → CANTUM(roti_1, roti_2) → TAMAT() // 🏆",
-            robotReply: '"Diterbalikkan dan dirapatkan dengan tepat! Sandwic PB&J sempurna siap dimakan!"'
-          }
-        ]
-      }
-    ];
-
-    /* ===================================================================
-       [BAHAGIAN 4] NAVIGASI HALAMAN & LOG MASUK
-    ==================================================================== */
-    function goToPage(pageNumber) {
-      state.currentPage = pageNumber;
-      document.getElementById("page1Login").classList.toggle("hidden", pageNumber !== 1);
-      document.getElementById("page2Customize").classList.toggle("hidden", pageNumber !== 2);
-      document.getElementById("page3WorldHud").classList.toggle("hidden", pageNumber !== 3);
-      document.getElementById("page4PbjGame").classList.toggle("hidden", pageNumber !== 4);
-
-      const overlay = document.getElementById("backdropOverlay");
-      const topControls = document.getElementById("globalTopControls");
-      if (pageNumber === 3 || pageNumber === 4) {
-        overlay.classList.add("hidden");
-        topControls.classList.add("hidden");
-      } else {
-        overlay.classList.remove("hidden");
-        topControls.classList.remove("hidden");
-      }
-
-      if (pageNumber === 2) {
-        renderCustomizeSlots();
-      } else if (pageNumber === 3) {
-        document.getElementById("hudPlayerNick").textContent = state.student.nickname;
-        document.getElementById("hudPlayerSchool").textContent = `🏫 ${state.student.namaSekolah}`;
-        const W = window.innerWidth;
-        const H = window.innerHeight;
-        state.robotNpc.x = W * 0.5;
-        state.robotNpc.y = H * 0.38;
-        state.player.x = W * 0.5;
-        state.player.y = state.robotNpc.y + 115;
-        state.player.targetX = null;
-        state.player.targetY = null;
-        state.player.hasSpawnedNearRobot = true;
-      } else if (pageNumber === 4) {
-        hideWorldToast();
-        startPbjChallenge();
-      }
-    }
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nama = document.getElementById("inputNamaPenuh").value.trim();
-      const sekolah = document.getElementById("inputNamaSekolah").value.trim();
-      const errEl = document.getElementById("loginErrorMsg");
-
-      if (!nama || !sekolah) {
-        errEl.classList.remove("hidden");
-        sfx.wrong();
-        return;
-      }
-      errEl.classList.add("hidden");
-      sfx.correct();
-
-      const firstWord = nama.split(/\s+/)[0].slice(0, 12);
-      state.student.id = `${nama.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_${sekolah.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`;
-      state.student.namaPenuh = nama;
-      state.student.namaSekolah = sekolah;
-      state.student.nickname = firstWord;
-
-      document.getElementById("inputNickname").value = firstWord;
-      document.getElementById("previewNicknamePill").textContent = firstWord;
-      document.getElementById("tagNamaSekolah").textContent = `${nama} • ${sekolah}`;
-
-      await saveStudentToFirebase({
-        studentId: state.student.id,
-        namaPenuh: nama,
-        namaSekolah: sekolah,
-        nickname: firstWord
-      });
-
-      goToPage(2);
-    });
-
-    /* ===================================================================
-       [BAHAGIAN 5] PAGE 2: CIPTA WATAK & NAMA PANGGILAN
-    ==================================================================== */
-    document.getElementById("btnKembaliLogin").addEventListener("click", () => goToPage(1));
-
-    document.getElementById("btnRandomWatak").addEventListener("click", () => {
-      sfx.equip();
-      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-      state.character.skin = pick(CUSTOMIZE_SLOTS.skin.items);
-      state.character.hair = pick(CUSTOMIZE_SLOTS.hair.items);
-      state.character.outfit = pick(CUSTOMIZE_SLOTS.outfit.items);
-      state.character.accessory = pick(CUSTOMIZE_SLOTS.accessory.items);
-      renderCustomizeSlots();
-    });
-
-    const nickInput = document.getElementById("inputNickname");
-    const nickPill = document.getElementById("previewNicknamePill");
-
-    nickInput.addEventListener("input", () => {
-      const val = nickInput.value.trim() || "Nama Panggilan";
-      state.student.nickname = val;
-      nickPill.textContent = val;
-    });
-
-    document.getElementById("btnFocusNickname").addEventListener("click", () => {
-      nickInput.focus();
-      nickInput.select();
-    });
-
-    document.querySelectorAll(".cat-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        state.character.activeCategory = tab.dataset.cat;
-        document.querySelectorAll(".cat-tab").forEach((t) => {
-          t.className = t.dataset.cat === state.character.activeCategory
-            ? "cat-tab rpg-btn py-2.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs"
-            : "cat-tab rpg-btn py-2.5 rounded-xl bg-stone-100 text-stone-700 font-black text-xs";
-        });
-        renderCustomizeSlots();
-      });
-    });
-
-    function renderCustomizeSlots() {
-      const cat = state.character.activeCategory;
-      const group = CUSTOMIZE_SLOTS[cat];
-      document.getElementById("activeCategoryTitle").textContent = group.title;
-
-      const grid = document.getElementById("assetSlotGrid");
-      grid.innerHTML = "";
-      grid.className = group.items.length === 3 ? "grid grid-cols-3 gap-3" : "grid grid-cols-4 gap-3";
-
-      group.items.forEach((item) => {
-        const isSelected = state.character[cat] && state.character[cat].id === item.id;
-        const card = document.createElement("button");
-        card.type = "button";
-        card.dataset.silent = "true";
-        card.className = isSelected
-          ? "rpg-btn p-2.5 rounded-2xl bg-amber-200 border-3 border-amber-600 flex flex-col items-center justify-center gap-1.5"
-          : "rpg-btn p-2.5 rounded-2xl bg-white hover:bg-amber-50 flex flex-col items-center justify-center gap-1.5";
-
-        const thumb = document.createElement("canvas");
-        thumb.width = 96;
-        thumb.height = 96;
-        thumb.className = "w-16 h-16 sm:w-20 sm:h-20 block";
-        drawCategoryThumbnail(thumb.getContext("2d"), cat, item);
-
-        const lbl = document.createElement("span");
-        lbl.className = "font-black text-[11px] text-stone-800 text-center leading-tight";
-        lbl.textContent = item.label;
-
-        card.appendChild(thumb);
-        card.appendChild(lbl);
-        card.onclick = () => {
-          sfx.equip();
-          state.character[cat] = item;
-          renderCustomizeSlots();
-        };
-        grid.appendChild(card);
-      });
-    }
-
-    document.getElementById("btnMulaDunia").addEventListener("click", () => {
-      sfx.sparkle();
-      const nick = nickInput.value.trim();
-      state.student.nickname = nick || state.student.namaPenuh.split(/\s+/)[0] || "Pemain";
-      goToPage(3);
-    });
-
-    /* ===================================================================
-       [BAHAGIAN 6] PELUKIS PIXEL-ART WATAK & ITEM PILIHAN
-    ==================================================================== */
-    function px(ctx, x, y, w, h, color) {
-      ctx.fillStyle = color;
-      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-    }
-
-    function drawCategoryThumbnail(ctx, cat, item) {
-      ctx.clearRect(0, 0, 96, 96);
-      if (cat === "skin") {
-        ctx.fillStyle = item.color;
-        ctx.strokeStyle = "#382315";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(48, 48, 28, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = item.shade;
-        ctx.beginPath();
-        ctx.arc(48, 52, 22, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.fill();
-      } else if (cat === "hair") {
-        ctx.save();
-        ctx.translate(48, 66);
-        ctx.scale(2.4, 2.4);
-        if (item.id === "tudung") {
-          px(ctx, -9, -22, 18, 22, "#f9a8d4");
-          px(ctx, -10, -18, 20, 18, "#f472b6");
-          px(ctx, -6, -18, 12, 12, "#fde2cc");
-          px(ctx, -7, -6, 14, 7, "#fbcfe8");
-        } else {
-          px(ctx, -6, -18, 12, 13, "#fde2cc");
-          drawHairLayer(ctx, item.id, true);
-          drawHairLayer(ctx, item.id, false);
-        }
-        ctx.restore();
-      } else if (cat === "outfit") {
-        ctx.save();
-        ctx.translate(48, 56);
-        ctx.scale(2.5, 2.5);
-        drawOutfitLayer(ctx, item.id, "#fde2cc");
-        ctx.restore();
-      } else if (cat === "accessory") {
-        ctx.save();
-        ctx.translate(48, 54);
-        ctx.scale(2.6, 2.6);
-        if (item.id === "none") {
-          ctx.strokeStyle = "#a8a29e";
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.arc(0, 0, 9, 0, Math.PI * 2);
-          ctx.moveTo(-6, 6);
-          ctx.lineTo(6, -6);
-          ctx.stroke();
-        } else if (item.id === "sunglasses") {
-          px(ctx, -9, -3, 7, 5, "#1c1917");
-          px(ctx, 2, -3, 7, 5, "#1c1917");
-          px(ctx, -2, -2, 4, 1.5, "#d97706");
-          px(ctx, -8, -2, 2, 1.5, "#fde047");
-          px(ctx, 3, -2, 2, 1.5, "#fde047");
-        } else if (item.id === "duck_cap") {
-          px(ctx, -8, -6, 4, 6, "#f472b6");
-          px(ctx, -4, -7, 4, 7, "#facc15");
-          px(ctx, 0, -7, 4, 7, "#4ade80");
-          px(ctx, 4, -6, 4, 6, "#38bdf8");
-          px(ctx, -9, -1, 18, 2.5, "#a855f7");
-          px(ctx, -2, -5, 4, 3, "#fef08a");
-          px(ctx, 2, -4, 1.5, 1, "#f97316");
-        } else if (item.id === "reading_glasses") {
-          ctx.strokeStyle = "#78350f";
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(-8.5, -3, 6.5, 5);
-          ctx.strokeRect(2, -3, 6.5, 5);
-          px(ctx, -2, -1.5, 4, 1.5, "#78350f");
-          px(ctx, -7, -2, 2, 2, "#e0f2fe");
-          px(ctx, 3.5, -2, 2, 2, "#e0f2fe");
-        }
-        ctx.restore();
-      }
-    }
-
-    function drawHairLayer(ctx, hairId, isBack) {
-      if (isBack) {
-        if (hairId === "blonde_braids") {
-          px(ctx, -9, -19, 18, 17, "#eab308");
-          px(ctx, -10, -14, 3, 14, "#facc15");
-          px(ctx, 7, -14, 3, 14, "#facc15");
-        } else if (hairId === "curly_red") {
-          px(ctx, -10, -21, 20, 16, "#b91c1c");
-          px(ctx, -11, -16, 3, 11, "#dc2626");
-          px(ctx, 8, -16, 3, 11, "#dc2626");
-        } else if (hairId === "tudung") {
-          px(ctx, -9, -22, 18, 19, "#f472b6");
-        }
-        return;
-      }
-
-      if (hairId === "short_brown") {
-        px(ctx, -8, -22, 16, 5, "#4a2c18");
-        px(ctx, -6, -24, 5, 3, "#5c3820");
-        px(ctx, 1, -24, 6, 3, "#3b2314");
-        px(ctx, -8, -18, 2, 5, "#4a2c18");
-        px(ctx, 6, -18, 2, 5, "#4a2c18");
-      } else if (hairId === "blonde_braids") {
-        px(ctx, -8, -22, 16, 5, "#facc15");
-        px(ctx, -9, -18, 3, 15, "#eab308");
-        px(ctx, 6, -18, 3, 15, "#eab308");
-        px(ctx, -9, -6, 3, 2, "#f43f5e");
-        px(ctx, 6, -6, 3, 2, "#f43f5e");
-      } else if (hairId === "curly_red") {
-        px(ctx, -9, -23, 18, 6, "#dc2626");
-        px(ctx, -10, -19, 3, 10, "#b91c1c");
-        px(ctx, 7, -19, 3, 10, "#b91c1c");
-        px(ctx, -6, -24, 4, 2, "#ef4444");
-        px(ctx, 2, -24, 4, 2, "#ef4444");
-      } else if (hairId === "tudung") {
-        px(ctx, -9, -22, 18, 4, "#f9a8d4");
-        px(ctx, -9, -18, 2.5, 11, "#f9a8d4");
-        px(ctx, 6.5, -18, 2.5, 11, "#f9a8d4");
-        px(ctx, -8, -8, 16, 7, "#fbcfe8");
-        px(ctx, -6, -3, 12, 4, "#f9a8d4");
-      }
-    }
-
-    function drawOutfitLayer(ctx, outfitId, skinColor) {
-      const id = outfitId || "boy_school";
-      if (id === "girl_school") {
-        px(ctx, -7, -7, 14, 8, "#ffffff");
-        px(ctx, -6, -7, 12, 2, "#e2e8f0");
-        px(ctx, 2, -5, 2.5, 2.5, "#1d4ed8");
-        px(ctx, -7, 1, 14, 8, "#38bdf8");
-        px(ctx, -3, 1, 2, 8, "#0284c7");
-        px(ctx, 2, 1, 2, 8, "#0284c7");
-        px(ctx, -9, -6, 2, 7, "#ffffff");
-        px(ctx, 7, -6, 2, 7, "#ffffff");
-        px(ctx, -9, 1, 2, 2, skinColor);
-        px(ctx, 7, 1, 2, 2, skinColor);
-        px(ctx, -5, 9, 4, 2, skinColor);
-        px(ctx, 1, 9, 4, 2, skinColor);
-        px(ctx, -6, 10.5, 5, 2.5, "#f8fafc");
-        px(ctx, 1, 10.5, 5, 2.5, "#f8fafc");
-      } else if (id === "dino") {
-        px(ctx, -8, -7, 16, 16, "#4ade80");
-        px(ctx, -5, -4, 10, 11, "#fef08a");
-        px(ctx, -10, -5, 2, 7, "#22c55e");
-        px(ctx, 8, -5, 2, 7, "#22c55e");
-        px(ctx, 7, 3, 5, 5, "#22c55e");
-        px(ctx, 11, 2, 2, 3, "#15803d");
-        px(ctx, -6, 9, 5, 4, "#22c55e");
-        px(ctx, 1, 9, 5, 4, "#22c55e");
-        px(ctx, -6, 12, 1.5, 1, "#ffffff");
-        px(ctx, 4.5, 12, 1.5, 1, "#ffffff");
-        px(ctx, -9, -23, 18, 4, "#22c55e");
-        px(ctx, -9, -19, 2, 12, "#22c55e");
-        px(ctx, 7, -19, 2, 12, "#22c55e");
-        px(ctx, -5, -24, 3, 2, "#ffffff");
-        px(ctx, 2, -24, 3, 2, "#ffffff");
-      } else {
-        px(ctx, -7, -7, 14, 9, "#ffffff");
-        px(ctx, -1, -6, 2, 7, "#dc2626");
-        px(ctx, 2.5, -5, 2.5, 2.5, "#1e3a8a");
-        px(ctx, -7, 1, 14, 1.5, "#1c1917");
-        px(ctx, -1, 1, 2, 1.5, "#facc15");
-        px(ctx, -7, 2.5, 14, 5, "#d6b88d");
-        px(ctx, -1, 2.5, 2, 5, "#b89668");
-        px(ctx, -9, -6, 2, 4, "#ffffff");
-        px(ctx, 7, -6, 2, 4, "#ffffff");
-        px(ctx, -9, -2, 2, 4, skinColor);
-        px(ctx, 7, -2, 2, 4, skinColor);
-        px(ctx, -5, 7.5, 4, 3, skinColor);
-        px(ctx, 1, 7.5, 4, 3, skinColor);
-        px(ctx, -6, 10, 5, 3, "#1c1917");
-        px(ctx, 1, 10, 5, 3, "#1c1917");
-      }
-    }
-
-    function drawCharacterSprite(ctx, x, y, scale, nickname, isRobot) {
-      ctx.save();
-      ctx.translate(Math.round(x), Math.round(y));
-      ctx.save();
-      ctx.scale(scale, scale);
-
-      ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
-      ctx.beginPath();
-      ctx.ellipse(0, 13, 11, 4.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (isRobot) {
-        px(ctx, -6, 8, 4, 5, "#475569");
-        px(ctx, 2, 8, 4, 5, "#475569");
-        px(ctx, -8, -6, 16, 14, "#cbd5e1");
-        px(ctx, -5, -3, 10, 8, "#38bdf8");
-        px(ctx, -11, -4, 3, 8, "#94a3b8");
-        px(ctx, 8, -4, 3, 8, "#94a3b8");
-        px(ctx, -8, -20, 16, 13, "#e2e8f0");
-        px(ctx, -6, -17, 12, 7, "#0f172a");
-        px(ctx, -4, -15, 3, 3, "#38bdf8");
-        px(ctx, 1, -15, 3, 3, "#38bdf8");
-        px(ctx, -7, -25, 14, 5, "#ffffff");
-        px(ctx, -5, -28, 10, 4, "#f8fafc");
-        px(ctx, -1, -31, 2, 3, "#ef4444");
-      } else {
-        const skin = state.character.skin || CUSTOMIZE_SLOTS.skin.items[0];
-        const hairId = (state.character.hair && state.character.hair.id) || "short_brown";
-        const outfitId = (state.character.outfit && state.character.outfit.id) || "boy_school";
-        const accId = (state.character.accessory && state.character.accessory.id) || "none";
-
-        drawHairLayer(ctx, hairId, true);
-        drawOutfitLayer(ctx, outfitId, skin.color);
-
-        px(ctx, -7, -20, 14, 13, skin.color);
-        px(ctx, -7, -9, 14, 2, skin.shade);
-
-        px(ctx, -4, -15, 2, 3, "#1c1917");
-        px(ctx, 2, -15, 2, 3, "#1c1917");
-        px(ctx, -3.5, -14.5, 1, 1, "#ffffff");
-        px(ctx, 2.5, -14.5, 1, 1, "#ffffff");
-        px(ctx, -6, -12, 2, 1.5, "#fda4af");
-        px(ctx, 4, -12, 2, 1.5, "#fda4af");
-        px(ctx, -2, -11, 4, 1.5, "#be123c");
-
-        drawHairLayer(ctx, hairId, false);
-
-        if (accId === "sunglasses") {
-          px(ctx, -6, -15.5, 5, 3.5, "#1c1917");
-          px(ctx, 1, -15.5, 5, 3.5, "#1c1917");
-          px(ctx, -1, -14.5, 2, 1, "#d97706");
-        } else if (accId === "duck_cap") {
-          px(ctx, -7, -23.5, 3.5, 3.5, "#f472b6");
-          px(ctx, -3.5, -24, 3.5, 4, "#facc15");
-          px(ctx, 0, -24, 3.5, 4, "#4ade80");
-          px(ctx, 3.5, -23.5, 3.5, 3.5, "#38bdf8");
-          px(ctx, -8, -20.5, 16, 1.8, "#a855f7");
-          px(ctx, -1.5, -22.5, 3, 2, "#fef08a");
-        } else if (accId === "reading_glasses") {
-          ctx.strokeStyle = "#78350f";
-          ctx.lineWidth = 1.1;
-          ctx.strokeRect(-5.8, -15.5, 4.6, 3.6);
-          ctx.strokeRect(1.2, -15.5, 4.6, 3.6);
-          px(ctx, -1.2, -14.2, 2.4, 1, "#78350f");
-        }
-      }
-
-      ctx.restore();
-
-      if (nickname) {
-        ctx.font = "900 12px 'Nunito', sans-serif";
-        const tw = ctx.measureText(nickname).width;
-        const bw = Math.max(54, tw + 22);
-        const bh = 22;
-        const by = -32 * scale - bh;
-
-        ctx.fillStyle = isRobot ? "#fef08a" : "rgba(24, 24, 27, 0.92)";
-        ctx.strokeStyle = isRobot ? "#2b1a0e" : "#34d399";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(-bw / 2, by, bw, bh, 11);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = isRobot ? "#1c1917" : "#ffffff";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(nickname, 0, by + bh / 2);
-      }
-
-      ctx.restore();
-    }
-
-    function renderPage2Preview() {
-      const canvas = document.getElementById("avatarPreviewCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
-      ctx.beginPath();
-      ctx.ellipse(W / 2, H * 0.76, 86, 26, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      const idleBob = Math.sin(state.time * 3.5) * 4;
-      drawCharacterSprite(ctx, W / 2, H * 0.64 + idleBob, 6.2, "", false);
-    }
-
-    /* ===================================================================
-       [BAHAGIAN 7] PAGE 3: DUNIA UTAMA (KAMPUNG ZEP + INTERAKSI RAWAK)
-    ==================================================================== */
-    const worldCanvas = document.getElementById("worldCanvas");
-    const wCtx = worldCanvas.getContext("2d");
-
-    function resizeAllCanvases() {
-      const dpr = window.devicePixelRatio || 1;
-      worldCanvas.width = Math.round(window.innerWidth * dpr);
-      worldCanvas.height = Math.round(window.innerHeight * dpr);
-      wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      wCtx.imageSmoothingEnabled = false;
-
-      const stageCanvas = document.getElementById("robotStageCanvas");
-      if (stageCanvas && stageCanvas.parentElement) {
-        const rect = stageCanvas.parentElement.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          stageCanvas.width = Math.round(rect.width * dpr);
-          stageCanvas.height = Math.round(rect.height * dpr);
-        }
-      }
-    }
-    window.addEventListener("resize", resizeAllCanvases);
-    resizeAllCanvases();
-
-    function getVillageProps(W, H) {
-      const cx = W * 0.5;
-      const cy = H * 0.38;
-      return [
-        { id: "chef_robot", x: cx, y: cy, radius: 130, icon: "🤖", title: "CEF ROBOT PB&J", isRobot: true },
-        {
-          id: "evan", x: cx - 220, y: cy + 85, radius: 75, icon: "👦🏻", title: "EVAN (PUSINGAN 1)",
-          text: '"Jangan tulis \'ambil roti\' saja! Tadi Cef Robot tumbuk plastik roti sampai penyek!"'
+          ]
         },
         {
-          id: "johnna", x: cx + 225, y: cy + 85, radius: 75, icon: "👧🏻", title: "JOHNNA (PUSINGAN 2)",
-          text: '"Ingat! Sebut buka penutup botol, pegang HULU pisau, dan sapu guna MATA pisau!"'
+          header: "LANGKAH 2: MENTEGA KACANG",
+          prompt: '"Roti sudah sedia! Sekarang beri arahan untuk sapu mentega kacang."',
+          initialVisual: "two_slices_ready",
+          options: [
+            {
+              icon: "🖐️",
+              text: "Buka penutup botol dan sapu mentega kacang pada roti.",
+              isCorrect: false,
+              visualResult: "bare_hands_pb",
+              robotReply: '"Tiada alat disebut! Saya cedok guna JARI TANGAN dan sapu pada roti! Comotnya!"'
+            },
+            {
+              icon: "🔪",
+              text: "Buka penutup botol dan cucuk pisau ke dalam mentega kacang.",
+              isCorrect: false,
+              visualResult: "handle_in_pb",
+              robotReply: '"Bahagian pisau tidak dinyatakan! Saya cucuk PEMEGANG pisau ke dalam botol mentega kacang!"'
+            },
+            {
+              icon: "🥄",
+              text: "Pusing penutup botol hingga terbuka, pegang pemegang pisau, cedok mentega kacang guna mata pisau, dan sapu pada roti pertama.",
+              isCorrect: true,
+              visualResult: "pb_spread_done",
+              robotReply: '"Penutup dibuka! Mata pisau menyapu mentega kacang dengan kemas pada roti pertama!"'
+            }
+          ]
         },
         {
-          id: "recipe_board", x: cx - 145, y: cy - 15, radius: 70, icon: "📋", title: "PAPAN RESIPI PB&J",
-          text: "Bahan Dapur: 🍞 2 Keping Roti • 🥜 Mentega Kacang • 🍇 Jem Anggur • 🔪 Pisau Mentega"
+          header: "LANGKAH 3: JEM BUAH",
+          prompt: '"Bagus! Sekarang beri arahan untuk letak jem buah pada roti kedua."',
+          initialVisual: "pb_spread_done",
+          options: [
+            {
+              icon: "🫙",
+              text: "Letak jem atas roti kedua.",
+              isCorrect: false,
+              visualResult: "closed_jelly_on_bread",
+              robotReply: '"Baik! Seluruh botol jem bertutup diletakkan di atas roti kedua!"'
+            },
+            {
+              icon: "✋",
+              text: "Buka penutup jem dan sapu pada roti kedua.",
+              isCorrect: false,
+              visualResult: "bare_hands_jelly",
+              robotReply: '"Alat sapuan tidak dinyatakan! Saya korek jem guna tangan kosong!"'
+            },
+            {
+              icon: "🍇",
+              text: "Buka penutup botol jem, cedok jem menggunakan mata pisau mentega, dan sapu rata pada permukaan atas roti kedua.",
+              isCorrect: true,
+              visualResult: "pb_and_jelly_done",
+              robotReply: '"Jem anggur berjaya disapu rata pada roti kedua menggunakan mata pisau!"'
+            }
+          ]
         },
         {
-          id: "cat", x: cx - 270, y: cy + 205, radius: 70, icon: "🐱", title: "KUCING KAMPUNG COMEL",
-          text: '"Meowww~! 🐾❤️ Kucing suka makan roti, tapi jangan letak mentega kacang di belakang roti tau!"'
-        },
-        {
-          id: "chest", x: cx + 275, y: cy + 205, radius: 72, icon: "🎁", title: "PETI MISTERI ALGORITMA",
-          text: "Fakta Komputer: Komputer tiada akal fikiran sendiri—ia ikut 100% arahan tepat pengaturcara!"
-        },
-        {
-          id: "apple_tree", x: cx + 340, y: cy - 55, radius: 80, icon: "🍎", title: "POKOK EPAL AJAIB",
-          text: "Pokok bergoyang dan sebiji epal segar gugur ke rumput! Nyum nyum! 🍏✨"
+          header: "LANGKAH 4: CANTUMKAN ROTI",
+          prompt: '"Langkah terakhir! Bagaimana cara cantumkan kedua-dua keping roti ini?"',
+          initialVisual: "pb_and_jelly_done",
+          options: [
+            {
+              icon: "🔄",
+              text: "Gosok kedua-dua keping roti bersama.",
+              isCorrect: false,
+              visualResult: "rub_backs_fail",
+              robotReply: '"Menggosok bahagian belakang roti yang kering! Mentega kacang melekat pada tangan saya!"'
+            },
+            {
+              icon: "🥞",
+              text: "Letak roti kedua di atas roti pertama.",
+              isCorrect: false,
+              visualResult: "upside_down_jelly",
+              robotReply: '"Roti kedua diletakkan tanpa diterbalikkan—bahagian jem menghadap ke atas!"'
+            },
+            {
+              icon: "🥪",
+              text: "Angkat roti kedua, terbalikkan supaya bahagian jem menghadap ke bawah, dan rapatkan tepat di atas bahagian mentega kacang roti pertama.",
+              isCorrect: true,
+              visualResult: "sandwich_complete",
+              robotReply: '"Diterbalikkan dan dirapatkan dengan tepat! Sandwic PB&J sempurna siap dimakan!"'
+            }
+          ]
         }
       ];
-    }
 
-    function showWorldToast(icon, title, text) {
-      const modal = document.getElementById("worldToastModal");
-      document.getElementById("worldToastIcon").textContent = icon;
-      document.getElementById("worldToastTitle").textContent = title;
-      document.getElementById("worldToastText").textContent = text;
-      modal.classList.remove("hidden");
+      /* ===================================================================
+         [BAHAGIAN D] NAVIGASI ANTARA HALAMAN
+      ==================================================================== */
+      function goToPage(pageNumber) {
+        state.currentPage = pageNumber;
+        document.getElementById("page1Login").classList.toggle("hidden", pageNumber !== 1);
+        document.getElementById("page2Customize").classList.toggle("hidden", pageNumber !== 2);
+        document.getElementById("page3WorldHud").classList.toggle("hidden", pageNumber !== 3);
+        document.getElementById("page4PbjGame").classList.toggle("hidden", pageNumber !== 4);
 
-      clearTimeout(state.worldProps.toastTimer);
-      state.worldProps.toastTimer = setTimeout(() => modal.classList.add("hidden"), 5500);
-    }
-
-    function hideWorldToast() {
-      document.getElementById("worldToastModal").classList.add("hidden");
-    }
-
-    document.getElementById("btnCloseWorldToast").addEventListener("click", hideWorldToast);
-
-    function triggerWorldProp(prop) {
-      if (!prop) return;
-      if (prop.isRobot) {
-        sfx.correct();
-        goToPage(4);
-        return;
-      }
-      if (prop.id === "cat") {
-        sfx.meow();
-        state.player.jumpTimer = 0.45;
-        state.player.floatingEmote = "❤️ Meow!";
-        state.player.emoteTimer = 2.0;
-      } else if (prop.id === "chest") {
-        sfx.sparkle();
-        state.worldProps.chestOpened = true;
-        state.player.jumpTimer = 0.45;
-        state.player.floatingEmote = "⭐ +1 Semangat!";
-        state.player.emoteTimer = 2.2;
-      } else if (prop.id === "apple_tree") {
-        sfx.equip();
-        state.worldProps.treeShakeTimer = 0.6;
-        state.worldProps.appleDropped = true;
-        state.player.floatingEmote = "🍎 Epal Segar!";
-        state.player.emoteTimer = 2.0;
-      } else {
-        sfx.pop();
-      }
-      showWorldToast(prop.icon, prop.title, prop.text);
-    }
-
-    window.addEventListener("keydown", (e) => {
-      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
-      const k = e.key.toLowerCase();
-      state.keys[k] = true;
-
-      if (state.currentPage === 3 && (k === "e" || k === " ")) {
-        e.preventDefault();
-        const props = getVillageProps(window.innerWidth, window.innerHeight);
-        const near = props.find((p) => Math.hypot(state.player.x - p.x, state.player.y - p.y) <= p.radius);
-        if (near) triggerWorldProp(near);
-      }
-    });
-
-    window.addEventListener("keyup", (e) => {
-      state.keys[e.key.toLowerCase()] = false;
-    });
-
-    worldCanvas.addEventListener("pointerdown", (e) => {
-      if (state.currentPage !== 3) return;
-      const rect = worldCanvas.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-
-      const props = getVillageProps(window.innerWidth, window.innerHeight);
-      for (const p of props) {
-        if (Math.hypot(clickX - p.x, clickY - p.y) < 55) {
-          if (Math.hypot(state.player.x - p.x, state.player.y - p.y) <= p.radius + 25) {
-            triggerWorldProp(p);
-            return;
-          }
+        const overlay = document.getElementById("backdropOverlay");
+        if (pageNumber === 3 || pageNumber === 4) {
+          overlay.classList.add("hidden");
+        } else {
+          overlay.classList.remove("hidden");
         }
-      }
 
-      sfx.pop();
-      state.player.targetX = Math.max(40, Math.min(window.innerWidth - 40, clickX));
-      state.player.targetY = Math.max(85, Math.min(window.innerHeight - 75, clickY));
-    });
-
-    document.getElementById("btnEditWatakHud").addEventListener("click", () => goToPage(2));
-    document.getElementById("btnInteractRobot").addEventListener("click", () => goToPage(4));
-
-    let stepSfxTimer = 0;
-    function updateWorldMovement(dt) {
-      const W = window.innerWidth;
-      const H = window.innerHeight;
-      state.robotNpc.x = W * 0.5;
-      state.robotNpc.y = H * 0.38;
-
-      if (!state.player.hasSpawnedNearRobot) {
-        state.player.x = state.robotNpc.x;
-        state.player.y = state.robotNpc.y + 115;
-        state.player.hasSpawnedNearRobot = true;
-      }
-
-      if (state.player.jumpTimer > 0) state.player.jumpTimer = Math.max(0, state.player.jumpTimer - dt);
-      if (state.player.emoteTimer > 0) state.player.emoteTimer = Math.max(0, state.player.emoteTimer - dt);
-      if (state.worldProps.treeShakeTimer > 0) state.worldProps.treeShakeTimer = Math.max(0, state.worldProps.treeShakeTimer - dt);
-
-      if (state.currentPage !== 3) return;
-
-      let vx = 0;
-      let vy = 0;
-      if (state.keys["w"] || state.keys["arrowup"]) vy -= 1;
-      if (state.keys["s"] || state.keys["arrowdown"]) vy += 1;
-      if (state.keys["a"] || state.keys["arrowleft"]) vx -= 1;
-      if (state.keys["d"] || state.keys["arrowright"]) vx += 1;
-
-      if (vx !== 0 || vy !== 0) {
-        state.player.targetX = null;
-        state.player.targetY = null;
-        const len = Math.hypot(vx, vy);
-        vx /= len;
-        vy /= len;
-      } else if (state.player.targetX !== null && state.player.targetY !== null) {
-        const dx = state.player.targetX - state.player.x;
-        const dy = state.player.targetY - state.player.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 6) {
+        if (pageNumber === 2) {
+          renderCustomizeSlots();
+        } else if (pageNumber === 3) {
+          document.getElementById("hudPlayerNick").textContent = state.student.nickname;
+          document.getElementById("hudPlayerSchool").textContent = `🏫 ${state.student.namaSekolah}`;
+          state.player.x = VILLAGE_CX;
+          state.player.y = VILLAGE_CY + 125;
           state.player.targetX = null;
           state.player.targetY = null;
-        } else {
-          vx = dx / dist;
-          vy = dy / dist;
+          updateCamera(1);
+        } else if (pageNumber === 4) {
+          hideWorldToast();
+          startPbjChallenge();
         }
       }
 
-      if (vx !== 0 || vy !== 0) {
-        state.player.walkCycle += dt * 10;
-        state.player.x = Math.max(40, Math.min(W - 40, state.player.x + vx * state.player.speed * dt));
-        state.player.y = Math.max(85, Math.min(H - 75, state.player.y + vy * state.player.speed * dt));
+      /* ===================================================================
+         [BAHAGIAN E] PAGE 1: LOG MASUK MURID
+      ==================================================================== */
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nama = document.getElementById("inputNamaPenuh").value.trim();
+        const sekolah = document.getElementById("inputNamaSekolah").value.trim();
+        const errEl = document.getElementById("loginErrorMsg");
 
-        stepSfxTimer -= dt;
-        if (stepSfxTimer <= 0) {
-          sfx.step();
-          stepSfxTimer = 0.24;
+        if (!nama || !sekolah) {
+          errEl.classList.remove("hidden");
+          return;
         }
-      } else {
-        state.player.walkCycle = 0;
-      }
+        errEl.classList.add("hidden");
 
-      const props = getVillageProps(W, H);
-      const near = props.find((p) => Math.hypot(state.player.x - p.x, state.player.y - p.y) <= p.radius);
-      state.worldProps.nearestId = near ? near.id : null;
+        const firstWord = nama.split(/\s+/)[0].slice(0, 12);
+        state.student.id = `${nama.toLowerCase().replace(/\s+/g, "_")}_${sekolah.toLowerCase().replace(/\s+/g, "_")}`;
+        state.student.namaPenuh = nama;
+        state.student.namaSekolah = sekolah;
+        state.student.nickname = firstWord;
 
-      const btn = document.getElementById("btnInteractRobot");
-      if (near) {
-        btn.classList.add("ring-4", "ring-amber-300");
-        btn.innerHTML = near.isRobot
-          ? `<span>🤖</span><span>MULA PB&amp;J [E]</span>`
-          : `<span>${near.icon}</span><span>TEKAN [E]</span>`;
-      } else {
-        btn.classList.remove("ring-4", "ring-amber-300");
-        btn.innerHTML = `<span>🤖</span><span>MULA PB&amp;J</span>`;
-      }
-    }
+        document.getElementById("inputNickname").value = firstWord;
+        document.getElementById("previewNicknamePill").textContent = firstWord;
+        document.getElementById("tagNamaSekolah").textContent = `${nama} • ${sekolah}`;
 
-    function drawVillageTree(ctx, x, y, scale, shakeX) {
-      ctx.save();
-      ctx.translate(x + (shakeX || 0), y);
-      ctx.scale(scale, scale);
-      ctx.fillStyle = "rgba(0,0,0,0.22)";
-      ctx.beginPath();
-      ctx.ellipse(0, 22, 30, 11, 0, 0, Math.PI * 2);
-      ctx.fill();
-      px(ctx, -7, 0, 14, 22, "#6b4226");
-      ctx.fillStyle = "#2d7a2b";
-      ctx.beginPath();
-      ctx.arc(-14, -6, 20, 0, Math.PI * 2);
-      ctx.arc(14, -6, 20, 0, Math.PI * 2);
-      ctx.arc(0, -18, 24, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#52b846";
-      ctx.beginPath();
-      ctx.arc(-8, -12, 16, 0, Math.PI * 2);
-      ctx.arc(8, -12, 16, 0, Math.PI * 2);
-      ctx.arc(0, -23, 18, 0, Math.PI * 2);
-      ctx.fill();
-      px(ctx, -10, -10, 5, 5, "#ef4444");
-      px(ctx, 8, -14, 5, 5, "#ef4444");
-      px(ctx, -2, -22, 5, 5, "#ef4444");
-      ctx.restore();
-    }
+        await saveStudentToFirebase({
+          event: "LOG_MASUK",
+          namaPenuh: nama,
+          namaSekolah: sekolah,
+          masaLogMasuk: new Date().toISOString()
+        });
 
-    function renderPage3World() {
-      const W = window.innerWidth;
-      const H = window.innerHeight;
-      wCtx.clearRect(0, 0, W, H);
-
-      wCtx.fillStyle = "#52b846";
-      wCtx.fillRect(0, 0, W, H);
-      const tile = 48;
-      for (let gx = 0; gx < W; gx += tile) {
-        for (let gy = 0; gy < H; gy += tile) {
-          if (((gx / tile) + (gy / tile)) % 2 === 0) {
-            wCtx.fillStyle = "#48a63d";
-            wCtx.fillRect(gx, gy, tile, tile);
-          }
-        }
-      }
-
-      const rx = W * 0.5;
-      const ry = H * 0.38;
-
-      wCtx.fillStyle = "#e7d5b3";
-      wCtx.beginPath();
-      wCtx.roundRect(rx - 36, ry - 40, 72, 240, 20);
-      wCtx.roundRect(rx - 280, ry + 75, 560, 44, 18);
-      wCtx.fill();
-
-      wCtx.fillStyle = "#fef3c7";
-      wCtx.strokeStyle = "#451a03";
-      wCtx.lineWidth = 4;
-      wCtx.beginPath();
-      wCtx.roundRect(rx - 85, ry - 155, 170, 95, 10);
-      wCtx.fill();
-      wCtx.stroke();
-
-      wCtx.fillStyle = "#6d4c7d";
-      wCtx.beginPath();
-      wCtx.moveTo(rx - 100, ry - 148);
-      wCtx.lineTo(rx, ry - 210);
-      wCtx.lineTo(rx + 100, ry - 148);
-      wCtx.closePath();
-      wCtx.fill();
-      wCtx.stroke();
-
-      wCtx.fillStyle = "#92400e";
-      wCtx.fillRect(rx - 18, ry - 108, 36, 48);
-
-      wCtx.fillStyle = "#38bdf8";
-      wCtx.strokeStyle = "#bae6fd";
-      wCtx.lineWidth = 4;
-      wCtx.beginPath();
-      wCtx.ellipse(rx - 330, ry + 35, 68, 42, 0, 0, Math.PI * 2);
-      wCtx.fill();
-      wCtx.stroke();
-      wCtx.font = "22px sans-serif";
-      wCtx.fillText("🦆", rx - 340 + Math.sin(state.time * 2) * 8, ry + 40);
-
-      const flowerSpots = [
-        [rx - 180, ry + 150], [rx + 190, ry + 150], [rx - 120, ry + 230],
-        [rx + 130, ry + 230], [rx - 350, ry + 180], [rx + 360, ry + 175]
-      ];
-      flowerSpots.forEach(([fx, fy], i) => {
-        wCtx.fillStyle = i % 2 === 0 ? "#fef08a" : "#f472b6";
-        wCtx.beginPath();
-        wCtx.arc(fx, fy, 5, 0, Math.PI * 2);
-        wCtx.fill();
+        goToPage(2);
       });
 
-      drawVillageTree(wCtx, rx - 360, ry - 80, 1.15, 0);
-      drawVillageTree(wCtx, rx - 210, ry - 110, 1.0, 0);
-      drawVillageTree(wCtx, rx + 210, ry - 110, 1.0, 0);
-      const treeShake = state.worldProps.treeShakeTimer > 0 ? Math.sin(state.time * 45) * 5 : 0;
-      drawVillageTree(wCtx, rx + 340, ry - 55, 1.25, treeShake);
-      if (state.worldProps.appleDropped) {
-        wCtx.font = "20px sans-serif";
-        wCtx.fillText("🍎", rx + 325, ry - 15);
-      }
+      /* ===================================================================
+         [BAHAGIAN F] PAGE 2: CIPTA WATAK & NAMA PANGGILAN (100% KEKAL ASAL)
+      ==================================================================== */
+      document.getElementById("btnKembaliLogin").addEventListener("click", () => goToPage(1));
 
-      wCtx.fillStyle = "#78350f";
-      wCtx.strokeStyle = "#2b1a0e";
-      wCtx.lineWidth = 3;
-      wCtx.beginPath();
-      wCtx.roundRect(rx - 68, ry + 10, 136, 36, 10);
-      wCtx.fill();
-      wCtx.stroke();
+      const nickInput = document.getElementById("inputNickname");
+      const nickPill = document.getElementById("previewNicknamePill");
 
-      px(wCtx, rx - 46, ry + 18, 22, 16, "#d97706");
-      px(wCtx, rx + 22, ry + 18, 22, 16, "#7e22ce");
-      wCtx.fillStyle = "#ffffff";
-      wCtx.beginPath();
-      wCtx.arc(rx, ry + 26, 11, 0, Math.PI * 2);
-      wCtx.fill();
-
-      const props = getVillageProps(W, H);
-      props.forEach((p) => {
-        const isNear = state.worldProps.nearestId === p.id;
-        wCtx.save();
-        wCtx.strokeStyle = isNear ? "#fef08a" : "rgba(255, 255, 255, 0.45)";
-        wCtx.lineWidth = isNear ? 3.5 : 2;
-        wCtx.setLineDash([7, 5]);
-        wCtx.beginPath();
-        wCtx.ellipse(p.x, p.y + 18, p.isRobot ? 86 : 36, p.isRobot ? 38 : 18, 0, 0, Math.PI * 2);
-        wCtx.stroke();
-        wCtx.restore();
+      nickInput.addEventListener("input", () => {
+        const val = nickInput.value.trim() || "Nama Panggilan";
+        state.student.nickname = val;
+        nickPill.textContent = val;
       });
 
-      drawNpcMini(wCtx, rx - 220, ry + 85, "#ea580c", "#dc2626", "Evan");
-      drawNpcMini(wCtx, rx + 225, ry + 85, "#9333ea", "#facc15", "Johnna");
+      document.getElementById("btnFocusNickname").addEventListener("click", () => {
+        nickInput.focus();
+        nickInput.select();
+      });
 
-      px(wCtx, rx - 163, ry - 35, 36, 26, "#fef3c7");
-      px(wCtx, rx - 148, ry - 9, 6, 16, "#78350f");
-      wCtx.font = "14px sans-serif";
-      wCtx.fillText("📋", rxBaseX(rx, -153), ry - 17);
+      document.querySelectorAll(".cat-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.character.activeCategory = tab.dataset.cat;
+          document.querySelectorAll(".cat-tab").forEach((t) => {
+            if (t.dataset.cat === state.character.activeCategory) {
+              t.className = "cat-tab rpg-btn py-2.5 rounded-xl bg-amber-400 text-stone-950 font-black text-xs";
+            } else {
+              t.className = "cat-tab rpg-btn py-2.5 rounded-xl bg-stone-100 text-stone-700 font-black text-xs";
+            }
+          });
+          renderCustomizeSlots();
+        });
+      });
 
-      const catBounce = Math.sin(state.time * 4) * 2;
-      wCtx.font = "28px sans-serif";
-      wCtx.fillText("🐱", rx - 284, ry + 212 + catBounce);
+      function renderCustomizeSlots() {
+        const cat = state.character.activeCategory;
+        const group = CUSTOMIZE_SLOTS[cat];
+        document.getElementById("activeCategoryTitle").textContent = group.title;
 
-      wCtx.font = "30px sans-serif";
-      wCtx.fillText(state.worldProps.chestOpened ? "📭" : "🎁", rx + 260, ry + 212);
+        const grid = document.getElementById("assetSlotGrid");
+        grid.innerHTML = "";
+        grid.className = group.items.length === 3 ? "grid grid-cols-3 gap-3" : "grid grid-cols-4 gap-3";
 
-      const robotBob = Math.sin(state.time * 3) * 3;
-      drawCharacterSprite(wCtx, rx, ry + robotBob, 2.0, "Cef Robot PB&J", true);
+        group.items.forEach((item) => {
+          const isSelected = state.character[cat] && state.character[cat].id === item.id;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = isSelected
+            ? "rpg-btn p-2.5 rounded-2xl bg-amber-200 border-3 border-amber-600 flex flex-col items-center justify-center gap-1.5"
+            : "rpg-btn p-2.5 rounded-2xl bg-white hover:bg-amber-50 flex flex-col items-center justify-center gap-1.5";
 
-      const jumpOffset = state.player.jumpTimer > 0 ? -Math.sin((state.player.jumpTimer / 0.45) * Math.PI) * 24 : 0;
-      const playerBob = Math.abs(Math.sin(state.player.walkCycle)) * -3 + jumpOffset;
-      drawCharacterSprite(wCtx, state.player.x, state.player.y + playerBob, 1.9, state.student.nickname, false);
+          const thumb = document.createElement("canvas");
+          thumb.width = 96;
+          thumb.height = 96;
+          thumb.className = "w-16 h-16 sm:w-20 sm:h-20 block";
+          drawCategoryThumbnail(thumb.getContext("2d"), cat, item);
 
-      if (state.player.emoteTimer > 0 && state.player.floatingEmote) {
-        wCtx.font = "900 13px 'Nunito', sans-serif";
-        wCtx.fillStyle = "#fef08a";
-        wCtx.strokeStyle = "#1c1917";
-        wCtx.lineWidth = 3;
-        wCtx.textAlign = "center";
-        wCtx.strokeText(state.player.floatingEmote, state.player.x, state.player.y - 95);
-        wCtx.fillText(state.player.floatingEmote, state.player.x, state.player.y - 95);
-      }
-    }
+          const lbl = document.createElement("span");
+          lbl.className = "font-black text-[11px] text-stone-800 text-center leading-tight";
+          lbl.textContent = item.label;
 
-    function rxBaseX(rx, offset) { return rx + offset; }
-
-    function drawNpcMini(ctx, x, y, shirtColor, hatColor, label) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.fillStyle = "rgba(0,0,0,0.22)";
-      ctx.beginPath();
-      ctx.ellipse(0, 18, 16, 6, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.scale(1.8, 1.8);
-      px(ctx, -7, -6, 14, 13, shirtColor);
-      px(ctx, -7, -19, 14, 13, "#f5c8a8");
-      px(ctx, -4, -14, 2, 3, "#1c1917");
-      px(ctx, 2, -14, 2, 3, "#1c1917");
-      px(ctx, -8, -22, 16, 4, hatColor);
-      ctx.restore();
-
-      ctx.font = "900 11px 'Nunito', sans-serif";
-      ctx.fillStyle = "rgba(28, 25, 23, 0.85)";
-      ctx.beginPath();
-      ctx.roundRect(x - 28, y - 56, 56, 19, 9);
-      ctx.fill();
-      ctx.fillStyle = "#fde68a";
-      ctx.textAlign = "center";
-      ctx.fillText(label, x, y - 43);
-    }
-
-    /* ===================================================================
-       [BAHAGIAN 8] PAGE 4: PERMAINAN PB&J VISUAL HD + KONFETI & SIJIL
-    ==================================================================== */
-    function spawnConfettiBurst(count = 45) {
-      const colors = ["#f43f5e", "#facc15", "#4ade80", "#38bdf8", "#a855f7", "#fb923c"];
-      for (let i = 0; i < count; i++) {
-        state.pbjGame.confetti.push({
-          x: 310 + (Math.random() - 0.5) * 120,
-          y: 160,
-          vx: (Math.random() - 0.5) * 320,
-          vy: -140 - Math.random() * 180,
-          size: 5 + Math.random() * 6,
-          color: colors[i % colors.length],
-          life: 2.2
+          card.appendChild(thumb);
+          card.appendChild(lbl);
+          card.onclick = () => {
+            state.character[cat] = item;
+            renderCustomizeSlots();
+          };
+          grid.appendChild(card);
         });
       }
-    }
 
-    function startPbjChallenge() {
-      resizeAllCanvases();
-      state.pbjGame.stepIndex = 0;
-      state.pbjGame.mistakes = 0;
-      state.pbjGame.startTimeMs = Date.now();
-      state.pbjGame.isAnimating = false;
-      state.pbjGame.confetti = [];
-      loadPbjStep(0);
-    }
+      document.getElementById("btnMulaDunia").addEventListener("click", () => {
+        const nick = nickInput.value.trim();
+        state.student.nickname = nick || state.student.namaPenuh.split(/\s+/)[0] || "Pemain";
+        goToPage(3);
+      });
 
-    function loadPbjStep(idx) {
-      state.pbjGame.stepIndex = idx;
-      const step = PBJ_STEPS[idx];
-      state.pbjGame.visualState = step.initialVisual;
-      state.pbjGame.isAnimating = false;
+      /* ===================================================================
+         [BAHAGIAN G] PELUKIS PIXEL-ART WATAK & CEF ROBOT YANG LEBIH LAWA
+      ==================================================================== */
+      function px(ctx, x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
 
-      document.querySelectorAll(".step-dot").forEach((dot, i) => {
-        if (i < idx) {
-          dot.className = "step-dot w-7 h-7 rounded-lg bg-emerald-500 text-white font-black text-xs flex items-center justify-center";
-          dot.textContent = "✓";
-        } else if (i === idx) {
-          dot.className = "step-dot w-7 h-7 rounded-lg bg-stone-900 text-amber-300 font-black text-xs flex items-center justify-center scale-110";
-          dot.textContent = String(i + 1);
+      function drawCategoryThumbnail(ctx, cat, item) {
+        ctx.clearRect(0, 0, 96, 96);
+        if (cat === "skin") {
+          ctx.fillStyle = item.color;
+          ctx.strokeStyle = "#382315";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(48, 48, 28, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = item.shade;
+          ctx.beginPath();
+          ctx.arc(48, 52, 22, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.fill();
+        } else if (cat === "hair") {
+          ctx.save();
+          ctx.translate(48, 66);
+          ctx.scale(2.4, 2.4);
+          if (item.id === "tudung") {
+            px(ctx, -9, -22, 18, 22, "#f9a8d4");
+            px(ctx, -10, -18, 20, 18, "#f472b6");
+            px(ctx, -6, -18, 12, 12, "#fde2cc");
+            px(ctx, -7, -6, 14, 7, "#fbcfe8");
+          } else {
+            px(ctx, -6, -18, 12, 13, "#fde2cc");
+            drawHairLayer(ctx, item.id, true);
+            drawHairLayer(ctx, item.id, false);
+          }
+          ctx.restore();
+        } else if (cat === "outfit") {
+          ctx.save();
+          ctx.translate(48, 56);
+          ctx.scale(2.5, 2.5);
+          drawOutfitLayer(ctx, item.id, "#fde2cc");
+          ctx.restore();
+        } else if (cat === "accessory") {
+          ctx.save();
+          ctx.translate(48, 54);
+          ctx.scale(2.6, 2.6);
+          if (item.id === "none") {
+            ctx.strokeStyle = "#a8a29e";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(0, 0, 9, 0, Math.PI * 2);
+            ctx.moveTo(-6, 6);
+            ctx.lineTo(6, -6);
+            ctx.stroke();
+          } else if (item.id === "sunglasses") {
+            px(ctx, -9, -3, 7, 5, "#1c1917");
+            px(ctx, 2, -3, 7, 5, "#1c1917");
+            px(ctx, -2, -2, 4, 1.5, "#d97706");
+            px(ctx, -8, -2, 2, 1.5, "#fde047");
+            px(ctx, 3, -2, 2, 1.5, "#fde047");
+          } else if (item.id === "duck_cap") {
+            px(ctx, -8, -6, 4, 6, "#f472b6");
+            px(ctx, -4, -7, 4, 7, "#facc15");
+            px(ctx, 0, -7, 4, 7, "#4ade80");
+            px(ctx, 4, -6, 4, 6, "#38bdf8");
+            px(ctx, -9, -1, 18, 2.5, "#a855f7");
+            px(ctx, -2, -5, 4, 3, "#fef08a");
+            px(ctx, 2, -4, 1.5, 1, "#f97316");
+          } else if (item.id === "reading_glasses") {
+            ctx.strokeStyle = "#78350f";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(-8.5, -3, 6.5, 5);
+            ctx.strokeRect(2, -3, 6.5, 5);
+            px(ctx, -2, -1.5, 4, 1.5, "#78350f");
+            px(ctx, -7, -2, 2, 2, "#e0f2fe");
+            px(ctx, 3.5, -2, 2, 2, "#e0f2fe");
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawHairLayer(ctx, hairId, isBack) {
+        if (isBack) {
+          if (hairId === "blonde_braids") {
+            px(ctx, -9, -19, 18, 17, "#eab308");
+            px(ctx, -10, -14, 3, 14, "#facc15");
+            px(ctx, 7, -14, 3, 14, "#facc15");
+          } else if (hairId === "curly_red") {
+            px(ctx, -10, -21, 20, 16, "#b91c1c");
+            px(ctx, -11, -16, 3, 11, "#dc2626");
+            px(ctx, 8, -16, 3, 11, "#dc2626");
+          } else if (hairId === "tudung") {
+            px(ctx, -9, -22, 18, 19, "#f472b6");
+          }
+          return;
+        }
+
+        if (hairId === "short_brown") {
+          px(ctx, -8, -22, 16, 5, "#4a2c18");
+          px(ctx, -6, -24, 5, 3, "#5c3820");
+          px(ctx, 1, -24, 6, 3, "#3b2314");
+          px(ctx, -8, -18, 2, 5, "#4a2c18");
+          px(ctx, 6, -18, 2, 5, "#4a2c18");
+        } else if (hairId === "blonde_braids") {
+          px(ctx, -8, -22, 16, 5, "#facc15");
+          px(ctx, -9, -18, 3, 15, "#eab308");
+          px(ctx, 6, -18, 3, 15, "#eab308");
+          px(ctx, -9, -6, 3, 2, "#f43f5e");
+          px(ctx, 6, -6, 3, 2, "#f43f5e");
+        } else if (hairId === "curly_red") {
+          px(ctx, -9, -23, 18, 6, "#dc2626");
+          px(ctx, -10, -19, 3, 10, "#b91c1c");
+          px(ctx, 7, -19, 3, 10, "#b91c1c");
+          px(ctx, -6, -24, 4, 2, "#ef4444");
+          px(ctx, 2, -24, 4, 2, "#ef4444");
+        } else if (hairId === "tudung") {
+          px(ctx, -9, -22, 18, 4, "#f9a8d4");
+          px(ctx, -9, -18, 2.5, 11, "#f9a8d4");
+          px(ctx, 6.5, -18, 2.5, 11, "#f9a8d4");
+          px(ctx, -8, -8, 16, 7, "#fbcfe8");
+          px(ctx, -6, -3, 12, 4, "#f9a8d4");
+        }
+      }
+
+      function drawOutfitLayer(ctx, outfitId, skinColor) {
+        const id = outfitId || "boy_school";
+        if (id === "girl_school") {
+          px(ctx, -7, -7, 14, 8, "#ffffff");
+          px(ctx, -6, -7, 12, 2, "#e2e8f0");
+          px(ctx, 2, -5, 2.5, 2.5, "#1d4ed8");
+          px(ctx, -7, 1, 14, 8, "#38bdf8");
+          px(ctx, -3, 1, 2, 8, "#0284c7");
+          px(ctx, 2, 1, 2, 8, "#0284c7");
+          px(ctx, -9, -6, 2, 7, "#ffffff");
+          px(ctx, 7, -6, 2, 7, "#ffffff");
+          px(ctx, -9, 1, 2, 2, skinColor);
+          px(ctx, 7, 1, 2, 2, skinColor);
+          px(ctx, -5, 9, 4, 2, skinColor);
+          px(ctx, 1, 9, 4, 2, skinColor);
+          px(ctx, -6, 10.5, 5, 2.5, "#f8fafc");
+          px(ctx, 1, 10.5, 5, 2.5, "#f8fafc");
+        } else if (id === "dino") {
+          px(ctx, -8, -7, 16, 16, "#4ade80");
+          px(ctx, -5, -4, 10, 11, "#fef08a");
+          px(ctx, -10, -5, 2, 7, "#22c55e");
+          px(ctx, 8, -5, 2, 7, "#22c55e");
+          px(ctx, 7, 3, 5, 5, "#22c55e");
+          px(ctx, 11, 2, 2, 3, "#15803d");
+          px(ctx, -6, 9, 5, 4, "#22c55e");
+          px(ctx, 1, 9, 5, 4, "#22c55e");
+          px(ctx, -6, 12, 1.5, 1, "#ffffff");
+          px(ctx, 4.5, 12, 1.5, 1, "#ffffff");
+          px(ctx, -9, -23, 18, 4, "#22c55e");
+          px(ctx, -9, -19, 2, 12, "#22c55e");
+          px(ctx, 7, -19, 2, 12, "#22c55e");
+          px(ctx, -5, -24, 3, 2, "#ffffff");
+          px(ctx, 2, -24, 3, 2, "#ffffff");
         } else {
-          dot.className = "step-dot w-7 h-7 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center";
-          dot.textContent = String(i + 1);
+          px(ctx, -7, -7, 14, 9, "#ffffff");
+          px(ctx, -1, -6, 2, 7, "#dc2626");
+          px(ctx, 2.5, -5, 2.5, 2.5, "#1e3a8a");
+          px(ctx, -7, 1, 14, 1.5, "#1c1917");
+          px(ctx, -1, 1, 2, 1.5, "#facc15");
+          px(ctx, -7, 2.5, 14, 5, "#d6b88d");
+          px(ctx, -1, 2.5, 2, 5, "#b89668");
+          px(ctx, -9, -6, 2, 4, "#ffffff");
+          px(ctx, 7, -6, 2, 4, "#ffffff");
+          px(ctx, -9, -2, 2, 4, skinColor);
+          px(ctx, 7, -2, 2, 4, skinColor);
+          px(ctx, -5, 7.5, 4, 3, skinColor);
+          px(ctx, 1, 7.5, 4, 3, skinColor);
+          px(ctx, -6, 10, 5, 3, "#1c1917");
+          px(ctx, 1, 10, 5, 3, "#1c1917");
+        }
+      }
+
+      /* Lukisan Cef Robot Moden & Comel (Versi Dinaik Taraf) */
+      function drawEnhancedChefRobot(ctx, mood) {
+        const wave = Math.sin(state.time * 4.5) * 2;
+
+        // Kaki logam beroda/tapak kemas
+        px(ctx, -7, 7, 5, 5, "#334155");
+        px(ctx, 2, 7, 5, 5, "#334155");
+        px(ctx, -8, 11, 6, 2.5, "#0f172a");
+        px(ctx, 2, 11, 6, 2.5, "#0f172a");
+
+        // Badan Robot Berperincian Metalik + Apron Cef Putih
+        ctx.fillStyle = "#e2e8f0";
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(-10, -7, 20, 15, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        // Apron Cef Putih & Skaf Merah
+        px(ctx, -7, -3, 14, 10, "#ffffff");
+        px(ctx, -6, -6, 12, 2.5, "#ef4444");
+        px(ctx, -2, -4.5, 4, 3, "#dc2626");
+
+        // Panel Skrin Dada Bercahaya
+        px(ctx, -5, 0, 10, 5, "#0f172a");
+        px(ctx, -3.5, 1.5, 2, 2, "#38bdf8");
+        px(ctx, -0.5, 1.5, 2, 2, "#4ade80");
+        px(ctx, 2.5, 1.5, 1.5, 2, "#facc15");
+
+        // Lengan Robotik Bersendi + Penyepit/Sarung Tangan Cef
+        ctx.save();
+        ctx.translate(-10, -4);
+        ctx.rotate((-15 + wave * 4) * Math.PI / 180);
+        px(ctx, -3.5, 0, 3.5, 7, "#94a3b8");
+        px(ctx, -4, 6, 4.5, 3, "#38bdf8");
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(10, -4);
+        ctx.rotate((15 - wave * 4) * Math.PI / 180);
+        px(ctx, 0, 0, 3.5, 7, "#94a3b8");
+        px(ctx, -0.5, 6, 4.5, 3, "#38bdf8");
+        ctx.restore();
+
+        // Telinga Antena Sisi
+        px(ctx, -11.5, -17, 2.5, 6, "#38bdf8");
+        px(ctx, 9, -17, 2.5, 6, "#38bdf8");
+
+        // Kepala Robot Berbucu Bulat
+        ctx.fillStyle = "#f8fafc";
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(-9.5, -22, 19, 14, 4.5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Visor Skrin Wajah Digital
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.roundRect(-7.5, -19.5, 15, 9, 2.5);
+        ctx.fill();
+
+        // Ekspresi Mata Digital Mengikut Keadaan
+        if (mood === "error") {
+          // Mata Pening (X X)
+          ctx.strokeStyle = "#fb7185";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(-5.5, -17.5); ctx.lineTo(-2.5, -14.5);
+          ctx.moveTo(-2.5, -17.5); ctx.lineTo(-5.5, -14.5);
+          ctx.moveTo(2.5, -17.5); ctx.lineTo(5.5, -14.5);
+          ctx.moveTo(5.5, -17.5); ctx.lineTo(2.5, -14.5);
+          ctx.stroke();
+          px(ctx, -2, -12.5, 4, 1.2, "#fb7185");
+        } else if (mood === "happy") {
+          // Mata Gembira (^ ^)
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-5.5, -15); ctx.lineTo(-4, -17.2); ctx.lineTo(-2.5, -15);
+          ctx.moveTo(2.5, -15); ctx.lineTo(4, -17.2); ctx.lineTo(5.5, -15);
+          ctx.stroke();
+          px(ctx, -2.5, -13, 5, 1.6, "#4ade80");
+        } else {
+          // Mata Biasa Bercahaya Biru + Pipi Comel
+          px(ctx, -5.5, -17.5, 3, 3.5, "#38bdf8");
+          px(ctx, 2.5, -17.5, 3, 3.5, "#38bdf8");
+          px(ctx, -4.8, -17, 1.2, 1.2, "#ffffff");
+          px(ctx, 3.2, -17, 1.2, 1.2, "#ffffff");
+          px(ctx, -6, -13.2, 2, 1.2, "#f472b6");
+          px(ctx, 4, -13.2, 2, 1.2, "#f472b6");
+          px(ctx, -2, -13, 4, 1.3, "#38bdf8");
+        }
+
+        // Topi Cef Tinggi Berlipat & Lambang Bintang
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(-4.5, -27.5, 3.5, 0, Math.PI * 2);
+        ctx.arc(0, -29, 4.2, 0, Math.PI * 2);
+        ctx.arc(4.5, -27.5, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        px(ctx, -7, -26.5, 14, 4.5, "#ffffff");
+        px(ctx, -7, -23.5, 14, 1.5, "#facc15");
+      }
+
+      function drawCharacterSprite(ctx, x, y, scale, nickname, isRobot, robotMood) {
+        ctx.save();
+        ctx.translate(Math.round(x), Math.round(y));
+
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        // Bayang bawah kaki
+        ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
+        ctx.beginPath();
+        ctx.ellipse(0, 13, 11, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isRobot) {
+          const robotImg = loadedImages[CUSTOM_IMAGE_PATHS.robotChef];
+          if (robotImg && robotImg.complete && robotImg.naturalWidth > 0) {
+            ctx.drawImage(robotImg, -16, -28, 32, 40);
+          } else {
+            drawEnhancedChefRobot(ctx, robotMood || "normal");
+          }
+        } else {
+          const skin = state.character.skin || CUSTOMIZE_SLOTS.skin.items[0];
+          const hairId = (state.character.hair && state.character.hair.id) || "short_brown";
+          const outfitId = (state.character.outfit && state.character.outfit.id) || "boy_school";
+          const accId = (state.character.accessory && state.character.accessory.id) || "none";
+
+          drawHairLayer(ctx, hairId, true);
+          drawOutfitLayer(ctx, outfitId, skin.color);
+
+          px(ctx, -7, -20, 14, 13, skin.color);
+          px(ctx, -7, -9, 14, 2, skin.shade);
+
+          px(ctx, -4, -15, 2, 3, "#1c1917");
+          px(ctx, 2, -15, 2, 3, "#1c1917");
+          px(ctx, -3.5, -14.5, 1, 1, "#ffffff");
+          px(ctx, 2.5, -14.5, 1, 1, "#ffffff");
+          px(ctx, -6, -12, 2, 1.5, "#fda4af");
+          px(ctx, 4, -12, 2, 1.5, "#fda4af");
+          px(ctx, -2, -11, 4, 1.5, "#be123c");
+
+          drawHairLayer(ctx, hairId, false);
+
+          if (accId === "sunglasses") {
+            px(ctx, -6, -15.5, 5, 3.5, "#1c1917");
+            px(ctx, 1, -15.5, 5, 3.5, "#1c1917");
+            px(ctx, -1, -14.5, 2, 1, "#d97706");
+          } else if (accId === "duck_cap") {
+            px(ctx, -7, -23.5, 3.5, 3.5, "#f472b6");
+            px(ctx, -3.5, -24, 3.5, 4, "#facc15");
+            px(ctx, 0, -24, 3.5, 4, "#4ade80");
+            px(ctx, 3.5, -23.5, 3.5, 3.5, "#38bdf8");
+            px(ctx, -8, -20.5, 16, 1.8, "#a855f7");
+            px(ctx, -1.5, -22.5, 3, 2, "#fef08a");
+          } else if (accId === "reading_glasses") {
+            ctx.strokeStyle = "#78350f";
+            ctx.lineWidth = 1.1;
+            ctx.strokeRect(-5.8, -15.5, 4.6, 3.6);
+            ctx.strokeRect(1.2, -15.5, 4.6, 3.6);
+            px(ctx, -1.2, -14.2, 2.4, 1, "#78350f");
+          }
+        }
+
+        ctx.restore();
+
+        if (nickname) {
+          ctx.font = "900 12px 'Nunito', sans-serif";
+          const tw = ctx.measureText(nickname).width;
+          const bw = Math.max(54, tw + 22);
+          const bh = 22;
+          const by = -32 * scale - bh;
+
+          ctx.fillStyle = isRobot ? "#fef08a" : "rgba(24, 24, 27, 0.92)";
+          ctx.strokeStyle = isRobot ? "#2b1a0e" : "#34d399";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-bw / 2, by, bw, bh, 11);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isRobot ? "#1c1917" : "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(nickname, 0, by + bh / 2);
+        }
+
+        ctx.restore();
+      }
+
+      function renderPage2Preview() {
+        const canvas = document.getElementById("avatarPreviewCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+        ctx.beginPath();
+        ctx.ellipse(W / 2, H * 0.76, 86, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const idleBob = Math.sin(state.time * 3.5) * 4;
+        drawCharacterSprite(ctx, W / 2, H * 0.64 + idleBob, 6.2, "", false);
+      }
+
+      /* ===================================================================
+         [BAHAGIAN H] PAGE 3: DUNIA UTAMA LUAS DENGAN KAMERA MENGIKUT PEMAIN
+      ==================================================================== */
+      const worldCanvas = document.getElementById("worldCanvas");
+      const wCtx = worldCanvas.getContext("2d");
+
+      function resizeWorldCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        worldCanvas.width = Math.round(window.innerWidth * dpr);
+        worldCanvas.height = Math.round(window.innerHeight * dpr);
+        wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        wCtx.imageSmoothingEnabled = false;
+      }
+      window.addEventListener("resize", resizeWorldCanvas);
+      resizeWorldCanvas();
+
+      // Senarai Watak & Objek Interaktif Dalam Koordinat Dunia (2400 x 1600)
+      function getVillageProps() {
+        return [
+          {
+            id: "chef_robot",
+            x: VILLAGE_CX,
+            y: VILLAGE_CY,
+            radius: 130,
+            icon: "🤖",
+            title: "CEF ROBOT PB&J",
+            isRobot: true
+          },
+          {
+            id: "evan",
+            x: VILLAGE_CX - 235,
+            y: VILLAGE_CY + 95,
+            radius: 85,
+            icon: "👦🏻",
+            title: "EVAN • RAKAN DAPUR",
+            quotes: [
+              '"Jangan tulis \'ambil roti\' saja! Tadi Cef Robot tumbuk plastik roti sampai penyek!"',
+              '"Kalau kita lupa suruh buka ikatan plastik, robot takkan buka sendiri tau!"',
+              '"Cuba klik Peti Misteri di sebelah kanan tu, ada fakta best tentang komputer!"'
+            ]
+          },
+          {
+            id: "johnna",
+            x: VILLAGE_CX + 235,
+            y: VILLAGE_CY + 95,
+            radius: 85,
+            icon: "👧🏻",
+            title: "JOHNNA • PAKAR ALGORITMA",
+            quotes: [
+              '"Ingat! Sebut buka penutup botol, pegang PEMEGANG pisau, dan sapu guna MATA pisau!"',
+              '"Masa cantum roti nanti, pastikan bahagian jem diterbalikkan ke bawah!"',
+              '"Algoritma ialah langkah demi langkah yang jelas dan tersusun!"'
+            ]
+          },
+          {
+            id: "recipe_board",
+            x: VILLAGE_CX - 155,
+            y: VILLAGE_CY - 15,
+            radius: 75,
+            icon: "📋",
+            title: "PAPAN RESIPI PB&J",
+            text: "Bahan Dapur: 🍞 2 Keping Roti • 🥜 Mentega Kacang • 🍇 Jem Anggur • 🔪 Pisau Mentega"
+          },
+          {
+            id: "cat",
+            x: VILLAGE_CX - 290,
+            y: VILLAGE_CY + 225,
+            radius: 78,
+            icon: "🐱",
+            title: "MOCHI SI KUCING KAMPUNG",
+            quotes: [
+              '"Meowww~! 🐾❤️ Terima kasih belai Mochi! Jangan letak mentega kacang di belakang roti tau!"',
+              '"Purrrr~ 🐱✨ Mochi suka tengok awak berjalan keliling kampung!"',
+              '"Meow! 🥪 Cef Robot dah tunggu di meja dapur tengah tu!"'
+            ]
+          },
+          {
+            id: "chest",
+            x: VILLAGE_CX + 295,
+            y: VILLAGE_CY + 225,
+            radius: 78,
+            icon: "🎁",
+            title: "PETI MISTERI ALGORITMA",
+            text: "Fakta Komputer: Komputer tiada akal fikiran sendiri—ia ikut 100% arahan tepat pengaturcara!"
+          },
+          {
+            id: "apple_tree",
+            x: VILLAGE_CX + 410,
+            y: VILLAGE_CY - 70,
+            radius: 88,
+            icon: "🍎",
+            title: "POKOK EPAL AJAIB",
+            text: "Pokok bergoyang dan sebiji epal merah segar gugur ke rumput! Nyum nyum! 🍏✨"
+          },
+          {
+            id: "duck_pond",
+            x: VILLAGE_CX - 390,
+            y: VILLAGE_CY + 35,
+            radius: 95,
+            icon: "🦆",
+            title: "KOLAM ITIK KAMPUNG",
+            text: '"Kuek kuek! 🦆💦 Air kolam sangat sejuk dan jernih! Selamat berjaya siapkan sandwic PB&J!"'
+          }
+        ];
+      }
+
+      function showWorldToast(icon, title, text) {
+        const modal = document.getElementById("worldToastModal");
+        document.getElementById("worldToastIcon").textContent = icon;
+        document.getElementById("worldToastTitle").textContent = title;
+        document.getElementById("worldToastText").textContent = text;
+        modal.classList.remove("hidden");
+
+        clearTimeout(state.worldProps.toastTimer);
+        state.worldProps.toastTimer = setTimeout(() => {
+          modal.classList.add("hidden");
+        }, 5500);
+      }
+
+      function hideWorldToast() {
+        document.getElementById("worldToastModal").classList.add("hidden");
+      }
+
+      document.getElementById("btnCloseWorldToast").addEventListener("click", hideWorldToast);
+
+      function triggerWorldProp(prop) {
+        if (!prop) return;
+        if (prop.isRobot) {
+          goToPage(4);
+          return;
+        }
+
+        let displayText = prop.text || "";
+
+        if (prop.id === "evan") {
+          displayText = prop.quotes[state.worldProps.evanTalkCount % prop.quotes.length];
+          state.worldProps.evanTalkCount++;
+          state.player.floatingEmote = "💬 Hai Evan!";
+          state.player.emoteTimer = 1.8;
+        } else if (prop.id === "johnna") {
+          displayText = prop.quotes[state.worldProps.johnnaTalkCount % prop.quotes.length];
+          state.worldProps.johnnaTalkCount++;
+          state.player.floatingEmote = "💡 Tip Hebat!";
+          state.player.emoteTimer = 1.8;
+        } else if (prop.id === "cat") {
+          displayText = prop.quotes[Math.floor(Math.random() * prop.quotes.length)];
+          state.player.jumpTimer = 0.45;
+          state.worldProps.catHeartsTimer = 2.2;
+          state.player.floatingEmote = "❤️ Meowww!";
+          state.player.emoteTimer = 2.0;
+        } else if (prop.id === "chest") {
+          state.worldProps.chestOpened = !state.worldProps.chestOpened;
+          state.player.jumpTimer = 0.45;
+          state.player.floatingEmote = "⭐ +1 Semangat!";
+          state.player.emoteTimer = 2.2;
+        } else if (prop.id === "apple_tree") {
+          state.worldProps.treeShakeTimer = 0.65;
+          state.worldProps.appleDropped = true;
+          state.player.floatingEmote = "🍎 Epal Segar!";
+          state.player.emoteTimer = 2.0;
+        } else if (prop.id === "duck_pond") {
+          state.player.floatingEmote = "🦆 Kuek Kuek!";
+          state.player.emoteTimer = 1.8;
+        }
+
+        showWorldToast(prop.icon, prop.title, displayText);
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+        const k = e.key.toLowerCase();
+        state.keys[k] = true;
+
+        if (state.currentPage === 3 && (k === "e" || k === " ")) {
+          e.preventDefault();
+          const props = getVillageProps();
+          const near = props.find((p) => Math.hypot(state.player.x - p.x, state.player.y - p.y) <= p.radius);
+          if (near) {
+            triggerWorldProp(near);
+          }
         }
       });
 
-      document.getElementById("stepPromptHeader").textContent = step.header;
-      document.getElementById("robotFaceEmoji").textContent = "🤖";
-      document.getElementById("robotSpeechBubble").textContent = step.prompt;
-      document.getElementById("livePseudocodeText").textContent = step.initialCode;
-      document.getElementById("liveAlgoStatus").textContent = "[MENUNGGU]";
-      document.getElementById("liveAlgoStatus").className = "font-code text-[10px] text-amber-300 shrink-0";
-
-      document.getElementById("visualResultBadge").classList.add("hidden");
-      document.getElementById("btnCubaSemulaLangkah").classList.add("hidden");
-      document.getElementById("btnLangkahSeterusnya").classList.add("hidden");
-
-      const cardsBox = document.getElementById("instructionCardsBox");
-      cardsBox.innerHTML = "";
-
-      step.options.forEach((opt) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.dataset.silent = "true";
-        btn.className = "rpg-btn w-full text-left p-3.5 rounded-2xl bg-white hover:bg-amber-50 flex items-center gap-3";
-        btn.innerHTML = `
-          <div class="w-11 h-11 rounded-xl bg-amber-200 border-2 border-stone-900 flex items-center justify-center text-2xl shrink-0">
-            ${opt.icon}
-          </div>
-          <div class="font-extrabold text-xs sm:text-sm text-stone-900 leading-snug">
-            ${opt.text}
-          </div>
-        `;
-        btn.onclick = () => executeRobotInstruction(opt, btn);
-        cardsBox.appendChild(btn);
-      });
-    }
-
-    function executeRobotInstruction(opt, clickedBtn) {
-      if (state.pbjGame.isAnimating) return;
-      state.pbjGame.isAnimating = true;
-      state.pbjGame.visualState = opt.visualResult;
-
-      document.querySelectorAll("#instructionCardsBox button").forEach((b) => {
-        b.disabled = true;
-        b.classList.remove("ring-4", "ring-emerald-400", "ring-rose-400", "bg-emerald-50", "bg-rose-50");
+      window.addEventListener("keyup", (e) => {
+        state.keys[e.key.toLowerCase()] = false;
       });
 
-      const badge = document.getElementById("visualResultBadge");
-      badge.classList.remove("hidden");
+      worldCanvas.addEventListener("pointerdown", (e) => {
+        if (state.currentPage !== 3) return;
+        const rect = worldCanvas.getBoundingClientRect();
+        // Tukar koordinat skrin kepada koordinat dunia sebenar
+        const worldClickX = (e.clientX - rect.left) + state.camera.x;
+        const worldClickY = (e.clientY - rect.top) + state.camera.y;
 
-      document.getElementById("robotSpeechBubble").textContent = opt.robotReply;
-      document.getElementById("livePseudocodeText").textContent = opt.codeLine;
-
-      if (opt.isCorrect) {
-        sfx.correct();
-        spawnConfettiBurst(32);
-        clickedBtn.classList.add("ring-4", "ring-emerald-400", "bg-emerald-50");
-        document.getElementById("robotFaceEmoji").textContent = "🤩";
-        document.getElementById("liveAlgoStatus").textContent = "[BERJAYA]";
-        document.getElementById("liveAlgoStatus").className = "font-code text-[10px] text-emerald-400 font-bold shrink-0";
-
-        badge.textContent = "✅ TEPAT!";
-        badge.className = "absolute top-3 right-3 px-4 py-1.5 rounded-full border-3 border-stone-900 font-pixel text-xs shadow-md bg-emerald-400 text-stone-950";
-
-        const nextBtn = document.getElementById("btnLangkahSeterusnya");
-        nextBtn.classList.remove("hidden");
-        nextBtn.textContent = state.pbjGame.stepIndex === PBJ_STEPS.length - 1 ? "🏆 SIAPKAN SANDWIC!" : "SETERUSNYA ▶";
-      } else {
-        sfx.wrong();
-        state.pbjGame.mistakes++;
-        clickedBtn.classList.add("ring-4", "ring-rose-400", "bg-rose-50");
-        document.getElementById("robotFaceEmoji").textContent = "😵‍💫";
-        document.getElementById("liveAlgoStatus").textContent = "[RALAT BUG]";
-        document.getElementById("liveAlgoStatus").className = "font-code text-[10px] text-rose-400 font-bold shrink-0";
-
-        badge.textContent = "❌ SALAH ARAHAN!";
-        badge.className = "absolute top-3 right-3 px-4 py-1.5 rounded-full border-3 border-stone-900 font-pixel text-xs shadow-md bg-rose-500 text-white";
-
-        document.getElementById("btnCubaSemulaLangkah").classList.remove("hidden");
-      }
-    }
-
-    document.getElementById("btnCubaSemulaLangkah").addEventListener("click", () => {
-      loadPbjStep(state.pbjGame.stepIndex);
-    });
-
-    document.getElementById("btnLangkahSeterusnya").addEventListener("click", async () => {
-      if (state.pbjGame.stepIndex < PBJ_STEPS.length - 1) {
-        loadPbjStep(state.pbjGame.stepIndex + 1);
-      } else {
-        sfx.victory();
-        spawnConfettiBurst(80);
-        const masaSaat = Math.max(5, Math.round((Date.now() - state.pbjGame.startTimeMs) / 1000));
-        const skor = Math.max(40, 100 - state.pbjGame.mistakes * 15);
-
-        if (skor >= state.student.bestScore) {
-          state.student.bestScore = skor;
-          state.student.bestTime = masaSaat;
+        const props = getVillageProps();
+        for (const p of props) {
+          if (Math.hypot(worldClickX - p.x, worldClickY - p.y) < 62) {
+            if (Math.hypot(state.player.x - p.x, state.player.y - p.y) <= p.radius + 35) {
+              triggerWorldProp(p);
+              return;
+            }
+          }
         }
-        document.getElementById("hudPlayerScore").textContent = `${state.student.bestScore}%`;
 
-        const record = {
-          id: state.student.id || `murid_${Date.now()}`,
-          nickname: state.student.nickname || "Murid",
-          namaPenuh: state.student.namaPenuh || state.student.nickname,
-          namaSekolah: state.student.namaSekolah || "Sekolah",
-          skor: skor,
-          masaSaat: masaSaat
-        };
+        state.player.targetX = Math.max(80, Math.min(WORLD_WIDTH - 80, worldClickX));
+        state.player.targetY = Math.max(100, Math.min(WORLD_HEIGHT - 80, worldClickY));
+      });
 
-        const updatedBoard = await saveScoreToFirebase(record);
-        const myRank = updatedBoard.findIndex((r) => r.id === record.id) + 1;
+      document.getElementById("btnEditWatakHud").addEventListener("click", () => goToPage(2));
+      document.getElementById("btnInteractRobot").addEventListener("click", () => goToPage(4));
 
-        document.getElementById("winPlayerName").textContent = state.student.nickname;
-        document.getElementById("winScoreText").textContent = `${skor}%`;
-        document.getElementById("winRankText").textContent = myRank > 0 ? `#${myRank}` : "#1";
-        document.getElementById("winTimeText").textContent = `${masaSaat} saat`;
+      function updateCamera(dt) {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const targetCamX = Math.max(0, Math.min(WORLD_WIDTH - W, state.player.x - W / 2));
+        const targetCamY = Math.max(0, Math.min(WORLD_HEIGHT - H, state.player.y - H / 2));
 
-        renderDigitalCertificate(skor, masaSaat);
-        document.getElementById("victoryModal").classList.remove("hidden");
-      }
-    });
-
-    function renderDigitalCertificate(skor, masaSaat) {
-      const canvas = document.getElementById("certificateExportCanvas");
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-
-      ctx.fillStyle = "#fffbeb";
-      ctx.fillRect(0, 0, W, H);
-
-      ctx.strokeStyle = "#78350f";
-      ctx.lineWidth = 14;
-      ctx.strokeRect(20, 20, W - 40, H - 40);
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 5;
-      ctx.strokeRect(36, 36, W - 72, H - 72);
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#92400e";
-      ctx.font = "900 18px 'Nunito', sans-serif";
-      ctx.fillText("PROGRAM PEMIKIRAN KOMPUTASIONAL & ALGORITMA", W / 2, 92);
-
-      ctx.fillStyle = "#b45309";
-      ctx.font = "900 38px 'Nunito', sans-serif";
-      ctx.fillText("SIJIL JURUTERA ALGORITMA MUDA", W / 2, 142);
-
-      ctx.fillStyle = "#451a03";
-      ctx.font = "700 20px 'Nunito', sans-serif";
-      ctx.fillText("Dengan ini diperakui bahawa", W / 2, 195);
-
-      ctx.fillStyle = "#047857";
-      ctx.font = "900 44px 'Nunito', sans-serif";
-      ctx.fillText(state.student.namaPenuh || state.student.nickname, W / 2, 248);
-
-      ctx.strokeStyle = "#d97706";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(200, 262);
-      ctx.lineTo(W - 200, 262);
-      ctx.stroke();
-
-      ctx.fillStyle = "#78350f";
-      ctx.font = "800 22px 'Nunito', sans-serif";
-      ctx.fillText(`dari ${state.student.namaSekolah}`, W / 2, 298);
-
-      ctx.fillStyle = "#292524";
-      ctx.font = "700 18px 'Nunito', sans-serif";
-      ctx.fillText("telah berjaya memprogramkan Cef Robot PB&J dengan arahan tepat dan bebas ralat dalam", W / 2, 345);
-      ctx.font = "900 20px 'Nunito', sans-serif";
-      ctx.fillText("Misi Algoritma Roti Mentega Kacang & Jem", W / 2, 374);
-
-      drawCharacterSprite(ctx, 185, 485, 3.2, state.student.nickname, false);
-
-      ctx.fillStyle = "#16a34a";
-      ctx.beginPath();
-      ctx.arc(W / 2, 470, 52, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#fef08a";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 14px 'Nunito', sans-serif";
-      ctx.fillText("100% TEPAT", W / 2, 466);
-      ctx.fillText("🥪 PB&J PRO", W / 2, 486);
-
-      ctx.fillStyle = "#fef3c7";
-      ctx.beginPath();
-      ctx.roundRect(555, 415, 245, 110, 16);
-      ctx.fill();
-      ctx.strokeStyle = "#d97706";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      ctx.fillStyle = "#78350f";
-      ctx.font = "900 16px 'Nunito', sans-serif";
-      ctx.fillText("REKOD PENCAPAIAN", 677, 444);
-      ctx.font = "800 16px 'Nunito', sans-serif";
-      ctx.fillText(`Markah Ketepatan: ${skor}%`, 677, 474);
-      ctx.fillText(`Masa Siap: ${masaSaat} saat`, 677, 502);
-    }
-
-    document.getElementById("btnDownloadSijil").addEventListener("click", () => {
-      sfx.sparkle();
-      const canvas = document.getElementById("certificateExportCanvas");
-      const link = document.createElement("a");
-      const cleanName = (state.student.namaPenuh || "murid").replace(/[^a-z0-9]+/gi, "_").toLowerCase();
-      link.download = `Sijil_Algoritma_PBJ_${cleanName}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    });
-
-    document.getElementById("btnKeluarPbj").addEventListener("click", () => goToPage(3));
-
-    document.getElementById("btnMainSemula").addEventListener("click", () => {
-      document.getElementById("victoryModal").classList.add("hidden");
-      startPbjChallenge();
-    });
-
-    document.getElementById("btnLihatLeaderboardTamat").addEventListener("click", () => {
-      document.getElementById("victoryModal").classList.add("hidden");
-      openLeaderboardModal();
-    });
-
-    /* ===================================================================
-       [BAHAGIAN 9] PAPAN MARKAH LANGSUNG & INFO PROJEK
-    ==================================================================== */
-    async function openLeaderboardModal() {
-      const modal = document.getElementById("leaderboardModal");
-      modal.classList.remove("hidden");
-
-      const container = document.getElementById("leaderboardListContainer");
-      container.innerHTML = `
-        <div class="text-center py-10 font-extrabold text-sm text-stone-500">
-          ⏳ Memuatkan rekod murid sebenar dari Firebase...
-        </div>
-      `;
-
-      const list = await loadLeaderboardFromFirebase();
-      container.innerHTML = "";
-
-      const myId = state.student.id;
-      const myIndex = list.findIndex((r) => r.id === myId);
-
-      document.getElementById("bannerUserNick").textContent = state.student.nickname || "Tetamu";
-      document.getElementById("bannerUserSchool").textContent = state.student.namaSekolah
-        ? `🏫 ${state.student.namaSekolah}`
-        : "Sila log masuk untuk rekod markah anda";
-
-      if (myIndex >= 0) {
-        const me = list[myIndex];
-        document.getElementById("bannerUserRank").textContent = `#${myIndex + 1}`;
-        document.getElementById("bannerUserScore").textContent = `${me.skor}%`;
-        document.getElementById("bannerUserTime").textContent = `${me.masaSaat} saat`;
-      } else {
-        document.getElementById("bannerUserRank").textContent = "#--";
-        document.getElementById("bannerUserScore").textContent = `${state.student.bestScore || 0}%`;
-        document.getElementById("bannerUserTime").textContent = state.student.bestTime ? `${state.student.bestTime} saat` : "--";
+        if (dt >= 1) {
+          state.camera.x = targetCamX;
+          state.camera.y = targetCamY;
+        } else {
+          const smooth = Math.min(1, dt * 10);
+          state.camera.x += (targetCamX - state.camera.x) * smooth;
+          state.camera.y += (targetCamY - state.camera.y) * smooth;
+        }
       }
 
-      if (list.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center p-8">
-            <div class="text-5xl mb-3">📋</div>
-            <h3 class="font-pixel text-xs sm:text-sm text-stone-800 mb-2">BELUM ADA REKOD MURID</h3>
-            <p class="text-xs sm:text-sm font-extrabold text-stone-500 max-w-md">
-              Papan markah ini memaparkan rekod sebenar murid secara langsung. Jadilah murid pertama menamatkan Misi Algoritma PB&amp;J!
-            </p>
-          </div>
-        `;
-        return;
+      function updateWorldMovement(dt) {
+        if (state.player.jumpTimer > 0) state.player.jumpTimer = Math.max(0, state.player.jumpTimer - dt);
+        if (state.player.emoteTimer > 0) state.player.emoteTimer = Math.max(0, state.player.emoteTimer - dt);
+        if (state.worldProps.treeShakeTimer > 0) state.worldProps.treeShakeTimer = Math.max(0, state.worldProps.treeShakeTimer - dt);
+        if (state.worldProps.catHeartsTimer > 0) state.worldProps.catHeartsTimer = Math.max(0, state.worldProps.catHeartsTimer - dt);
+
+        if (state.currentPage !== 3) {
+          updateCamera(1);
+          return;
+        }
+
+        let vx = 0;
+        let vy = 0;
+        if (state.keys["w"] || state.keys["arrowup"]) vy -= 1;
+        if (state.keys["s"] || state.keys["arrowdown"]) vy += 1;
+        if (state.keys["a"] || state.keys["arrowleft"]) vx -= 1;
+        if (state.keys["d"] || state.keys["arrowright"]) vx += 1;
+
+        if (vx !== 0 || vy !== 0) {
+          state.player.targetX = null;
+          state.player.targetY = null;
+          const len = Math.hypot(vx, vy);
+          vx /= len;
+          vy /= len;
+        } else if (state.player.targetX !== null && state.player.targetY !== null) {
+          const dx = state.player.targetX - state.player.x;
+          const dy = state.player.targetY - state.player.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 6) {
+            state.player.targetX = null;
+            state.player.targetY = null;
+          } else {
+            vx = dx / dist;
+            vy = dy / dist;
+          }
+        }
+
+        if (vx !== 0 || vy !== 0) {
+          state.player.walkCycle += dt * 10;
+          state.player.x = Math.max(80, Math.min(WORLD_WIDTH - 80, state.player.x + vx * state.player.speed * dt));
+          state.player.y = Math.max(100, Math.min(WORLD_HEIGHT - 80, state.player.y + vy * state.player.speed * dt));
+        } else {
+          state.player.walkCycle = 0;
+        }
+
+        updateCamera(dt);
+
+        const props = getVillageProps();
+        const near = props.find((p) => Math.hypot(state.player.x - p.x, state.player.y - p.y) <= p.radius);
+        state.worldProps.nearestId = near ? near.id : null;
+
+        const btn = document.getElementById("btnInteractRobot");
+        if (near) {
+          btn.classList.add("ring-4", "ring-amber-300");
+          btn.innerHTML = near.isRobot
+            ? `<span>🤖</span><span>MULA PB&amp;J [E]</span>`
+            : `<span>${near.icon}</span><span>BERBUAL / SENTUH [E]</span>`;
+        } else {
+          btn.classList.remove("ring-4", "ring-amber-300");
+          btn.innerHTML = `<span>🤖</span><span>MULA PB&amp;J</span>`;
+        }
       }
 
-      list.forEach((row, index) => {
-        const isMe = myId && row.id === myId;
-        const rankNum = index + 1;
-        const medal = rankNum === 1 ? "🥇" : rankNum === 2 ? "🥈" : rankNum === 3 ? "🥉" : `#${rankNum}`;
+      function drawVillageTree(ctx, x, y, scale, shakeX) {
+        ctx.save();
+        ctx.translate(x + (shakeX || 0), y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.beginPath();
+        ctx.ellipse(0, 22, 30, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+        px(ctx, -7, 0, 14, 22, "#6b4226");
+        ctx.fillStyle = "#2d7a2b";
+        ctx.beginPath();
+        ctx.arc(-14, -6, 20, 0, Math.PI * 2);
+        ctx.arc(14, -6, 20, 0, Math.PI * 2);
+        ctx.arc(0, -18, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#52b846";
+        ctx.beginPath();
+        ctx.arc(-8, -12, 16, 0, Math.PI * 2);
+        ctx.arc(8, -12, 16, 0, Math.PI * 2);
+        ctx.arc(0, -23, 18, 0, Math.PI * 2);
+        ctx.fill();
+        px(ctx, -10, -10, 5, 5, "#ef4444");
+        px(ctx, 8, -14, 5, 5, "#ef4444");
+        px(ctx, -2, -22, 5, 5, "#ef4444");
+        ctx.restore();
+      }
 
-        const card = document.createElement("div");
-        card.className = isMe
-          ? "flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-100 border-3 border-emerald-600 shadow-sm"
-          : "flex items-center justify-between px-4 py-2.5 rounded-2xl bg-white border-2 border-stone-300";
+      function renderPage3World() {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        wCtx.clearRect(0, 0, W, H);
 
-        card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl ${rankNum <= 3 ? "bg-amber-300 border-2 border-stone-900" : "bg-stone-100 border border-stone-300"} flex items-center justify-center font-black text-sm shrink-0">
-              ${medal}
+        wCtx.save();
+        // Terapkan transformasi kamera dunia supaya gerak ke tepi sentiasa memaparkan peta penuh!
+        wCtx.translate(-Math.round(state.camera.x), -Math.round(state.camera.y));
+
+        const customMap = loadedImages[CUSTOM_IMAGE_PATHS.mapUtama];
+        if (customMap && customMap.complete && customMap.naturalWidth > 0) {
+          wCtx.drawImage(customMap, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+        } else {
+          // 1. Padang Rumput Pixel ZEP Penuh (2400 x 1600)
+          wCtx.fillStyle = "#52b846";
+          wCtx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
+          const tile = 64;
+          const startCol = Math.max(0, Math.floor(state.camera.x / tile));
+          const endCol = Math.min(WORLD_WIDTH / tile, Math.ceil((state.camera.x + W) / tile));
+          const startRow = Math.max(0, Math.floor(state.camera.y / tile));
+          const endRow = Math.min(WORLD_HEIGHT / tile, Math.ceil((state.camera.y + H) / tile));
+
+          for (let c = startCol; c < endCol; c++) {
+            for (let r = startRow; r < endRow; r++) {
+              if ((c + r) % 2 === 0) {
+                wCtx.fillStyle = "#48a63d";
+                wCtx.fillRect(c * tile, r * tile, tile, tile);
+              }
+            }
+          }
+
+          // Pagar Kayu Sempadan Kampung
+          wCtx.strokeStyle = "#78350f";
+          wCtx.lineWidth = 8;
+          wCtx.strokeRect(45, 55, WORLD_WIDTH - 90, WORLD_HEIGHT - 110);
+
+          const rx = VILLAGE_CX;
+          const ry = VILLAGE_CY;
+
+          // 2. Laluan Batu Kampung Bersilang Luas
+          wCtx.fillStyle = "#e7d5b3";
+          wCtx.beginPath();
+          wCtx.roundRect(rx - 44, ry - 40, 88, 560, 22);
+          wCtx.roundRect(rx - 520, ry + 80, 1040, 52, 20);
+          wCtx.fill();
+
+          // 3. Pondok Dapur Comel di Belakang Cef Robot
+          wCtx.fillStyle = "#fef3c7";
+          wCtx.strokeStyle = "#451a03";
+          wCtx.lineWidth = 4;
+          wCtx.beginPath();
+          wCtx.roundRect(rx - 95, ry - 165, 190, 105, 12);
+          wCtx.fill();
+          wCtx.stroke();
+
+          wCtx.fillStyle = "#6d4c7d";
+          wCtx.beginPath();
+          wCtx.moveTo(rx - 112, ry - 158);
+          wCtx.lineTo(rx, ry - 225);
+          wCtx.lineTo(rx + 112, ry - 158);
+          wCtx.closePath();
+          wCtx.fill();
+          wCtx.stroke();
+
+          wCtx.fillStyle = "#92400e";
+          wCtx.fillRect(rx - 20, ry - 114, 40, 54);
+
+          // 4. Kolam Itik Comel (Kiri Kampung)
+          wCtx.fillStyle = "#38bdf8";
+          wCtx.strokeStyle = "#bae6fd";
+          wCtx.lineWidth = 5;
+          wCtx.beginPath();
+          wCtx.ellipse(rx - 390, ry + 35, 84, 52, 0, 0, Math.PI * 2);
+          wCtx.fill();
+          wCtx.stroke();
+          wCtx.font = "26px sans-serif";
+          wCtx.fillText("🦆", rx - 408 + Math.sin(state.time * 2.2) * 14, ry + 40);
+          wCtx.fillText("🐤", rx - 365 + Math.cos(state.time * 2.5) * 10, ry + 52);
+
+          // 5. Taman Bunga & Hiasan Sekeliling Kampung
+          const flowerSpots = [
+            [rx - 185, ry + 165], [rx + 195, ry + 165], [rx - 125, ry + 250],
+            [rx + 135, ry + 250], [rx - 460, ry + 195], [rx + 460, ry + 195],
+            [rx - 620, ry - 140], [rx + 620, ry - 140], [rx - 650, ry + 340],
+            [rx + 650, ry + 340], [rx - 220, ry + 420], [rx + 220, ry + 420]
+          ];
+          flowerSpots.forEach(([fx, fy], i) => {
+            wCtx.fillStyle = i % 3 === 0 ? "#fef08a" : i % 3 === 1 ? "#f472b6" : "#38bdf8";
+            wCtx.beginPath();
+            wCtx.arc(fx, fy, 6, 0, Math.PI * 2);
+            wCtx.fill();
+          });
+
+          // 6. Pokok-Pokok Hijau Sekeliling Kampung & Pokok Epal Ajaib
+          drawVillageTree(wCtx, rx - 540, ry - 190, 1.3, 0);
+          drawVillageTree(wCtx, rx - 360, ry - 130, 1.15, 0);
+          drawVillageTree(wCtx, rx - 220, ry - 120, 1.05, 0);
+          drawVillageTree(wCtx, rx + 220, ry - 120, 1.05, 0);
+          drawVillageTree(wCtx, rx + 580, ry - 180, 1.35, 0);
+          drawVillageTree(wCtx, rx - 580, ry + 290, 1.25, 0);
+          drawVillageTree(wCtx, rx + 560, ry + 310, 1.25, 0);
+
+          const treeShake = state.worldProps.treeShakeTimer > 0 ? Math.sin(state.time * 45) * 6 : 0;
+          drawVillageTree(wCtx, rx + 410, ry - 70, 1.3, treeShake);
+          if (state.worldProps.appleDropped) {
+            wCtx.font = "22px sans-serif";
+            wCtx.fillText("🍎", rx + 392, ry - 24);
+          }
+
+          // 7. Meja Dapur PB&J di Hadapan Cef Robot
+          wCtx.fillStyle = "#78350f";
+          wCtx.strokeStyle = "#2b1a0e";
+          wCtx.lineWidth = 3;
+          wCtx.beginPath();
+          wCtx.roundRect(rx - 74, ry + 12, 148, 38, 10);
+          wCtx.fill();
+          wCtx.stroke();
+
+          px(wCtx, rx - 50, ry + 20, 24, 17, "#d97706");
+          px(wCtx, rx + 24, ry + 20, 24, 17, "#7e22ce");
+          wCtx.fillStyle = "#ffffff";
+          wCtx.beginPath();
+          wCtx.arc(rx, ry + 28, 12, 0, Math.PI * 2);
+          wCtx.fill();
+        }
+
+        const props = getVillageProps();
+
+        // Gelung interaksi untuk semua watak & objek kampung
+        props.forEach((p) => {
+          const isNear = state.worldProps.nearestId === p.id;
+          wCtx.save();
+          wCtx.strokeStyle = isNear ? "#fef08a" : "rgba(255, 255, 255, 0.55)";
+          wCtx.lineWidth = isNear ? 4 : 2;
+          wCtx.setLineDash([7, 5]);
+          wCtx.beginPath();
+          wCtx.ellipse(p.x, p.y + 18, p.isRobot ? 88 : 42, p.isRobot ? 40 : 20, 0, 0, Math.PI * 2);
+          wCtx.stroke();
+          wCtx.restore();
+        });
+
+        // Lukis NPC Evan & Johnna (Animasi melambai apabila didekati)
+        const evanNear = state.worldProps.nearestId === "evan";
+        const johnnaNear = state.worldProps.nearestId === "johnna";
+        drawNpcMini(wCtx, VILLAGE_CX - 235, VILLAGE_CY + 95, "#ea580c", "#dc2626", "Evan", evanNear);
+        drawNpcMini(wCtx, VILLAGE_CX + 235, VILLAGE_CY + 95, "#9333ea", "#facc15", "Johnna", johnnaNear);
+
+        // Papan Resipi
+        px(wCtx, VILLAGE_CX - 173, VILLAGE_CY - 35, 36, 26, "#fef3c7");
+        px(wCtx, VILLAGE_CX - 158, VILLAGE_CY - 9, 6, 16, "#78350f");
+        wCtx.font = "15px sans-serif";
+        wCtx.fillText("📋", VILLAGE_CX - 163, VILLAGE_CY - 17);
+
+        // Kucing Kampung Comel + Hati Terapung
+        const catBounce = Math.sin(state.time * 4.5) * 3;
+        wCtx.font = "30px sans-serif";
+        wCtx.fillText("🐱", VILLAGE_CX - 304, VILLAGE_CY + 232 + catBounce);
+        if (state.worldProps.catHeartsTimer > 0) {
+          wCtx.font = "18px sans-serif";
+          wCtx.fillText("💕", VILLAGE_CX - 296, VILLAGE_CY + 195 - (2.2 - state.worldProps.catHeartsTimer) * 12);
+        }
+
+        // Peti Misteri Interaktif
+        wCtx.font = "32px sans-serif";
+        wCtx.fillText(state.worldProps.chestOpened ? "📭" : "🎁", VILLAGE_CX + 280, VILLAGE_CY + 232);
+
+        // Penanda klik tanah (jika pemain klik untuk berjalan)
+        if (state.player.targetX !== null && state.player.targetY !== null) {
+          wCtx.strokeStyle = "#fef08a";
+          wCtx.lineWidth = 3;
+          wCtx.beginPath();
+          wCtx.ellipse(state.player.targetX, state.player.targetY, 14, 7, 0, 0, Math.PI * 2);
+          wCtx.stroke();
+        }
+
+        // Lukis Cef Robot & Murid
+        const robotBob = Math.sin(state.time * 3) * 3;
+        drawCharacterSprite(wCtx, VILLAGE_CX, VILLAGE_CY + robotBob, 2.1, "Cef Robot PB&J", true, "normal");
+
+        const jumpOffset = state.player.jumpTimer > 0 ? -Math.sin((state.player.jumpTimer / 0.45) * Math.PI) * 24 : 0;
+        const playerBob = Math.abs(Math.sin(state.player.walkCycle)) * -3 + jumpOffset;
+        drawCharacterSprite(wCtx, state.player.x, state.player.y + playerBob, 1.95, state.student.nickname, false);
+
+        // Emote terapung di atas kepala murid
+        if (state.player.emoteTimer > 0 && state.player.floatingEmote) {
+          wCtx.font = "900 13px 'Nunito', sans-serif";
+          wCtx.fillStyle = "#fef08a";
+          wCtx.strokeStyle = "#1c1917";
+          wCtx.lineWidth = 3;
+          wCtx.textAlign = "center";
+          wCtx.strokeText(state.player.floatingEmote, state.player.x, state.player.y - 98);
+          wCtx.fillText(state.player.floatingEmote, state.player.x, state.player.y - 98);
+        }
+
+        wCtx.restore();
+      }
+
+      function drawNpcMini(ctx, x, y, shirtColor, hatColor, label, isExcited) {
+        const bounce = isExcited ? Math.abs(Math.sin(state.time * 8)) * -5 : 0;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.beginPath();
+        ctx.ellipse(0, 18, 16, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.translate(0, bounce);
+        ctx.scale(1.85, 1.85);
+        px(ctx, -7, -6, 14, 13, shirtColor);
+        // Tangan melambai bila dekat
+        if (isExcited) {
+          px(ctx, 7, -11, 2.5, 6, "#f5c8a8");
+        }
+        px(ctx, -7, -19, 14, 13, "#f5c8a8");
+        px(ctx, -4, -14, 2, 3, "#1c1917");
+        px(ctx, 2, -14, 2, 3, "#1c1917");
+        px(ctx, -8, -22, 16, 4, hatColor);
+        ctx.restore();
+
+        ctx.font = "900 11px 'Nunito', sans-serif";
+        ctx.fillStyle = isExcited ? "#fef08a" : "rgba(28, 25, 23, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(x - 32, y - 58 + bounce, 64, 20, 10);
+        ctx.fill();
+        ctx.fillStyle = isExcited ? "#1c1917" : "#fde68a";
+        ctx.textAlign = "center";
+        ctx.fillText(isExcited ? `${label} 💬` : label, x, y - 44 + bounce);
+      }
+
+      /* ===================================================================
+         [BAHAGIAN I] PAGE 4: PERMAINAN PB&J VISUAL (TERUS KE PAPAN MARKAH)
+      ==================================================================== */
+      function startPbjChallenge() {
+        state.pbjGame.stepIndex = 0;
+        state.pbjGame.mistakes = 0;
+        state.pbjGame.startTimeMs = Date.now();
+        state.pbjGame.isAnimating = false;
+        loadPbjStep(0);
+      }
+
+      function loadPbjStep(idx) {
+        state.pbjGame.stepIndex = idx;
+        const step = PBJ_STEPS[idx];
+        state.pbjGame.visualState = step.initialVisual;
+        state.pbjGame.isAnimating = false;
+
+        document.querySelectorAll(".step-dot").forEach((dot, i) => {
+          if (i < idx) {
+            dot.className = "step-dot w-8 h-8 rounded-lg bg-emerald-500 text-white font-black text-xs flex items-center justify-center";
+            dot.textContent = "✓";
+          } else if (i === idx) {
+            dot.className = "step-dot w-8 h-8 rounded-lg bg-stone-900 text-amber-300 font-black text-xs flex items-center justify-center scale-110";
+            dot.textContent = String(i + 1);
+          } else {
+            dot.className = "step-dot w-8 h-8 rounded-lg bg-amber-200 text-stone-700 font-black text-xs flex items-center justify-center";
+            dot.textContent = String(i + 1);
+          }
+        });
+
+        document.getElementById("stepPromptHeader").textContent = step.header;
+        document.getElementById("robotFaceEmoji").textContent = "🤖";
+        document.getElementById("robotSpeechBubble").textContent = step.prompt;
+        document.getElementById("visualResultBadge").classList.add("hidden");
+        document.getElementById("btnCubaSemulaLangkah").classList.add("hidden");
+        document.getElementById("btnLangkahSeterusnya").classList.add("hidden");
+
+        const cardsBox = document.getElementById("instructionCardsBox");
+        cardsBox.innerHTML = "";
+
+        step.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "rpg-btn w-full text-left p-4 rounded-2xl bg-white hover:bg-amber-50 flex items-center gap-3.5";
+          btn.innerHTML = `
+            <div class="w-12 h-12 rounded-xl bg-amber-200 border-2 border-stone-900 flex items-center justify-center text-2xl shrink-0">
+              ${opt.icon}
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-black text-sm text-stone-900 truncate">${row.nickname}</span>
-                ${isMe ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">ANDA</span>' : ""}
+            <div class="font-extrabold text-xs sm:text-sm text-stone-900 leading-snug">
+              ${opt.text}
+            </div>
+          `;
+          btn.onclick = () => executeRobotInstruction(opt, btn);
+          cardsBox.appendChild(btn);
+        });
+      }
+
+      function executeRobotInstruction(opt, clickedBtn) {
+        if (state.pbjGame.isAnimating) return;
+        state.pbjGame.isAnimating = true;
+        state.pbjGame.visualState = opt.visualResult;
+
+        document.querySelectorAll("#instructionCardsBox button").forEach((b) => {
+          b.disabled = true;
+          b.classList.remove("ring-4", "ring-emerald-400", "ring-rose-400", "bg-emerald-50", "bg-rose-50");
+        });
+
+        const badge = document.getElementById("visualResultBadge");
+        badge.classList.remove("hidden");
+
+        document.getElementById("robotSpeechBubble").textContent = opt.robotReply;
+
+        if (opt.isCorrect) {
+          clickedBtn.classList.add("ring-4", "ring-emerald-400", "bg-emerald-50");
+          document.getElementById("robotFaceEmoji").textContent = "🤩";
+          badge.textContent = "✅ TEPAT!";
+          badge.className = "absolute top-4 right-4 px-4 py-2 rounded-full border-3 border-stone-900 font-pixel text-xs shadow-md bg-emerald-400 text-stone-950";
+
+          const nextBtn = document.getElementById("btnLangkahSeterusnya");
+          nextBtn.classList.remove("hidden");
+          nextBtn.textContent = state.pbjGame.stepIndex === PBJ_STEPS.length - 1 ? "🏆 SIAP & LIHAT MARKAH!" : "SETERUSNYA ▶";
+        } else {
+          state.pbjGame.mistakes++;
+          clickedBtn.classList.add("ring-4", "ring-rose-400", "bg-rose-50");
+          document.getElementById("robotFaceEmoji").textContent = "😵‍💫";
+          badge.textContent = "❌ SALAH ARAHAN!";
+          badge.className = "absolute top-4 right-4 px-4 py-2 rounded-full border-3 border-stone-900 font-pixel text-xs shadow-md bg-rose-500 text-white";
+
+          document.getElementById("btnCubaSemulaLangkah").classList.remove("hidden");
+        }
+      }
+
+      document.getElementById("btnCubaSemulaLangkah").addEventListener("click", () => {
+        loadPbjStep(state.pbjGame.stepIndex);
+      });
+
+      document.getElementById("btnLangkahSeterusnya").addEventListener("click", async () => {
+        if (state.pbjGame.stepIndex < PBJ_STEPS.length - 1) {
+          loadPbjStep(state.pbjGame.stepIndex + 1);
+        } else {
+          const masaSaat = Math.max(5, Math.round((Date.now() - state.pbjGame.startTimeMs) / 1000));
+          const skor = Math.max(40, 100 - state.pbjGame.mistakes * 15);
+
+          if (skor >= state.student.bestScore) {
+            state.student.bestScore = skor;
+            state.student.bestTime = masaSaat;
+          }
+          document.getElementById("hudPlayerScore").textContent = `${state.student.bestScore}%`;
+
+          const record = {
+            id: state.student.id || `murid_${Date.now()}`,
+            nickname: state.student.nickname || "Murid",
+            namaPenuh: state.student.namaPenuh || state.student.nickname,
+            namaSekolah: state.student.namaSekolah || "Sekolah",
+            skor: skor,
+            masaSaat: masaSaat,
+            isSample: false
+          };
+
+          await saveScoreToFirebase(record);
+          // Terus buka Papan Markah tanpa modal sijil
+          openLeaderboardModal(true);
+        }
+      });
+
+      document.getElementById("btnKeluarPbj").addEventListener("click", () => goToPage(3));
+
+      /* ===================================================================
+         [BAHAGIAN J] PAPAN MARKAH (100% SKRIN PENUH)
+      ==================================================================== */
+      async function openLeaderboardModal(fromGameComplete) {
+        const modal = document.getElementById("leaderboardModal");
+        modal.classList.remove("hidden");
+
+        const replayBtn = document.getElementById("btnMainSemulaLb");
+        if (fromGameComplete === true) {
+          replayBtn.classList.remove("hidden");
+        } else {
+          replayBtn.classList.add("hidden");
+        }
+
+        const list = await loadLeaderboardFromFirebase();
+        const container = document.getElementById("leaderboardListContainer");
+        container.innerHTML = "";
+
+        const myId = state.student.id;
+        let myIndex = list.findIndex((r) => r.id === myId);
+
+        document.getElementById("bannerUserNick").textContent = state.student.nickname || "Tetamu";
+        document.getElementById("bannerUserSchool").textContent = state.student.namaSekolah
+          ? `🏫 ${state.student.namaSekolah}`
+          : "Sila log masuk untuk rekod markah anda";
+
+        if (myIndex >= 0) {
+          const me = list[myIndex];
+          document.getElementById("bannerUserRank").textContent = `#${myIndex + 1}`;
+          document.getElementById("bannerUserScore").textContent = `${me.skor}%`;
+          document.getElementById("bannerUserTime").textContent = `${me.masaSaat} saat`;
+        } else {
+          document.getElementById("bannerUserRank").textContent = "#--";
+          document.getElementById("bannerUserScore").textContent = `${state.student.bestScore || 0}%`;
+          document.getElementById("bannerUserTime").textContent = state.student.bestTime ? `${state.student.bestTime} saat` : "--";
+        }
+
+        list.forEach((row, index) => {
+          const isMe = myId && row.id === myId;
+          const rankNum = index + 1;
+          const medal = rankNum === 1 ? "🥇" : rankNum === 2 ? "🥈" : rankNum === 3 ? "🥉" : `#${rankNum}`;
+
+          const card = document.createElement("div");
+          card.className = isMe
+            ? "flex items-center justify-between px-5 py-3.5 rounded-2xl bg-emerald-100 border-3 border-emerald-600 shadow-sm"
+            : "flex items-center justify-between px-5 py-3 rounded-2xl bg-white border-2 border-stone-300";
+
+          card.innerHTML = `
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl ${rankNum <= 3 ? "bg-amber-300 border-2 border-stone-900" : "bg-stone-100 border border-stone-300"} flex items-center justify-center font-black text-sm shrink-0">
+                ${medal}
               </div>
-              <div class="text-xs font-bold text-stone-500 truncate">🏫 ${row.namaSekolah}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-sm sm:text-base text-stone-900 truncate">${row.nickname}</span>
+                  ${isMe ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">ANDA</span>' : ""}
+                </div>
+                <div class="text-xs font-bold text-stone-500 truncate">🏫 ${row.namaSekolah}</div>
+              </div>
             </div>
-          </div>
-          <div class="flex items-center gap-4 shrink-0">
-            <span class="text-xs font-extrabold text-stone-500">⏱️ ${row.masaSaat}s</span>
-            <span class="px-3 py-1 rounded-xl ${isMe ? "bg-emerald-600 text-white" : "bg-amber-100 text-amber-950 border border-amber-400"} font-pixel text-xs">
-              ${row.skor}%
-            </span>
-          </div>
-        `;
-        container.appendChild(card);
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="text-xs font-extrabold text-stone-500">⏱️ ${row.masaSaat}s</span>
+              <span class="px-3.5 py-1.5 rounded-xl ${isMe ? "bg-emerald-600 text-white" : "bg-amber-100 text-amber-950 border border-amber-400"} font-pixel text-xs">
+                ${row.skor}%
+              </span>
+            </div>
+          `;
+          container.appendChild(card);
 
-        if (isMe) {
-          setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
-        }
+          if (isMe) {
+            setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+          }
+        });
+      }
+
+      document.getElementById("btnOpenLeaderboardLogin").addEventListener("click", () => openLeaderboardModal(false));
+      document.getElementById("btnLeaderboardHud").addEventListener("click", () => openLeaderboardModal(false));
+      document.getElementById("btnLeaderboardPbj").addEventListener("click", () => openLeaderboardModal(false));
+      document.getElementById("btnMainSemulaLb").addEventListener("click", () => {
+        document.getElementById("leaderboardModal").classList.add("hidden");
+        startPbjChallenge();
       });
-    }
+      document.getElementById("btnTutupLeaderboard").addEventListener("click", () => {
+        document.getElementById("leaderboardModal").classList.add("hidden");
+      });
 
-    document.getElementById("btnOpenLeaderboardLogin").addEventListener("click", openLeaderboardModal);
-    document.getElementById("btnLeaderboardHud").addEventListener("click", openLeaderboardModal);
-    document.getElementById("btnLeaderboardPbj").addEventListener("click", openLeaderboardModal);
-    document.getElementById("btnTutupLeaderboard").addEventListener("click", () => {
-      document.getElementById("leaderboardModal").classList.add("hidden");
-    });
+      /* ===================================================================
+         [BAHAGIAN K] PENTAS VISUAL AKSI CEF ROBOT & ROTI LEBIH LAWA
+      ==================================================================== */
+      function renderRobotStage() {
+        const canvas = document.getElementById("robotStageCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
 
-    document.getElementById("btnOpenAboutPortfolio").addEventListener("click", () => {
-      document.getElementById("aboutPortfolioModal").classList.remove("hidden");
-    });
-    document.getElementById("btnCloseAboutPortfolio").addEventListener("click", () => {
-      document.getElementById("aboutPortfolioModal").classList.add("hidden");
-    });
-
-    /* ===================================================================
-       [BAHAGIAN 10] PENTAS VISUAL AKSI CEF ROBOT HD (PAGE 4 CANVAS)
-    ==================================================================== */
-    function renderRobotStage(dt) {
-      const canvas = document.getElementById("robotStageCanvas");
-      if (!canvas || !canvas.parentElement) return;
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        const targetW = Math.round(rect.width * dpr);
-        const targetH = Math.round(rect.height * dpr);
-        if (canvas.width !== targetW || canvas.height !== targetH) {
-          canvas.width = targetW;
-          canvas.height = targetH;
+        // Latar Dinding Dapur Cerah & Jubin Pastel
+        ctx.fillStyle = "#e0f2fe";
+        ctx.fillRect(0, 0, W, 235);
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.8)";
+        ctx.lineWidth = 2;
+        for (let gx = 0; gx < W; gx += 48) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 235); ctx.stroke();
         }
-      }
+        for (let gy = 0; gy < 235; gy += 48) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
 
-      const ctx = canvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.imageSmoothingEnabled = false;
-
-      const W = rect.width || 620;
-      const H = rect.height || 340;
-      ctx.clearRect(0, 0, W, H);
-
-      const wallH = Math.round(H * 0.54);
-      ctx.fillStyle = "#e0f2fe";
-      ctx.fillRect(0, 0, W, wallH);
-      ctx.fillStyle = "#d97706";
-      ctx.fillRect(0, wallH, W, H - wallH);
-      ctx.fillStyle = "#92400e";
-      ctx.fillRect(0, wallH, W, 10);
-
-      const vs = state.pbjGame.visualState;
-      const isError = [
-        "smash_bag", "whole_loaf_plate", "bare_hands_pb", "handle_in_pb",
-        "closed_jelly_on_bread", "bare_hands_jelly", "rub_backs_fail", "upside_down_jelly"
-      ].includes(vs);
-
-      const shakeX = isError ? Math.sin(state.time * 28) * 6 : 0;
-      const bobY = !isError ? Math.sin(state.time * 4) * 3 : 0;
-      const cx = W / 2;
-
-      drawCharacterSprite(ctx, cx + shakeX, wallH - 42 + bobY, 3.1, "", true);
-
-      const plateY = wallH + Math.round((H - wallH) * 0.52);
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "#cbd5e1";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.ellipse(cx, plateY, 125, 38, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Beg Roti di Kiri Meja
-      if (vs === "smash_bag") {
-        ctx.fillStyle = "rgba(147, 197, 253, 0.85)";
-        ctx.beginPath();
-        ctx.roundRect(32, plateY - 42, 110, 64, 14);
-        ctx.fill();
-        ctx.fillStyle = "#b45309";
-        ctx.fillRect(46, plateY - 28, 82, 38);
-        ctx.font = "900 16px 'Nunito', sans-serif";
-        ctx.fillStyle = "#dc2626";
-        ctx.fillText("💥 BUK! ROTI PENYEK!", 24, plateY - 54);
-      } else if (vs !== "whole_loaf_plate") {
-        ctx.fillStyle = "rgba(147, 197, 253, 0.7)";
-        ctx.beginPath();
-        ctx.roundRect(32, plateY - 40, 90, 58, 12);
-        ctx.fill();
+        // Meja Kayu Dapur Hangat
         ctx.fillStyle = "#d97706";
-        ctx.fillRect(42, plateY - 30, 70, 38);
-      }
+        ctx.fillRect(0, 235, W, H - 235);
+        ctx.fillStyle = "#78350f";
+        ctx.fillRect(0, 235, W, 12);
 
-      // Botol Mentega Kacang & Jem di Kanan Meja
-      const pbX = W - 135;
-      const jemX = W - 75;
-      if (vs !== "closed_jelly_on_bread") {
-        ctx.fillStyle = "#c27838";
+        const vs = state.pbjGame.visualState;
+        const isError = [
+          "smash_bag", "whole_loaf_plate", "bare_hands_pb", "handle_in_pb",
+          "closed_jelly_on_bread", "bare_hands_jelly", "rub_backs_fail", "upside_down_jelly"
+        ].includes(vs);
+        const isHappy = [
+          "two_slices_ready", "pb_spread_done", "pb_and_jelly_done", "sandwich_complete"
+        ].includes(vs);
+
+        const robotMood = isError ? "error" : isHappy ? "happy" : "normal";
+        const shakeX = isError ? Math.sin(state.time * 28) * 7 : 0;
+        const bobY = !isError ? Math.sin(state.time * 4) * 3 : 0;
+
+        // Cef Robot Baharu di Belakang Meja
+        drawCharacterSprite(ctx, W / 2 + shakeX, 178 + bobY, 3.8, "", true, robotMood);
+
+        // Pinggan Putih Seramik Berbayang di Tengah Meja
+        ctx.fillStyle = "rgba(120, 53, 15, 0.25)";
         ctx.beginPath();
-        ctx.roundRect(pbX, plateY - 52, 42, 62, 8);
+        ctx.ellipse(W / 2, 344, 165, 52, 0, 0, Math.PI * 2);
         ctx.fill();
-        if (["start", "smash_bag", "whole_loaf_plate", "two_slices_ready"].includes(vs)) {
+
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(W / 2, 336, 162, 50, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(W / 2, 336, 132, 36, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Objek Beg Roti di Kiri Meja
+        if (vs === "smash_bag") {
+          ctx.fillStyle = "rgba(147, 197, 253, 0.85)";
+          ctx.strokeStyle = "#2563eb";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(45, 275, 135, 82, 18);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#b45309";
+          ctx.fillRect(64, 294, 96, 48);
+          ctx.font = "900 19px 'Nunito', sans-serif";
           ctx.fillStyle = "#dc2626";
-          ctx.fillRect(pbX - 2, plateY - 60, 46, 10);
+          ctx.fillText("💥 BUK! ROTI PENYEK!", 30, 262);
+        } else if (vs !== "whole_loaf_plate") {
+          // Beg plastik roti terikat kemas
+          ctx.fillStyle = "rgba(186, 230, 253, 0.78)";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(45, 275, 112, 74, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath();
+          ctx.roundRect(58, 286, 86, 52, 10);
+          ctx.fill();
         }
 
-        ctx.fillStyle = "#6b21a8";
-        ctx.beginPath();
-        ctx.roundRect(jemX, plateY - 52, 42, 62, 8);
-        ctx.fill();
-        if (!["pb_and_jelly_done", "rub_backs_fail", "upside_down_jelly", "sandwich_complete"].includes(vs)) {
+        // Botol Mentega Kacang & Jem di Kanan Meja
+        if (vs !== "closed_jelly_on_bread") {
+          // Botol Mentega Kacang
+          ctx.fillStyle = "#c27838";
+          ctx.strokeStyle = "#451a03";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(585, 260, 52, 82, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#fef3c7";
+          ctx.fillRect(591, 282, 40, 28);
+          ctx.fillStyle = "#78350f";
+          ctx.font = "900 10px 'Nunito', sans-serif";
+          ctx.fillText("PB", 603, 300);
+
+          if (["start", "smash_bag", "whole_loaf_plate", "two_slices_ready"].includes(vs)) {
+            ctx.fillStyle = "#dc2626";
+            ctx.beginPath();
+            ctx.roundRect(582, 248, 58, 14, 5);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // Botol Jem Anggur
+          ctx.fillStyle = "#7e22ce";
+          ctx.beginPath();
+          ctx.roundRect(655, 260, 52, 82, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#f3e8ff";
+          ctx.fillRect(661, 282, 40, 28);
+          ctx.fillStyle = "#581c87";
+          ctx.fillText("JEM", 671, 300);
+
+          if (!["pb_and_jelly_done", "rub_backs_fail", "upside_down_jelly", "sandwich_complete"].includes(vs)) {
+            ctx.fillStyle = "#facc15";
+            ctx.beginPath();
+            ctx.roundRect(652, 248, 58, 14, 5);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
+        // Keadaan Visual Roti di Atas Pinggan
+        if (vs === "whole_loaf_plate") {
+          ctx.fillStyle = "rgba(186, 230, 253, 0.85)";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(285, 285, 190, 78, 16);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath();
+          ctx.roundRect(302, 298, 156, 52, 12);
+          ctx.fill();
+        } else if (vs === "two_slices_ready") {
+          drawPrettyBreadSlice(ctx, 285, 302, null);
+          drawPrettyBreadSlice(ctx, 392, 302, null);
+        } else if (vs === "bare_hands_pb") {
+          drawPrettyBreadSlice(ctx, 285, 302, "pb");
+          drawPrettyBreadSlice(ctx, 392, 302, null);
+          ctx.font = "38px sans-serif";
+          ctx.fillText("🖐️🤎", 300, 285);
+        } else if (vs === "handle_in_pb") {
+          drawPrettyBreadSlice(ctx, 285, 302, null);
+          drawPrettyBreadSlice(ctx, 392, 302, null);
+          // Bilah pisau di atas, pemegang pisau masuk dalam botol!
+          ctx.fillStyle = "#cbd5e1";
+          ctx.strokeStyle = "#334155";
+          ctx.lineWidth = 2;
+          ctx.fillRect(606, 200, 10, 42);
+          ctx.strokeRect(606, 200, 10, 42);
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(603, 240, 16, 28);
+        } else if (vs === "pb_spread_done") {
+          drawPrettyBreadSlice(ctx, 285, 302, "pb");
+          drawPrettyBreadSlice(ctx, 392, 302, null);
+        } else if (vs === "closed_jelly_on_bread") {
+          drawPrettyBreadSlice(ctx, 285, 302, "pb");
+          drawPrettyBreadSlice(ctx, 392, 302, null);
+          ctx.fillStyle = "#7e22ce";
+          ctx.strokeStyle = "#3b0764";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(404, 242, 54, 78, 10);
+          ctx.fill();
+          ctx.stroke();
           ctx.fillStyle = "#facc15";
-          ctx.fillRect(jemX - 2, plateY - 60, 46, 10);
+          ctx.fillRect(401, 232, 60, 12);
+        } else if (vs === "bare_hands_jelly") {
+          drawPrettyBreadSlice(ctx, 285, 302, "pb");
+          drawPrettyBreadSlice(ctx, 392, 302, "jelly");
+          ctx.font = "38px sans-serif";
+          ctx.fillText("✋🍇", 405, 285);
+        } else if (vs === "pb_and_jelly_done") {
+          drawPrettyBreadSlice(ctx, 285, 302, "pb");
+          drawPrettyBreadSlice(ctx, 392, 302, "jelly");
+        } else if (vs === "rub_backs_fail") {
+          drawPrettyBreadSlice(ctx, 325, 284, "pb");
+          drawPrettyBreadSlice(ctx, 355, 316, "jelly");
+          ctx.font = "900 18px 'Nunito', sans-serif";
+          ctx.fillStyle = "#dc2626";
+          ctx.fillText("❌ BAHAGIAN KERING BERGESEL!", 240, 266);
+        } else if (vs === "upside_down_jelly") {
+          drawPrettyBreadSlice(ctx, 338, 316, "pb");
+          drawPrettyBreadSlice(ctx, 338, 290, "jelly");
+          ctx.font = "900 18px 'Nunito', sans-serif";
+          ctx.fillStyle = "#dc2626";
+          ctx.fillText("❌ JEM MENGHADAP KE ATAS!", 255, 266);
+        } else if (vs === "sandwich_complete") {
+          // Sandwic PB&J berlapis kemas & cantik!
+          drawPrettyBreadSlice(ctx, 338, 316, "pb");
+          ctx.fillStyle = "#9333ea";
+          ctx.beginPath();
+          ctx.roundRect(344, 309, 72, 9, 4);
+          ctx.fill();
+          drawPrettyBreadSlice(ctx, 338, 290, null);
+          ctx.font = "900 22px 'Nunito', sans-serif";
+          ctx.fillStyle = "#15803d";
+          ctx.fillText("✨ SANDWIC SEMPURNA! ✨", 242, 268);
         }
       }
 
-      // Keadaan Visual di Atas Pinggan
-      if (vs === "whole_loaf_plate") {
-        ctx.fillStyle = "rgba(147, 197, 253, 0.85)";
-        ctx.beginPath();
-        ctx.roundRect(cx - 75, plateY - 36, 150, 60, 14);
-        ctx.fill();
-        ctx.fillStyle = "#d97706";
-        ctx.fillRect(cx - 62, plateY - 25, 124, 38);
-      } else if (vs === "two_slices_ready") {
-        drawToastSlice(ctx, cx - 82, plateY - 22, null);
-        drawToastSlice(ctx, cx + 12, plateY - 22, null);
-      } else if (vs === "bare_hands_pb") {
-        drawToastSlice(ctx, cx - 82, plateY - 22, "#b45309");
-        drawToastSlice(ctx, cx + 12, plateY - 22, null);
-        ctx.font = "32px sans-serif";
-        ctx.fillText("🖐️🤎", cx - 68, plateY - 34);
-      } else if (vs === "handle_in_pb") {
-        drawToastSlice(ctx, cx - 82, plateY - 22, null);
-        drawToastSlice(ctx, cx + 12, plateY - 22, null);
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillRect(pbX + 17, plateY - 98, 8, 32);
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(pbX + 14, plateY - 68, 14, 24);
-      } else if (vs === "pb_spread_done") {
-        drawToastSlice(ctx, cx - 82, plateY - 22, "#c27838");
-        drawToastSlice(ctx, cx + 12, plateY - 22, null);
-      } else if (vs === "closed_jelly_on_bread") {
-        drawToastSlice(ctx, cx - 82, plateY - 22, "#c27838");
-        drawToastSlice(ctx, cx + 12, plateY - 22, null);
-        ctx.fillStyle = "#6b21a8";
-        ctx.beginPath();
-        ctx.roundRect(cx + 22, plateY - 72, 46, 64, 8);
-        ctx.fill();
-        ctx.fillStyle = "#facc15";
-        ctx.fillRect(cx + 20, plateY - 80, 50, 10);
-      } else if (vs === "bare_hands_jelly") {
-        drawToastSlice(ctx, cx - 82, plateY - 22, "#c27838");
-        drawToastSlice(ctx, cx + 12, plateY - 22, "#7e22ce");
-        ctx.font = "32px sans-serif";
-        ctx.fillText("✋🍇", cx + 22, plateY - 34);
-      } else if (vs === "pb_and_jelly_done") {
-        drawToastSlice(ctx, cx - 82, plateY - 22, "#c27838");
-        drawToastSlice(ctx, cx + 12, plateY - 22, "#7e22ce");
-      } else if (vs === "rub_backs_fail") {
-        drawToastSlice(ctx, cx - 45, plateY - 34, "#c27838");
-        drawToastSlice(ctx, cx - 25, plateY - 10, "#7e22ce");
-        ctx.font = "900 15px 'Nunito', sans-serif";
-        ctx.fillStyle = "#dc2626";
-        ctx.textAlign = "center";
-        ctx.fillText("❌ BAHAGIAN KERING BERGESEL!", cx, plateY - 48);
-      } else if (vs === "upside_down_jelly") {
-        drawToastSlice(ctx, cx - 35, plateY - 10, "#c27838");
-        drawToastSlice(ctx, cx - 35, plateY - 28, "#7e22ce");
-        ctx.font = "900 15px 'Nunito', sans-serif";
-        ctx.fillStyle = "#dc2626";
-        ctx.textAlign = "center";
-        ctx.fillText("❌ JEM MENGHADAP KE ATAS!", cx, plateY - 48);
-      } else if (vs === "sandwich_complete") {
-        drawToastSlice(ctx, cx - 35, plateY - 10, "#c27838");
-        ctx.fillStyle = "#7e22ce";
-        ctx.fillRect(cx - 29, plateY - 16, 58, 7);
-        drawToastSlice(ctx, cx - 35, plateY - 28, null);
-        ctx.font = "900 18px 'Nunito', sans-serif";
-        ctx.fillStyle = "#15803d";
-        ctx.textAlign = "center";
-        ctx.fillText("✨ SANDWIC SEMPURNA! ✨", cx, plateY - 46);
-      }
+      /* Lukisan Kepingan Roti Buku Comel & Bertekstur */
+      function drawPrettyBreadSlice(ctx, x, y, toppingType) {
+        ctx.save();
+        ctx.translate(x, y);
 
-      // Lukis zarah konfeti perayaan
-      for (let i = state.pbjGame.confetti.length - 1; i >= 0; i--) {
-        const c = state.pbjGame.confetti[i];
-        c.x += c.vx * dt;
-        c.y += c.vy * dt;
-        c.vy += 420 * dt;
-        c.life -= dt;
-        if (c.life <= 0) {
-          state.pbjGame.confetti.splice(i, 1);
-        } else {
-          ctx.fillStyle = c.color;
-          ctx.fillRect(c.x, c.y, c.size, c.size);
+        // Kerak Roti Perang Keemasan (Bentuk roti buku klasik dengan bahagian atas melengkung)
+        ctx.fillStyle = "#b45309";
+        ctx.strokeStyle = "#451a03";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(8, 16);
+        ctx.quadraticCurveTo(42, -2, 76, 16);
+        ctx.lineTo(74, 52);
+        ctx.quadraticCurveTo(74, 58, 66, 58);
+        ctx.lineTo(18, 58);
+        ctx.quadraticCurveTo(10, 58, 10, 52);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Isi Roti Putih Krim Lembut
+        ctx.fillStyle = "#fef3c7";
+        ctx.beginPath();
+        ctx.moveTo(14, 19);
+        ctx.quadraticCurveTo(42, 5, 70, 19);
+        ctx.lineTo(68, 49);
+        ctx.quadraticCurveTo(68, 53, 62, 53);
+        ctx.lineTo(22, 53);
+        ctx.quadraticCurveTo(16, 53, 16, 49);
+        ctx.closePath();
+        ctx.fill();
+
+        // Tekstur liang roti halus
+        ctx.fillStyle = "#fde68a";
+        ctx.fillRect(24, 26, 3, 2);
+        ctx.fillRect(54, 34, 3, 2);
+        ctx.fillRect(36, 44, 3, 2);
+
+        // Sapuan Mentega Kacang atau Jem Anggur Berkilat
+        if (toppingType === "pb") {
+          ctx.fillStyle = "#c27838";
+          ctx.beginPath();
+          ctx.moveTo(18, 22);
+          ctx.quadraticCurveTo(42, 11, 66, 22);
+          ctx.lineTo(64, 46);
+          ctx.quadraticCurveTo(42, 51, 20, 46);
+          ctx.closePath();
+          ctx.fill();
+          // Kilauan krim mentega kacang
+          ctx.strokeStyle = "#eab308";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(26, 26);
+          ctx.quadraticCurveTo(42, 20, 56, 27);
+          ctx.stroke();
+        } else if (toppingType === "jelly") {
+          ctx.fillStyle = "#7e22ce";
+          ctx.beginPath();
+          ctx.moveTo(18, 22);
+          ctx.quadraticCurveTo(42, 11, 66, 22);
+          ctx.lineTo(64, 46);
+          ctx.quadraticCurveTo(42, 51, 20, 46);
+          ctx.closePath();
+          ctx.fill();
+          // Kilauan manis jem anggur
+          ctx.strokeStyle = "#e9d5ff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(26, 25);
+          ctx.quadraticCurveTo(40, 19, 54, 26);
+          ctx.stroke();
         }
-      }
-    }
 
-    function drawToastSlice(ctx, x, y, toppingColor) {
-      ctx.fillStyle = "#b45309";
-      ctx.beginPath();
-      ctx.roundRect(x, y, 70, 42, 10);
-      ctx.fill();
-      ctx.fillStyle = "#fef3c7";
-      ctx.beginPath();
-      ctx.roundRect(x + 6, y + 6, 58, 30, 6);
-      ctx.fill();
-      if (toppingColor) {
-        ctx.fillStyle = toppingColor;
-        ctx.beginPath();
-        ctx.roundRect(x + 10, y + 10, 50, 22, 5);
-        ctx.fill();
-      }
-    }
-
-    /* ===================================================================
-       [BAHAGIAN 11] GELUNG ANIMASI UTAMA (60 FPS)
-    ==================================================================== */
-    let lastTime = 0;
-    function gameLoop(timestamp) {
-      const dt = Math.min(0.05, (timestamp - lastTime) / 1000 || 0.016);
-      lastTime = timestamp;
-      state.time = timestamp / 1000;
-
-      updateWorldMovement(dt);
-      renderPage3World();
-
-      if (state.currentPage === 2) {
-        renderPage2Preview();
-      } else if (state.currentPage === 4) {
-        renderRobotStage(dt);
+        ctx.restore();
       }
 
-      requestAnimationFrame(gameLoop);
-    }
+      /* ===================================================================
+         [BAHAGIAN L] GELUNG ANIMASI UTAMA (60 FPS)
+      ==================================================================== */
+      let lastTime = 0;
+      function gameLoop(timestamp) {
+        const dt = Math.min(0.05, (timestamp - lastTime) / 1000 || 0.016);
+        lastTime = timestamp;
+        state.time = timestamp / 1000;
 
-    renderCustomizeSlots();
-    requestAnimationFrame(gameLoop);
+        updateWorldMovement(dt);
+        renderPage3World();
+
+        if (state.currentPage === 2) {
+          renderPage2Preview();
+        } else if (state.currentPage === 4) {
+          renderRobotStage();
+        }
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      window.addEventListener("load", () => {
+        renderCustomizeSlots();
+        requestAnimationFrame(gameLoop);
+      });
+    })();
   </script>
 </body>
 </html>
