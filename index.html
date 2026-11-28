@@ -367,7 +367,7 @@
     <!-- Buih Interaksi Watak & Objek Kampung -->
     <div id="worldToastModal" class="hidden pointer-events-auto fixed bottom-20 left-1/2 -translate-x-1/2 z-30 w-full max-w-xl px-4 animate-pop">
       <div class="rpg-panel p-4 flex items-center gap-3.5 bg-[#fffdf7]">
-        <div id="worldToastIcon" class="w-14 h-14 rounded-2xl bg-amber-200 border-3 border-stone-900 flex items-center justify-center text-3xl shrink-0">
+        <div id="worldToastIcon" class="w-14 h-14 rounded-2xl bg-amber-200 border-3 border-stone-900 flex items-center justify-center text-3xl shrink-0 overflow-hidden">
           💡
         </div>
         <div class="flex-1 min-w-0">
@@ -601,31 +601,26 @@
           osc.stop(now + duration + 0.02);
         },
 
-        // Bunyi "pop!" lembut bila tekan butang
         playPop() {
           this.tone(520, 860, 0.09, "sine", 0.15, 0);
         },
 
-        // Bunyi "blip!" ceria bila pilih item customize / kad
         playBlip() {
           this.tone(660, 990, 0.08, "triangle", 0.13, 0);
           this.tone(990, 1180, 0.07, "sine", 0.1, 0.05);
         },
 
-        // Bunyi bualan RPG comel untuk Evan & Johnna
         playTalk() {
           this.tone(440, 520, 0.06, "triangle", 0.11, 0);
           this.tone(540, 620, 0.06, "triangle", 0.11, 0.07);
           this.tone(490, 590, 0.08, "triangle", 0.11, 0.14);
         },
 
-        // Bunyi "Meow~" comel untuk kucing kampung
         playMeow() {
           this.tone(680, 940, 0.14, "triangle", 0.14, 0);
           this.tone(940, 560, 0.24, "triangle", 0.14, 0.13);
         },
 
-        // Bunyi kilauan magis untuk Peti Misteri & Pokok Epal
         playSparkle() {
           const notes = [784, 988, 1175, 1568];
           notes.forEach((n, i) => {
@@ -633,12 +628,10 @@
           });
         },
 
-        // Bunyi lompat comel
         playJump() {
           this.tone(320, 680, 0.16, "sine", 0.13, 0);
         },
 
-        // Bunyi langkah tapak kaki lembut
         playStep() {
           const nowMs = performance.now();
           if (nowMs - this.lastStepTime < 220) return;
@@ -646,19 +639,16 @@
           this.tone(210, 140, 0.045, "triangle", 0.05, 0);
         },
 
-        // Bunyi jawapan betul (ting-ting!)
         playSuccess() {
           this.tone(587.33, 587.33, 0.12, "triangle", 0.16, 0);
           this.tone(880, 880, 0.24, "triangle", 0.18, 0.11);
         },
 
-        // Bunyi jawapan salah (boing lucu!)
         playError() {
           this.tone(260, 150, 0.18, "sawtooth", 0.11, 0);
           this.tone(210, 120, 0.24, "sawtooth", 0.11, 0.16);
         },
 
-        // Melodi kemenangan tamat permainan
         playVictory() {
           const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
           const times = [0, 0.11, 0.22, 0.34, 0.50, 0.62];
@@ -668,7 +658,6 @@
         }
       };
 
-      // Pasang bunyi klik automatik pada semua butang interaktif
       document.addEventListener("pointerdown", (e) => {
         const btn = e.target.closest("button");
         if (!btn || btn.disabled) return;
@@ -676,17 +665,17 @@
           SoundFX.toggleMute();
           return;
         }
-        // Jangan tindih bunyi khas kad arahan PB&J atau item customize
         if (btn.closest("#instructionCardsBox") || btn.closest("#assetSlotGrid")) return;
         SoundFX.playPop();
       });
 
       /* ===================================================================
-         [BAHAGIAN A] TETAPAN GAMBAR REKAAN SENDIRI & DATA
+         [BAHAGIAN A] TETAPAN GAMBAR REKAAN SENDIRI (TERMASUK cat.png)
       ==================================================================== */
       const CUSTOM_IMAGE_PATHS = {
         mapUtama: "assets/map_utama.png",
-        robotChef: "assets/robot_chef.png"
+        robotChef: "assets/robot_chef.png",
+        cat: "cat.png" // Gambar kucing (upload fail bernama cat.png ke GitHub)
       };
 
       // Struktur Pilihan Ubah Suai Watak (Page 2 - DIKEKALKAN SEPENUHNYA)
@@ -738,6 +727,7 @@
       }
       tryLoadImage(CUSTOM_IMAGE_PATHS.mapUtama);
       tryLoadImage(CUSTOM_IMAGE_PATHS.robotChef);
+      tryLoadImage(CUSTOM_IMAGE_PATHS.cat);
 
       /* ===================================================================
          [BAHAGIAN A2] SIMPANAN PAPAN MARKAH (TIADA DATA CONTOH SEDIA ADA)
@@ -752,7 +742,6 @@
             if (Array.isArray(parsed)) return parsed;
           }
         } catch (e) {}
-        // Bermula kosong tanpa sebarang data contoh sedia ada
         return [];
       }
 
@@ -1128,7 +1117,7 @@
       });
 
       /* ===================================================================
-         [BAHAGIAN G] PELUKIS PIXEL-ART WATAK & CEF ROBOT YANG LEBIH LAWA
+         [BAHAGIAN G] PELUKIS PIXEL-ART WATAK & CEF ROBOT
       ==================================================================== */
       function px(ctx, x, y, w, h, color) {
         ctx.fillStyle = color;
@@ -1539,7 +1528,7 @@
             y: VILLAGE_CY + 95,
             radius: 85,
             icon: "👦🏻",
-            title: "ALI • RAKAN DAPUR",
+            title: "EVAN • RAKAN DAPUR",
             quotes: [
               '"Jangan tulis \'ambil roti\' saja! Tadi Cef Robot tumbuk plastik roti sampai penyek!"',
               '"Kalau kita lupa suruh buka ikatan plastik, robot takkan buka sendiri tau!"',
@@ -1552,7 +1541,7 @@
             y: VILLAGE_CY + 95,
             radius: 85,
             icon: "👧🏻",
-            title: "ALYA • PAKAR ALGORITMA",
+            title: "JOHNNA • PAKAR ALGORITMA",
             quotes: [
               '"Ingat! Sebut buka penutup botol, pegang PEMEGANG pisau, dan sapu guna MATA pisau!"',
               '"Masa cantum roti nanti, pastikan bahagian jem diterbalikkan ke bawah!"',
@@ -1572,12 +1561,13 @@
             id: "cat",
             x: VILLAGE_CX - 290,
             y: VILLAGE_CY + 225,
-            radius: 78,
+            radius: 85,
             icon: "🐱",
-            title: "MOCHI SI KUCING KAMPUNG",
+            imageSrc: CUSTOM_IMAGE_PATHS.cat,
+            title: "MOCHI SI KUCING GAMER",
             quotes: [
-              '"Meowww~! 🐾❤️ Terima kasih belai Mochi! Jangan letak mentega kacang di belakang roti tau!"',
-              '"Purrrr~ 🐱✨ Mochi suka tengok awak berjalan keliling kampung!"',
+              '"Meowww~! 🎧🐾 Terima kasih belai Mochi! Jangan letak mentega kacang di belakang roti tau!"',
+              '"Purrrr~ 🐱✨ Mochi tengah jaga kampung sambil pakai headset ni!"',
               '"Meow! 🥪 Cef Robot dah tunggu di meja dapur tengah tu!"'
             ]
           },
@@ -1611,9 +1601,16 @@
         ];
       }
 
-      function showWorldToast(icon, title, text) {
+      function showWorldToast(icon, title, text, imageSrc) {
         const modal = document.getElementById("worldToastModal");
-        document.getElementById("worldToastIcon").textContent = icon;
+        const iconBox = document.getElementById("worldToastIcon");
+
+        if (imageSrc) {
+          iconBox.innerHTML = `<img src="${imageSrc}" alt="${title}" class="w-full h-full object-contain p-0.5" onerror="this.parentElement.textContent='${icon}'" />`;
+        } else {
+          iconBox.textContent = icon;
+        }
+
         document.getElementById("worldToastTitle").textContent = title;
         document.getElementById("worldToastText").textContent = text;
         modal.classList.remove("hidden");
@@ -1644,7 +1641,7 @@
           SoundFX.playTalk();
           displayText = prop.quotes[state.worldProps.evanTalkCount % prop.quotes.length];
           state.worldProps.evanTalkCount++;
-          state.player.floatingEmote = "💬 Hai Ali!";
+          state.player.floatingEmote = "💬 Hai Evan!";
           state.player.emoteTimer = 1.8;
         } else if (prop.id === "johnna") {
           SoundFX.playTalk();
@@ -1657,7 +1654,7 @@
           displayText = prop.quotes[Math.floor(Math.random() * prop.quotes.length)];
           state.player.jumpTimer = 0.45;
           state.worldProps.catHeartsTimer = 2.2;
-          state.player.floatingEmote = "❤️ Meowww!";
+          state.player.floatingEmote = "🎧 Meowww!";
           state.player.emoteTimer = 2.0;
         } else if (prop.id === "chest") {
           SoundFX.playSparkle();
@@ -1679,7 +1676,7 @@
           SoundFX.playBlip();
         }
 
-        showWorldToast(prop.icon, prop.title, displayText);
+        showWorldToast(prop.icon, prop.title, displayText, prop.imageSrc);
       }
 
       window.addEventListener("keydown", (e) => {
@@ -1709,7 +1706,7 @@
 
         const props = getVillageProps();
         for (const p of props) {
-          if (Math.hypot(worldClickX - p.x, worldClickY - p.y) < 62) {
+          if (Math.hypot(worldClickX - p.x, worldClickY - p.y) < 68) {
             if (Math.hypot(state.player.x - p.x, state.player.y - p.y) <= p.radius + 35) {
               triggerWorldProp(p);
               return;
@@ -1829,6 +1826,53 @@
         px(ctx, -10, -10, 5, 5, "#ef4444");
         px(ctx, 8, -14, 5, 5, "#ef4444");
         px(ctx, -2, -22, 5, 5, "#ef4444");
+        ctx.restore();
+      }
+
+      /* Lukis Gambar Kucing Gamer (cat.png) di Kampung */
+      function drawCatCharacter(ctx, x, y, isExcited) {
+        const catBounce = Math.sin(state.time * 4.5) * 3 + (isExcited ? Math.abs(Math.sin(state.time * 8)) * -4 : 0);
+        const catImg = loadedImages[CUSTOM_IMAGE_PATHS.cat];
+
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Bayang bawah kerusi kucing
+        ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+        ctx.beginPath();
+        ctx.ellipse(0, 22, 26, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (catImg && catImg.complete && catImg.naturalWidth > 0) {
+          ctx.save();
+          ctx.imageSmoothingEnabled = true;
+          const targetH = 82;
+          const ratio = catImg.naturalWidth / catImg.naturalHeight;
+          const targetW = targetH * ratio;
+          ctx.drawImage(catImg, -targetW / 2, -targetH + 22 + catBounce, targetW, targetH);
+          ctx.restore();
+        } else {
+          ctx.font = "34px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("🐱", 0, 12 + catBounce);
+        }
+
+        // Lencana Nama Mochi
+        ctx.font = "900 11px 'Nunito', sans-serif";
+        ctx.fillStyle = isExcited ? "#fef08a" : "rgba(28, 25, 23, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(-34, -74 + catBounce, 68, 20, 10);
+        ctx.fill();
+        ctx.fillStyle = isExcited ? "#1c1917" : "#fde68a";
+        ctx.textAlign = "center";
+        ctx.fillText(isExcited ? "Mochi 🎧" : "Mochi", 0, -60 + catBounce);
+
+        // Hati terapung apabila dibelai
+        if (state.worldProps.catHeartsTimer > 0) {
+          ctx.font = "20px sans-serif";
+          ctx.fillText("💕", 0, -82 - (2.2 - state.worldProps.catHeartsTimer) * 14);
+        }
+
         ctx.restore();
       }
 
@@ -1958,28 +2002,25 @@
           wCtx.lineWidth = isNear ? 4 : 2;
           wCtx.setLineDash([7, 5]);
           wCtx.beginPath();
-          wCtx.ellipse(p.x, p.y + 18, p.isRobot ? 88 : 42, p.isRobot ? 40 : 20, 0, 0, Math.PI * 2);
+          wCtx.ellipse(p.x, p.y + 18, p.isRobot ? 88 : 44, p.isRobot ? 40 : 20, 0, 0, Math.PI * 2);
           wCtx.stroke();
           wCtx.restore();
         });
 
         const evanNear = state.worldProps.nearestId === "evan";
         const johnnaNear = state.worldProps.nearestId === "johnna";
-        drawNpcMini(wCtx, VILLAGE_CX - 235, VILLAGE_CY + 95, "#ea580c", "#dc2626", "Ali", evanNear);
-        drawNpcMini(wCtx, VILLAGE_CX + 235, VILLAGE_CY + 95, "#9333ea", "#facc15", "Alya", johnnaNear);
+        const catNear = state.worldProps.nearestId === "cat";
+
+        drawNpcMini(wCtx, VILLAGE_CX - 235, VILLAGE_CY + 95, "#ea580c", "#dc2626", "Evan", evanNear);
+        drawNpcMini(wCtx, VILLAGE_CX + 235, VILLAGE_CY + 95, "#9333ea", "#facc15", "Johnna", johnnaNear);
 
         px(wCtx, VILLAGE_CX - 173, VILLAGE_CY - 35, 36, 26, "#fef3c7");
         px(wCtx, VILLAGE_CX - 158, VILLAGE_CY - 9, 6, 16, "#78350f");
         wCtx.font = "15px sans-serif";
         wCtx.fillText("📋", VILLAGE_CX - 163, VILLAGE_CY - 17);
 
-        const catBounce = Math.sin(state.time * 4.5) * 3;
-        wCtx.font = "30px sans-serif";
-        wCtx.fillText("🐱", VILLAGE_CX - 304, VILLAGE_CY + 232 + catBounce);
-        if (state.worldProps.catHeartsTimer > 0) {
-          wCtx.font = "18px sans-serif";
-          wCtx.fillText("💕", VILLAGE_CX - 296, VILLAGE_CY + 195 - (2.2 - state.worldProps.catHeartsTimer) * 12);
-        }
+        // Kucing Gamer (cat.png)
+        drawCatCharacter(wCtx, VILLAGE_CX - 290, VILLAGE_CY + 225, catNear);
 
         wCtx.font = "32px sans-serif";
         wCtx.fillText(state.worldProps.chestOpened ? "📭" : "🎁", VILLAGE_CX + 280, VILLAGE_CY + 232);
