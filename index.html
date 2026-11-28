@@ -101,7 +101,17 @@
        PAGE 1: LOG MASUK MURID (100% Skrin Tanpa Scroll)
   ====================================================================== -->
   <main id="page1Login" class="fixed inset-0 z-20 flex items-center justify-center p-4 sm:p-6">
-    <div class="rpg-panel w-full max-w-md p-7 animate-pop text-center">
+    <div class="rpg-panel w-full max-w-md p-7 animate-pop text-center relative">
+      <!-- Butang Kawalan Bunyi Comel -->
+      <button
+        type="button"
+        data-sound-toggle
+        title="Hidup / Matikan Bunyi"
+        class="rpg-btn absolute top-4 right-4 w-10 h-10 rounded-xl bg-amber-200 hover:bg-amber-100 flex items-center justify-center text-lg"
+      >
+        🔊
+      </button>
+
       <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-amber-300 border-4 border-stone-900 flex items-center justify-center text-4xl shadow-md">
         🥪
       </div>
@@ -311,6 +321,14 @@
 
       <div class="pointer-events-auto flex items-center gap-2.5">
         <button
+          type="button"
+          data-sound-toggle
+          title="Hidup / Matikan Bunyi"
+          class="rpg-btn px-3 py-2 rounded-xl bg-amber-200 text-stone-950 text-xs font-black"
+        >
+          🔊
+        </button>
+        <button
           id="btnLeaderboardHud"
           type="button"
           class="rpg-btn px-3.5 py-2 rounded-xl bg-amber-400 text-stone-950 text-xs font-black flex items-center gap-1.5"
@@ -382,6 +400,14 @@
       </div>
 
       <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          data-sound-toggle
+          title="Hidup / Matikan Bunyi"
+          class="rpg-btn px-3 py-2 rounded-xl bg-amber-200 text-stone-950 text-xs font-black"
+        >
+          🔊
+        </button>
         <button id="btnLeaderboardPbj" type="button" class="rpg-btn px-3.5 py-2 rounded-xl bg-white text-stone-950 text-xs font-black">
           🏆 Papan Markah
         </button>
@@ -513,14 +539,150 @@
   </div>
 
   <!-- =====================================================================
-       SKRIP ENJIN PERMAINAN
+       SKRIP ENJIN PERMAINAN & ENJIN KESAN BUNYI COMEL
   ====================================================================== -->
   <script>
     (function () {
       "use strict";
 
       /* ===================================================================
-         [BAHAGIAN A] TETAPAN GAMBAR REKAAN SENDIRI & FIREBASE
+         [BAHAGIAN 0] ENJIN KESAN BUNYI COMEL (WEB AUDIO API)
+      ==================================================================== */
+      const SoundFX = {
+        ctx: null,
+        muted: false,
+        lastStepTime: 0,
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        },
+
+        toggleMute() {
+          this.muted = !this.muted;
+          document.querySelectorAll("[data-sound-toggle]").forEach((btn) => {
+            btn.textContent = this.muted ? "🔇" : "🔊";
+          });
+          if (!this.muted) {
+            this.playPop();
+          }
+        },
+
+        tone(freqStart, freqEnd, duration, type = "sine", volume = 0.14, delay = 0) {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freqStart, now);
+          if (freqEnd && freqEnd !== freqStart) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
+          }
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        },
+
+        // Bunyi "pop!" lembut bila tekan butang
+        playPop() {
+          this.tone(520, 860, 0.09, "sine", 0.15, 0);
+        },
+
+        // Bunyi "blip!" ceria bila pilih item customize / kad
+        playBlip() {
+          this.tone(660, 990, 0.08, "triangle", 0.13, 0);
+          this.tone(990, 1180, 0.07, "sine", 0.1, 0.05);
+        },
+
+        // Bunyi bualan RPG comel untuk Evan & Johnna
+        playTalk() {
+          this.tone(440, 520, 0.06, "triangle", 0.11, 0);
+          this.tone(540, 620, 0.06, "triangle", 0.11, 0.07);
+          this.tone(490, 590, 0.08, "triangle", 0.11, 0.14);
+        },
+
+        // Bunyi "Meow~" comel untuk kucing kampung
+        playMeow() {
+          this.tone(680, 940, 0.14, "triangle", 0.14, 0);
+          this.tone(940, 560, 0.24, "triangle", 0.14, 0.13);
+        },
+
+        // Bunyi kilauan magis untuk Peti Misteri & Pokok Epal
+        playSparkle() {
+          const notes = [784, 988, 1175, 1568];
+          notes.forEach((n, i) => {
+            this.tone(n, n * 1.05, 0.11, "sine", 0.12, i * 0.06);
+          });
+        },
+
+        // Bunyi lompat comel
+        playJump() {
+          this.tone(320, 680, 0.16, "sine", 0.13, 0);
+        },
+
+        // Bunyi langkah tapak kaki lembut
+        playStep() {
+          const nowMs = performance.now();
+          if (nowMs - this.lastStepTime < 220) return;
+          this.lastStepTime = nowMs;
+          this.tone(210, 140, 0.045, "triangle", 0.05, 0);
+        },
+
+        // Bunyi jawapan betul (ting-ting!)
+        playSuccess() {
+          this.tone(587.33, 587.33, 0.12, "triangle", 0.16, 0);
+          this.tone(880, 880, 0.24, "triangle", 0.18, 0.11);
+        },
+
+        // Bunyi jawapan salah (boing lucu!)
+        playError() {
+          this.tone(260, 150, 0.18, "sawtooth", 0.11, 0);
+          this.tone(210, 120, 0.24, "sawtooth", 0.11, 0.16);
+        },
+
+        // Melodi kemenangan tamat permainan
+        playVictory() {
+          const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.11, 0.22, 0.34, 0.50, 0.62];
+          melody.forEach((freq, idx) => {
+            this.tone(freq, freq, idx === melody.length - 1 ? 0.35 : 0.12, "triangle", 0.16, times[idx]);
+          });
+        }
+      };
+
+      // Pasang bunyi klik automatik pada semua butang interaktif
+      document.addEventListener("pointerdown", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn || btn.disabled) return;
+        if (btn.hasAttribute("data-sound-toggle")) {
+          SoundFX.toggleMute();
+          return;
+        }
+        // Jangan tindih bunyi khas kad arahan PB&J atau item customize
+        if (btn.closest("#instructionCardsBox") || btn.closest("#assetSlotGrid")) return;
+        SoundFX.playPop();
+      });
+
+      /* ===================================================================
+         [BAHAGIAN A] TETAPAN GAMBAR REKAAN SENDIRI & DATA
       ==================================================================== */
       const CUSTOM_IMAGE_PATHS = {
         mapUtama: "assets/map_utama.png",
@@ -578,27 +740,20 @@
       tryLoadImage(CUSTOM_IMAGE_PATHS.robotChef);
 
       /* ===================================================================
-         [BAHAGIAN A2] FIREBASE FIRESTORE & PAPAN MARKAH
+         [BAHAGIAN A2] SIMPANAN PAPAN MARKAH (TIADA DATA CONTOH SEDIA ADA)
       ==================================================================== */
-      const STORAGE_LEADERBOARD_KEY = "pbj_leaderboard_records_v1";
-
-      const SAMPLE_LEADERBOARD = [
-        { id: "sample_1", nickname: "AinaCerdik", namaPenuh: "Aina Sofea", namaSekolah: "SK Tanjong Malim", skor: 100, masaSaat: 18, isSample: true },
-        { id: "sample_2", nickname: "HakimPintar", namaPenuh: "Muhammad Hakim", namaSekolah: "SK Methodist", skor: 100, masaSaat: 24, isSample: true },
-        { id: "sample_3", nickname: "MeiLing", namaPenuh: "Lim Mei Ling", namaSekolah: "SJKC Katholik", skor: 85, masaSaat: 29, isSample: true },
-        { id: "sample_4", nickname: "ArifHebat", namaPenuh: "Arif Danial", namaSekolah: "SK Proton City", skor: 85, masaSaat: 35, isSample: true },
-        { id: "sample_5", nickname: "Kavita", namaPenuh: "Kavita Nair", namaSekolah: "SK Khir Johari", skor: 70, masaSaat: 42, isSample: true }
-      ];
+      const STORAGE_LEADERBOARD_KEY = "pbj_leaderboard_clean_v1";
 
       function getLocalLeaderboard() {
         try {
           const raw = localStorage.getItem(STORAGE_LEADERBOARD_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed)) return parsed;
           }
         } catch (e) {}
-        return [...SAMPLE_LEADERBOARD];
+        // Bermula kosong tanpa sebarang data contoh sedia ada
+        return [];
       }
 
       async function saveStudentToFirebase(payload) {
@@ -867,10 +1022,12 @@
         const errEl = document.getElementById("loginErrorMsg");
 
         if (!nama || !sekolah) {
+          SoundFX.playError();
           errEl.classList.remove("hidden");
           return;
         }
         errEl.classList.add("hidden");
+        SoundFX.playSuccess();
 
         const firstWord = nama.split(/\s+/)[0].slice(0, 12);
         state.student.id = `${nama.toLowerCase().replace(/\s+/g, "_")}_${sekolah.toLowerCase().replace(/\s+/g, "_")}`;
@@ -955,6 +1112,7 @@
           card.appendChild(thumb);
           card.appendChild(lbl);
           card.onclick = () => {
+            SoundFX.playBlip();
             state.character[cat] = item;
             renderCustomizeSlots();
           };
@@ -965,6 +1123,7 @@
       document.getElementById("btnMulaDunia").addEventListener("click", () => {
         const nick = nickInput.value.trim();
         state.student.nickname = nick || state.student.namaPenuh.split(/\s+/)[0] || "Pemain";
+        SoundFX.playSuccess();
         goToPage(3);
       });
 
@@ -1145,17 +1304,15 @@
         }
       }
 
-      /* Lukisan Cef Robot Moden & Comel (Versi Dinaik Taraf) */
+      /* Lukisan Cef Robot Moden & Comel */
       function drawEnhancedChefRobot(ctx, mood) {
         const wave = Math.sin(state.time * 4.5) * 2;
 
-        // Kaki logam beroda/tapak kemas
         px(ctx, -7, 7, 5, 5, "#334155");
         px(ctx, 2, 7, 5, 5, "#334155");
         px(ctx, -8, 11, 6, 2.5, "#0f172a");
         px(ctx, 2, 11, 6, 2.5, "#0f172a");
 
-        // Badan Robot Berperincian Metalik + Apron Cef Putih
         ctx.fillStyle = "#e2e8f0";
         ctx.strokeStyle = "#1e293b";
         ctx.lineWidth = 1.4;
@@ -1164,18 +1321,15 @@
         ctx.fill();
         ctx.stroke();
 
-        // Apron Cef Putih & Skaf Merah
         px(ctx, -7, -3, 14, 10, "#ffffff");
         px(ctx, -6, -6, 12, 2.5, "#ef4444");
         px(ctx, -2, -4.5, 4, 3, "#dc2626");
 
-        // Panel Skrin Dada Bercahaya
         px(ctx, -5, 0, 10, 5, "#0f172a");
         px(ctx, -3.5, 1.5, 2, 2, "#38bdf8");
         px(ctx, -0.5, 1.5, 2, 2, "#4ade80");
         px(ctx, 2.5, 1.5, 1.5, 2, "#facc15");
 
-        // Lengan Robotik Bersendi + Penyepit/Sarung Tangan Cef
         ctx.save();
         ctx.translate(-10, -4);
         ctx.rotate((-15 + wave * 4) * Math.PI / 180);
@@ -1190,11 +1344,9 @@
         px(ctx, -0.5, 6, 4.5, 3, "#38bdf8");
         ctx.restore();
 
-        // Telinga Antena Sisi
         px(ctx, -11.5, -17, 2.5, 6, "#38bdf8");
         px(ctx, 9, -17, 2.5, 6, "#38bdf8");
 
-        // Kepala Robot Berbucu Bulat
         ctx.fillStyle = "#f8fafc";
         ctx.strokeStyle = "#1e293b";
         ctx.lineWidth = 1.4;
@@ -1203,15 +1355,12 @@
         ctx.fill();
         ctx.stroke();
 
-        // Visor Skrin Wajah Digital
         ctx.fillStyle = "#0f172a";
         ctx.beginPath();
         ctx.roundRect(-7.5, -19.5, 15, 9, 2.5);
         ctx.fill();
 
-        // Ekspresi Mata Digital Mengikut Keadaan
         if (mood === "error") {
-          // Mata Pening (X X)
           ctx.strokeStyle = "#fb7185";
           ctx.lineWidth = 1.4;
           ctx.beginPath();
@@ -1222,7 +1371,6 @@
           ctx.stroke();
           px(ctx, -2, -12.5, 4, 1.2, "#fb7185");
         } else if (mood === "happy") {
-          // Mata Gembira (^ ^)
           ctx.strokeStyle = "#4ade80";
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -1231,7 +1379,6 @@
           ctx.stroke();
           px(ctx, -2.5, -13, 5, 1.6, "#4ade80");
         } else {
-          // Mata Biasa Bercahaya Biru + Pipi Comel
           px(ctx, -5.5, -17.5, 3, 3.5, "#38bdf8");
           px(ctx, 2.5, -17.5, 3, 3.5, "#38bdf8");
           px(ctx, -4.8, -17, 1.2, 1.2, "#ffffff");
@@ -1241,7 +1388,6 @@
           px(ctx, -2, -13, 4, 1.3, "#38bdf8");
         }
 
-        // Topi Cef Tinggi Berlipat & Lambang Bintang
         ctx.fillStyle = "#ffffff";
         ctx.strokeStyle = "#334155";
         ctx.lineWidth = 1.2;
@@ -1263,7 +1409,6 @@
         ctx.save();
         ctx.scale(scale, scale);
 
-        // Bayang bawah kaki
         ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
         ctx.beginPath();
         ctx.ellipse(0, 13, 11, 4.5, 0, 0, Math.PI * 2);
@@ -1377,7 +1522,6 @@
       window.addEventListener("resize", resizeWorldCanvas);
       resizeWorldCanvas();
 
-      // Senarai Watak & Objek Interaktif Dalam Koordinat Dunia (2400 x 1600)
       function getVillageProps() {
         return [
           {
@@ -1489,6 +1633,7 @@
       function triggerWorldProp(prop) {
         if (!prop) return;
         if (prop.isRobot) {
+          SoundFX.playSuccess();
           goToPage(4);
           return;
         }
@@ -1496,34 +1641,42 @@
         let displayText = prop.text || "";
 
         if (prop.id === "evan") {
+          SoundFX.playTalk();
           displayText = prop.quotes[state.worldProps.evanTalkCount % prop.quotes.length];
           state.worldProps.evanTalkCount++;
           state.player.floatingEmote = "💬 Hai Evan!";
           state.player.emoteTimer = 1.8;
         } else if (prop.id === "johnna") {
+          SoundFX.playTalk();
           displayText = prop.quotes[state.worldProps.johnnaTalkCount % prop.quotes.length];
           state.worldProps.johnnaTalkCount++;
           state.player.floatingEmote = "💡 Tip Hebat!";
           state.player.emoteTimer = 1.8;
         } else if (prop.id === "cat") {
+          SoundFX.playMeow();
           displayText = prop.quotes[Math.floor(Math.random() * prop.quotes.length)];
           state.player.jumpTimer = 0.45;
           state.worldProps.catHeartsTimer = 2.2;
           state.player.floatingEmote = "❤️ Meowww!";
           state.player.emoteTimer = 2.0;
         } else if (prop.id === "chest") {
+          SoundFX.playSparkle();
           state.worldProps.chestOpened = !state.worldProps.chestOpened;
           state.player.jumpTimer = 0.45;
           state.player.floatingEmote = "⭐ +1 Semangat!";
           state.player.emoteTimer = 2.2;
         } else if (prop.id === "apple_tree") {
+          SoundFX.playSparkle();
           state.worldProps.treeShakeTimer = 0.65;
           state.worldProps.appleDropped = true;
           state.player.floatingEmote = "🍎 Epal Segar!";
           state.player.emoteTimer = 2.0;
         } else if (prop.id === "duck_pond") {
+          SoundFX.playBlip();
           state.player.floatingEmote = "🦆 Kuek Kuek!";
           state.player.emoteTimer = 1.8;
+        } else {
+          SoundFX.playBlip();
         }
 
         showWorldToast(prop.icon, prop.title, displayText);
@@ -1551,7 +1704,6 @@
       worldCanvas.addEventListener("pointerdown", (e) => {
         if (state.currentPage !== 3) return;
         const rect = worldCanvas.getBoundingClientRect();
-        // Tukar koordinat skrin kepada koordinat dunia sebenar
         const worldClickX = (e.clientX - rect.left) + state.camera.x;
         const worldClickY = (e.clientY - rect.top) + state.camera.y;
 
@@ -1565,6 +1717,7 @@
           }
         }
 
+        SoundFX.playStep();
         state.player.targetX = Math.max(80, Math.min(WORLD_WIDTH - 80, worldClickX));
         state.player.targetY = Math.max(100, Math.min(WORLD_HEIGHT - 80, worldClickY));
       });
@@ -1626,6 +1779,7 @@
         }
 
         if (vx !== 0 || vy !== 0) {
+          SoundFX.playStep();
           state.player.walkCycle += dt * 10;
           state.player.x = Math.max(80, Math.min(WORLD_WIDTH - 80, state.player.x + vx * state.player.speed * dt));
           state.player.y = Math.max(100, Math.min(WORLD_HEIGHT - 80, state.player.y + vy * state.player.speed * dt));
@@ -1684,14 +1838,12 @@
         wCtx.clearRect(0, 0, W, H);
 
         wCtx.save();
-        // Terapkan transformasi kamera dunia supaya gerak ke tepi sentiasa memaparkan peta penuh!
         wCtx.translate(-Math.round(state.camera.x), -Math.round(state.camera.y));
 
         const customMap = loadedImages[CUSTOM_IMAGE_PATHS.mapUtama];
         if (customMap && customMap.complete && customMap.naturalWidth > 0) {
           wCtx.drawImage(customMap, 0, 0, WORLD_WIDTH, WORLD_HEIGHT);
         } else {
-          // 1. Padang Rumput Pixel ZEP Penuh (2400 x 1600)
           wCtx.fillStyle = "#52b846";
           wCtx.fillRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
           const tile = 64;
@@ -1709,7 +1861,6 @@
             }
           }
 
-          // Pagar Kayu Sempadan Kampung
           wCtx.strokeStyle = "#78350f";
           wCtx.lineWidth = 8;
           wCtx.strokeRect(45, 55, WORLD_WIDTH - 90, WORLD_HEIGHT - 110);
@@ -1717,14 +1868,12 @@
           const rx = VILLAGE_CX;
           const ry = VILLAGE_CY;
 
-          // 2. Laluan Batu Kampung Bersilang Luas
           wCtx.fillStyle = "#e7d5b3";
           wCtx.beginPath();
           wCtx.roundRect(rx - 44, ry - 40, 88, 560, 22);
           wCtx.roundRect(rx - 520, ry + 80, 1040, 52, 20);
           wCtx.fill();
 
-          // 3. Pondok Dapur Comel di Belakang Cef Robot
           wCtx.fillStyle = "#fef3c7";
           wCtx.strokeStyle = "#451a03";
           wCtx.lineWidth = 4;
@@ -1745,7 +1894,6 @@
           wCtx.fillStyle = "#92400e";
           wCtx.fillRect(rx - 20, ry - 114, 40, 54);
 
-          // 4. Kolam Itik Comel (Kiri Kampung)
           wCtx.fillStyle = "#38bdf8";
           wCtx.strokeStyle = "#bae6fd";
           wCtx.lineWidth = 5;
@@ -1757,7 +1905,6 @@
           wCtx.fillText("🦆", rx - 408 + Math.sin(state.time * 2.2) * 14, ry + 40);
           wCtx.fillText("🐤", rx - 365 + Math.cos(state.time * 2.5) * 10, ry + 52);
 
-          // 5. Taman Bunga & Hiasan Sekeliling Kampung
           const flowerSpots = [
             [rx - 185, ry + 165], [rx + 195, ry + 165], [rx - 125, ry + 250],
             [rx + 135, ry + 250], [rx - 460, ry + 195], [rx + 460, ry + 195],
@@ -1771,7 +1918,6 @@
             wCtx.fill();
           });
 
-          // 6. Pokok-Pokok Hijau Sekeliling Kampung & Pokok Epal Ajaib
           drawVillageTree(wCtx, rx - 540, ry - 190, 1.3, 0);
           drawVillageTree(wCtx, rx - 360, ry - 130, 1.15, 0);
           drawVillageTree(wCtx, rx - 220, ry - 120, 1.05, 0);
@@ -1787,7 +1933,6 @@
             wCtx.fillText("🍎", rx + 392, ry - 24);
           }
 
-          // 7. Meja Dapur PB&J di Hadapan Cef Robot
           wCtx.fillStyle = "#78350f";
           wCtx.strokeStyle = "#2b1a0e";
           wCtx.lineWidth = 3;
@@ -1806,7 +1951,6 @@
 
         const props = getVillageProps();
 
-        // Gelung interaksi untuk semua watak & objek kampung
         props.forEach((p) => {
           const isNear = state.worldProps.nearestId === p.id;
           wCtx.save();
@@ -1819,19 +1963,16 @@
           wCtx.restore();
         });
 
-        // Lukis NPC Evan & Johnna (Animasi melambai apabila didekati)
         const evanNear = state.worldProps.nearestId === "evan";
         const johnnaNear = state.worldProps.nearestId === "johnna";
         drawNpcMini(wCtx, VILLAGE_CX - 235, VILLAGE_CY + 95, "#ea580c", "#dc2626", "Evan", evanNear);
         drawNpcMini(wCtx, VILLAGE_CX + 235, VILLAGE_CY + 95, "#9333ea", "#facc15", "Johnna", johnnaNear);
 
-        // Papan Resipi
         px(wCtx, VILLAGE_CX - 173, VILLAGE_CY - 35, 36, 26, "#fef3c7");
         px(wCtx, VILLAGE_CX - 158, VILLAGE_CY - 9, 6, 16, "#78350f");
         wCtx.font = "15px sans-serif";
         wCtx.fillText("📋", VILLAGE_CX - 163, VILLAGE_CY - 17);
 
-        // Kucing Kampung Comel + Hati Terapung
         const catBounce = Math.sin(state.time * 4.5) * 3;
         wCtx.font = "30px sans-serif";
         wCtx.fillText("🐱", VILLAGE_CX - 304, VILLAGE_CY + 232 + catBounce);
@@ -1840,11 +1981,9 @@
           wCtx.fillText("💕", VILLAGE_CX - 296, VILLAGE_CY + 195 - (2.2 - state.worldProps.catHeartsTimer) * 12);
         }
 
-        // Peti Misteri Interaktif
         wCtx.font = "32px sans-serif";
         wCtx.fillText(state.worldProps.chestOpened ? "📭" : "🎁", VILLAGE_CX + 280, VILLAGE_CY + 232);
 
-        // Penanda klik tanah (jika pemain klik untuk berjalan)
         if (state.player.targetX !== null && state.player.targetY !== null) {
           wCtx.strokeStyle = "#fef08a";
           wCtx.lineWidth = 3;
@@ -1853,7 +1992,6 @@
           wCtx.stroke();
         }
 
-        // Lukis Cef Robot & Murid
         const robotBob = Math.sin(state.time * 3) * 3;
         drawCharacterSprite(wCtx, VILLAGE_CX, VILLAGE_CY + robotBob, 2.1, "Cef Robot PB&J", true, "normal");
 
@@ -1861,7 +1999,6 @@
         const playerBob = Math.abs(Math.sin(state.player.walkCycle)) * -3 + jumpOffset;
         drawCharacterSprite(wCtx, state.player.x, state.player.y + playerBob, 1.95, state.student.nickname, false);
 
-        // Emote terapung di atas kepala murid
         if (state.player.emoteTimer > 0 && state.player.floatingEmote) {
           wCtx.font = "900 13px 'Nunito', sans-serif";
           wCtx.fillStyle = "#fef08a";
@@ -1887,7 +2024,6 @@
         ctx.translate(0, bounce);
         ctx.scale(1.85, 1.85);
         px(ctx, -7, -6, 14, 13, shirtColor);
-        // Tangan melambai bila dekat
         if (isExcited) {
           px(ctx, 7, -11, 2.5, 6, "#f5c8a8");
         }
@@ -1980,6 +2116,7 @@
         document.getElementById("robotSpeechBubble").textContent = opt.robotReply;
 
         if (opt.isCorrect) {
+          SoundFX.playSuccess();
           clickedBtn.classList.add("ring-4", "ring-emerald-400", "bg-emerald-50");
           document.getElementById("robotFaceEmoji").textContent = "🤩";
           badge.textContent = "✅ TEPAT!";
@@ -1989,6 +2126,7 @@
           nextBtn.classList.remove("hidden");
           nextBtn.textContent = state.pbjGame.stepIndex === PBJ_STEPS.length - 1 ? "🏆 SIAP & LIHAT MARKAH!" : "SETERUSNYA ▶";
         } else {
+          SoundFX.playError();
           state.pbjGame.mistakes++;
           clickedBtn.classList.add("ring-4", "ring-rose-400", "bg-rose-50");
           document.getElementById("robotFaceEmoji").textContent = "😵‍💫";
@@ -2007,6 +2145,7 @@
         if (state.pbjGame.stepIndex < PBJ_STEPS.length - 1) {
           loadPbjStep(state.pbjGame.stepIndex + 1);
         } else {
+          SoundFX.playVictory();
           const masaSaat = Math.max(5, Math.round((Date.now() - state.pbjGame.startTimeMs) / 1000));
           const skor = Math.max(40, 100 - state.pbjGame.mistakes * 15);
 
@@ -2022,12 +2161,10 @@
             namaPenuh: state.student.namaPenuh || state.student.nickname,
             namaSekolah: state.student.namaSekolah || "Sekolah",
             skor: skor,
-            masaSaat: masaSaat,
-            isSample: false
+            masaSaat: masaSaat
           };
 
           await saveScoreToFirebase(record);
-          // Terus buka Papan Markah tanpa modal sijil
           openLeaderboardModal(true);
         }
       });
@@ -2035,7 +2172,7 @@
       document.getElementById("btnKeluarPbj").addEventListener("click", () => goToPage(3));
 
       /* ===================================================================
-         [BAHAGIAN J] PAPAN MARKAH (100% SKRIN PENUH)
+         [BAHAGIAN J] PAPAN MARKAH (100% SKRIN PENUH TANPA DATA SEDIA ADA)
       ==================================================================== */
       async function openLeaderboardModal(fromGameComplete) {
         const modal = document.getElementById("leaderboardModal");
@@ -2069,6 +2206,19 @@
           document.getElementById("bannerUserRank").textContent = "#--";
           document.getElementById("bannerUserScore").textContent = `${state.student.bestScore || 0}%`;
           document.getElementById("bannerUserTime").textContent = state.student.bestTime ? `${state.student.bestTime} saat` : "--";
+        }
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+              <div class="text-5xl mb-3">🥪✨</div>
+              <div class="font-pixel text-xs sm:text-sm text-amber-900 mb-2">TIADA REKOD MARKAH LAGI</div>
+              <p class="text-xs sm:text-sm font-extrabold text-stone-500 max-w-md">
+                Belum ada murid menamatkan misi. Log masuk dan siapkan sandwic PB&amp;J pertama anda untuk muncul di sini!
+              </p>
+            </div>
+          `;
+          return;
         }
 
         list.forEach((row, index) => {
@@ -2131,7 +2281,6 @@
         const H = canvas.height;
         ctx.clearRect(0, 0, W, H);
 
-        // Latar Dinding Dapur Cerah & Jubin Pastel
         ctx.fillStyle = "#e0f2fe";
         ctx.fillRect(0, 0, W, 235);
         ctx.strokeStyle = "rgba(186, 230, 253, 0.8)";
@@ -2143,7 +2292,6 @@
           ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
         }
 
-        // Meja Kayu Dapur Hangat
         ctx.fillStyle = "#d97706";
         ctx.fillRect(0, 235, W, H - 235);
         ctx.fillStyle = "#78350f";
@@ -2162,10 +2310,8 @@
         const shakeX = isError ? Math.sin(state.time * 28) * 7 : 0;
         const bobY = !isError ? Math.sin(state.time * 4) * 3 : 0;
 
-        // Cef Robot Baharu di Belakang Meja
         drawCharacterSprite(ctx, W / 2 + shakeX, 178 + bobY, 3.8, "", true, robotMood);
 
-        // Pinggan Putih Seramik Berbayang di Tengah Meja
         ctx.fillStyle = "rgba(120, 53, 15, 0.25)";
         ctx.beginPath();
         ctx.ellipse(W / 2, 344, 165, 52, 0, 0, Math.PI * 2);
@@ -2185,7 +2331,6 @@
         ctx.ellipse(W / 2, 336, 132, 36, 0, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Objek Beg Roti di Kiri Meja
         if (vs === "smash_bag") {
           ctx.fillStyle = "rgba(147, 197, 253, 0.85)";
           ctx.strokeStyle = "#2563eb";
@@ -2200,7 +2345,6 @@
           ctx.fillStyle = "#dc2626";
           ctx.fillText("💥 BUK! ROTI PENYEK!", 30, 262);
         } else if (vs !== "whole_loaf_plate") {
-          // Beg plastik roti terikat kemas
           ctx.fillStyle = "rgba(186, 230, 253, 0.78)";
           ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 2.5;
@@ -2214,9 +2358,7 @@
           ctx.fill();
         }
 
-        // Botol Mentega Kacang & Jem di Kanan Meja
         if (vs !== "closed_jelly_on_bread") {
-          // Botol Mentega Kacang
           ctx.fillStyle = "#c27838";
           ctx.strokeStyle = "#451a03";
           ctx.lineWidth = 3;
@@ -2238,7 +2380,6 @@
             ctx.stroke();
           }
 
-          // Botol Jem Anggur
           ctx.fillStyle = "#7e22ce";
           ctx.beginPath();
           ctx.roundRect(655, 260, 52, 82, 10);
@@ -2258,7 +2399,6 @@
           }
         }
 
-        // Keadaan Visual Roti di Atas Pinggan
         if (vs === "whole_loaf_plate") {
           ctx.fillStyle = "rgba(186, 230, 253, 0.85)";
           ctx.strokeStyle = "#38bdf8";
@@ -2282,7 +2422,6 @@
         } else if (vs === "handle_in_pb") {
           drawPrettyBreadSlice(ctx, 285, 302, null);
           drawPrettyBreadSlice(ctx, 392, 302, null);
-          // Bilah pisau di atas, pemegang pisau masuk dalam botol!
           ctx.fillStyle = "#cbd5e1";
           ctx.strokeStyle = "#334155";
           ctx.lineWidth = 2;
@@ -2326,7 +2465,6 @@
           ctx.fillStyle = "#dc2626";
           ctx.fillText("❌ JEM MENGHADAP KE ATAS!", 255, 266);
         } else if (vs === "sandwich_complete") {
-          // Sandwic PB&J berlapis kemas & cantik!
           drawPrettyBreadSlice(ctx, 338, 316, "pb");
           ctx.fillStyle = "#9333ea";
           ctx.beginPath();
@@ -2344,7 +2482,6 @@
         ctx.save();
         ctx.translate(x, y);
 
-        // Kerak Roti Perang Keemasan (Bentuk roti buku klasik dengan bahagian atas melengkung)
         ctx.fillStyle = "#b45309";
         ctx.strokeStyle = "#451a03";
         ctx.lineWidth = 2.5;
@@ -2359,7 +2496,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Isi Roti Putih Krim Lembut
         ctx.fillStyle = "#fef3c7";
         ctx.beginPath();
         ctx.moveTo(14, 19);
@@ -2371,13 +2507,11 @@
         ctx.closePath();
         ctx.fill();
 
-        // Tekstur liang roti halus
         ctx.fillStyle = "#fde68a";
         ctx.fillRect(24, 26, 3, 2);
         ctx.fillRect(54, 34, 3, 2);
         ctx.fillRect(36, 44, 3, 2);
 
-        // Sapuan Mentega Kacang atau Jem Anggur Berkilat
         if (toppingType === "pb") {
           ctx.fillStyle = "#c27838";
           ctx.beginPath();
@@ -2387,7 +2521,6 @@
           ctx.quadraticCurveTo(42, 51, 20, 46);
           ctx.closePath();
           ctx.fill();
-          // Kilauan krim mentega kacang
           ctx.strokeStyle = "#eab308";
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -2403,7 +2536,6 @@
           ctx.quadraticCurveTo(42, 51, 20, 46);
           ctx.closePath();
           ctx.fill();
-          // Kilauan manis jem anggur
           ctx.strokeStyle = "#e9d5ff";
           ctx.lineWidth = 2;
           ctx.beginPath();
